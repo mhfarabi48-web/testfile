@@ -9,60 +9,89 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bkash-primary: #e2136e;
+      --bkash-glow: rgba(226, 19, 110, 0.28);
+      --nagad-primary: #f76b1c;
+      --nagad-glow: rgba(247, 107, 28, 0.28);
+      --emerald-glow: rgba(16, 185, 129, 0.22);
+      --indigo-glow: rgba(99, 102, 241, 0.22);
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #f8fafc;
+      background-color: #f1f5f9;
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(236, 72, 153, 0.05), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.05), transparent 36%),
-        radial-gradient(circle at 50% 95%, rgba(99, 102, 241, 0.05), transparent 42%);
+        radial-gradient(at 0% 0%, rgba(236, 72, 153, 0.14) 0px, transparent 42%),
+        radial-gradient(at 100% 0%, rgba(249, 115, 22, 0.14) 0px, transparent 42%),
+        radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.10) 0px, transparent 48%),
+        radial-gradient(at 15% 80%, rgba(16, 185, 129, 0.08) 0px, transparent 40%);
+      background-attachment: fixed;
       color: #0f172a;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
+
+    /* Animated Ambient Background Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
     }
-    .modal-backdrop {
-      background-color: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(2px);
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(70px);
+      opacity: 0.45;
+      animation: orbFloat 14s ease-in-out infinite alternate;
     }
-    .fintech-header {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 4px 20px -10px rgba(15, 23, 42, 0.08);
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: rgba(236, 72, 153, 0.22);
+      top: -80px;
+      left: -60px;
     }
-    .fintech-brand-badge {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
-      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.35);
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: rgba(249, 115, 22, 0.22);
+      top: 40px;
+      right: -80px;
+      animation-delay: -5s;
     }
-    .fintech-admin-btn {
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-    }
-    .fintech-admin-btn:hover {
-      background-color: #f8fafc;
-      border-color: #cbd5e1;
-      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.14);
-    }
-    .fintech-admin-btn:active {
-      transform: scale(0.97);
+    .orb-3 {
+      width: 320px;
+      height: 320px;
+      background: rgba(99, 102, 241, 0.18);
+      bottom: -80px;
+      left: 35%;
+      animation-delay: -9s;
     }
 
-    @keyframes homeFadeIn {
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, 18px) scale(1.06); }
+      100% { transform: translate(-18px, -14px) scale(0.96); }
+    }
+
+    @keyframes pageSlideUp {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(14px) scale(0.99);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
+
     @keyframes cardStaggerIn {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
@@ -70,87 +99,279 @@
       }
     }
 
-    .home-view-enter {
-      animation: homeFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .home-summary-bar {
-      animation: cardStaggerIn 340ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
-    }
-    .wallet-card-premium {
-      position: relative;
-      border-radius: 1.15rem;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
-      will-change: transform;
-      animation: cardStaggerIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .wallet-card-premium:nth-child(1) { animation-delay: 80ms; }
-    .wallet-card-premium:nth-child(2) { animation-delay: 140ms; }
-    .wallet-card-premium:nth-child(3) { animation-delay: 200ms; }
-
-    .wallet-card-premium:hover {
-      transform: translateY(-3px);
-    }
-    .wallet-card-premium:active {
-      transform: scale(0.985);
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
     }
 
-    .wallet-card-bkash {
-      background: linear-gradient(145deg, #ffffff 0%, #fff8fb 65%, #fdf2f8 100%);
-      border: 1px solid #fbcfe8;
-      box-shadow: 0 8px 24px -12px rgba(219, 39, 119, 0.16), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-    }
-    .wallet-card-bkash:hover {
-      border-color: #f472b6;
-      box-shadow: 0 14px 28px -12px rgba(219, 39, 119, 0.24), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
     }
 
-    .wallet-card-nagad {
-      background: linear-gradient(145deg, #ffffff 0%, #fffaf5 65%, #fff7ed 100%);
-      border: 1px solid #fed7aa;
-      box-shadow: 0 8px 24px -12px rgba(234, 88, 12, 0.16), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-    }
-    .wallet-card-nagad:hover {
-      border-color: #fb923c;
-      box-shadow: 0 14px 28px -12px rgba(234, 88, 12, 0.24), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
-    }
-
-    .wallet-card-customer {
-      background: linear-gradient(145deg, #ffffff 0%, #f8f9ff 65%, #eef2ff 100%);
-      border: 1px solid #c7d2fe;
-      box-shadow: 0 8px 24px -12px rgba(79, 70, 229, 0.16), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-    }
-    .wallet-card-customer:hover {
-      border-color: #818cf8;
-      box-shadow: 0 14px 28px -12px rgba(79, 70, 229, 0.24), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
-    .view-all-pill {
-      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
     }
-    .view-all-pill:hover {
-      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.28);
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
-    .view-all-pill:active {
+
+    /* Header */
+    .fintech-header {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 30px -12px rgba(15, 23, 42, 0.12);
+    }
+    .fintech-brand-badge {
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #f97316 100%);
+      box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.55);
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 250ms ease;
+    }
+    .group:hover .fintech-brand-badge {
+      transform: rotate(-4deg) scale(1.06);
+      box-shadow: 0 12px 24px -6px rgba(236, 72, 153, 0.55);
+    }
+    .fintech-admin-btn {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.45);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
+    }
+    .fintech-admin-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.55);
+    }
+    .fintech-admin-btn:active {
       transform: scale(0.95);
     }
 
+    /* Section Transitions */
+    .home-view-enter,
+    .page-animate {
+      animation: pageSlideUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Summary Pills */
+    .home-summary-bar {
+      animation: cardStaggerIn 380ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+    }
+    .summary-pill-combined {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.12);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .summary-pill-combined:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(99, 102, 241, 0.22);
+    }
+    .summary-pill-total {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #4c1d95 100%);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 10px 25px -8px rgba(76, 29, 149, 0.45);
+      position: relative;
+      overflow: hidden;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .summary-pill-total::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      animation: shimmerSweep 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .summary-pill-total:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(76, 29, 149, 0.55);
+    }
+
+    /* Premium Colorful Wallet Cards */
+    .wallet-card-premium {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.35rem;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease;
+      will-change: transform;
+      animation: cardStaggerIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .wallet-card-premium::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      opacity: 0.95;
+    }
+    .wallet-card-premium:nth-child(1) { animation-delay: 80ms; }
+    .wallet-card-premium:nth-child(2) { animation-delay: 150ms; }
+
+    .wallet-card-premium:hover {
+      transform: translateY(-5px) scale(1.01);
+    }
+    .wallet-card-premium:active {
+      transform: scale(0.98);
+    }
+
+    .wallet-card-bkash {
+      background: linear-gradient(135deg, #ffffff 0%, #fff1f7 48%, #fce7f3 100%);
+      border: 1.5px solid #f9a8d4;
+      box-shadow: 0 12px 30px -12px rgba(219, 39, 119, 0.28), 0 4px 12px -4px rgba(236, 72, 153, 0.12);
+    }
+    .wallet-card-bkash::before {
+      background: linear-gradient(90deg, #ec4899, #db2777, #f43f5e);
+    }
+    .wallet-card-bkash:hover {
+      border-color: #ec4899;
+      box-shadow: 0 20px 38px -12px rgba(219, 39, 119, 0.38), 0 6px 14px -4px rgba(236, 72, 153, 0.2);
+    }
+
+    .wallet-card-nagad {
+      background: linear-gradient(135deg, #ffffff 0%, #fff7ed 48%, #ffedd5 100%);
+      border: 1.5px solid #fdba74;
+      box-shadow: 0 12px 30px -12px rgba(234, 88, 12, 0.28), 0 4px 12px -4px rgba(249, 115, 22, 0.12);
+    }
+    .wallet-card-nagad::before {
+      background: linear-gradient(90deg, #f97316, #ea580c, #ef4444);
+    }
+    .wallet-card-nagad:hover {
+      border-color: #f97316;
+      box-shadow: 0 20px 38px -12px rgba(234, 88, 12, 0.38), 0 6px 14px -4px rgba(249, 115, 22, 0.2);
+    }
+
+    .view-all-pill {
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
+    }
+    .view-all-pill:hover {
+      transform: translateX(2px);
+      filter: brightness(1.06);
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.32);
+    }
+    .view-all-pill:active {
+      transform: scale(0.94);
+    }
+
+    /* Colorful Statistics Cards */
     .home-stat-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.15rem;
+      box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.16);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+      animation: cardStaggerIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .home-stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.22);
+    }
+    .stat-card-wallets {
+      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+      border: 1px solid #c7d2fe;
+      animation-delay: 220ms;
+    }
+    .stat-card-in {
+      background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
+      border: 1px solid #a7f3d0;
+      animation-delay: 260ms;
+    }
+    .stat-card-out {
+      background: linear-gradient(145deg, #ffffff 0%, #fff1f2 100%);
+      border: 1px solid #fecdd3;
+      animation-delay: 300ms;
+    }
+    .stat-card-vol {
+      background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%);
+      border: 1px solid #ddd6fe;
+      animation-delay: 340ms;
+    }
+
+    /* Glass & Elevated Panels for Detail & Admin Pages */
+    .elevated-panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.14);
+      transition: box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .elevated-panel:hover {
+      box-shadow: 0 14px 32px -14px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Admin KPI Colorful Cards */
+    .admin-kpi-card {
       border-radius: 1rem;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 16px -10px rgba(15, 23, 42, 0.12);
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
       animation: cardStaggerIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .home-stat-card:nth-child(1) { animation-delay: 220ms; }
-    .home-stat-card:nth-child(2) { animation-delay: 250ms; }
-    .home-stat-card:nth-child(3) { animation-delay: 280ms; }
-    .home-stat-card:nth-child(4) { animation-delay: 310ms; }
+    .admin-kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px -12px rgba(15, 23, 42, 0.18);
+    }
+    .admin-kpi-card:nth-child(1) { animation-delay: 60ms; }
+    .admin-kpi-card:nth-child(2) { animation-delay: 100ms; }
+    .admin-kpi-card:nth-child(3) { animation-delay: 140ms; }
+    .admin-kpi-card:nth-child(4) { animation-delay: 180ms; }
+    .admin-kpi-card:nth-child(5) { animation-delay: 220ms; }
 
-    .home-stat-card:hover {
-      transform: translateY(-2px);
-      border-color: #cbd5e1;
-      box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.16);
+    /* Table Row Micro-Interaction */
+    tbody tr {
+      transition: background-color 160ms ease;
+    }
+    tbody tr:hover {
+      background-color: rgba(241, 245, 249, 0.72);
+    }
+
+    /* Buttons */
+    button {
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    /* Modal Backdrop & Dialog Animation */
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal-dialog-anim {
+      animation: modalPop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Toast */
+    .toast-anim {
+      animation: toastIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Status Dot Pulse */
+    .status-pulse {
+      animation: pulseDot 2s ease-in-out infinite;
     }
 
     .balance-value-smooth {
@@ -158,78 +379,87 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .ambient-orb,
       .home-view-enter,
+      .page-animate,
       .home-summary-bar,
       .wallet-card-premium,
-      .home-stat-card {
+      .home-stat-card,
+      .admin-kpi-card,
+      .modal-dialog-anim,
+      .toast-anim,
+      .status-pulse,
+      .summary-pill-total::after {
         animation: none !important;
       }
-      .wallet-card-premium,
       .wallet-card-premium:hover,
-      .wallet-card-premium:active,
-      .home-stat-card,
       .home-stat-card:hover,
-      .view-all-pill,
-      .view-all-pill:active,
-      .fintech-admin-btn,
-      .fintech-admin-btn:active,
-      .balance-value-smooth {
-        transition: none !important;
+      .admin-kpi-card:hover,
+      .view-all-pill:hover,
+      .fintech-admin-btn:hover,
+      button:active {
         transform: none !important;
       }
     }
 
     @media print {
-      .no-print { display: none !important; }
+      .no-print, .ambient-bg { display: none !important; }
       body { background: #ffffff !important; background-image: none !important; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+<body class="min-h-screen flex flex-col text-slate-900">
+
+  <!-- Ambient Animated Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
 
   <!-- Top Navigation Header -->
   <header class="no-print fintech-header sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer">
-          <div class="fintech-brand-badge w-9 h-9 rounded-xl text-white flex items-center justify-center font-extrabold text-sm tracking-tight group-hover:opacity-95 transition">
+          <div class="fintech-brand-badge w-10 h-10 rounded-xl text-white flex items-center justify-center font-extrabold text-sm tracking-tight">
             MW
           </div>
           <div class="truncate">
-            <span class="font-bold text-sm sm:text-base text-slate-900 block leading-tight tracking-tight truncate">Multi Wallet Manager</span>
-            <span class="text-[11px] text-slate-500 hidden sm:block">bKash, Nagad & Personal Customer</span>
+            <span class="font-extrabold text-sm sm:text-base bg-gradient-to-r from-slate-900 via-indigo-900 to-slate-800 bg-clip-text text-transparent block leading-tight tracking-tight truncate">Multi Wallet Manager</span>
+            <span class="text-[11px] font-medium text-slate-500 hidden sm:block">bKash &amp; Nagad</span>
           </div>
         </button>
 
         <nav id="publicBreadcrumbNav" class="hidden md:flex items-center gap-1.5 ml-4 text-xs font-medium text-slate-500">
-          <button type="button" data-nav="public-home" class="hover:text-slate-900 cursor-pointer">Overview</button>
-          <span id="crumbSep1" class="hidden">/</span>
-          <button type="button" id="crumbProviderBtn" class="hidden hover:text-slate-900 cursor-pointer"></button>
-          <span id="crumbSep2" class="hidden">/</span>
-          <span id="crumbAccountName" class="hidden text-slate-800 font-semibold"></span>
+          <button type="button" data-nav="public-home" class="hover:text-indigo-700 cursor-pointer transition">Overview</button>
+          <span id="crumbSep1" class="hidden text-slate-300">/</span>
+          <button type="button" id="crumbProviderBtn" class="hidden hover:text-indigo-700 cursor-pointer transition"></button>
+          <span id="crumbSep2" class="hidden text-slate-300">/</span>
+          <span id="crumbAccountName" class="hidden text-slate-900 font-semibold"></span>
         </nav>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <span id="dbStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span id="dbStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-amber-500 status-pulse"></span>
           Configure Firebase
         </span>
 
         <div id="adminHeaderControls" class="hidden items-center gap-2">
-          <button id="openNewTxBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer transition">
+          <button id="openNewTxBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-md shadow-emerald-600/20 cursor-pointer">
             + Transaction
           </button>
-          <button id="openNewAccountBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer transition">
+          <button id="openNewAccountBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-md shadow-indigo-900/20 cursor-pointer">
             + Add Wallet
           </button>
-          <button id="adminLogoutBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer transition">
+          <button id="adminLogoutBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
             Sign Out
           </button>
         </div>
 
-        <button id="openAdminLoginBtn" type="button" title="Admin Sign In" class="fintech-admin-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-xs cursor-pointer">
-          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="openAdminLoginBtn" type="button" title="Admin Sign In" class="fintech-admin-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
           </svg>
           <span>Admin</span>
@@ -247,36 +477,38 @@
     <!-- VIEW 1: PUBLIC LANDING DASHBOARD (VIEW ONLY) -->
     <section id="publicDashboardView" class="home-view-enter space-y-4 sm:space-y-5">
       <div class="home-summary-bar flex flex-wrap items-center justify-between gap-2.5">
-        <div class="inline-flex items-center gap-2 bg-white/95 border border-slate-200/90 rounded-2xl px-3.5 py-2 shadow-xs min-w-0">
-          <span class="text-xs font-medium text-slate-500 whitespace-nowrap">bKash + Nagad Combined:</span>
-          <span id="publicCombinedBalance" class="balance-value-smooth tabular-nums text-sm sm:text-base font-extrabold text-slate-900">৳0.00</span>
+        <div class="summary-pill-combined inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-pink-500 to-orange-500"></span>
+          <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">bKash + Nagad Combined:</span>
+          <span id="publicCombinedBalance" class="balance-value-smooth tabular-nums text-sm sm:text-base font-extrabold bg-gradient-to-r from-slate-900 to-indigo-900 bg-clip-text text-transparent">৳0.00</span>
         </div>
-        <div class="inline-flex items-center gap-2 bg-slate-900 text-white border border-slate-800 rounded-2xl px-3.5 py-2 shadow-sm min-w-0">
-          <span class="text-xs font-medium text-slate-300 whitespace-nowrap">Total Balance:</span>
+        <div class="summary-pill-total inline-flex items-center gap-2 text-white rounded-2xl px-4 py-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 status-pulse"></span>
+          <span class="text-xs font-medium text-indigo-100 whitespace-nowrap">Total Balance:</span>
           <span id="publicCompactTotalBalance" class="balance-value-smooth tabular-nums text-sm sm:text-base font-extrabold text-white">৳0.00</span>
         </div>
       </div>
 
-      <!-- Provider Sections: bKash, Nagad & Personal Customer -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Provider Sections: bKash & Nagad -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- bKash Compact Card -->
-        <div id="publicBkashCard" class="wallet-card-premium wallet-card-bkash px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer min-w-0">
-          <div class="flex items-center gap-3 min-w-0">
-            <div id="bkashLogoContainer" class="w-11 h-11 rounded-2xl bg-pink-50/90 border border-pink-200/80 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+        <div id="publicBkashCard" class="wallet-card-premium wallet-card-bkash px-5 py-4 flex items-center justify-between gap-3 cursor-pointer min-w-0">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="bkashLogoContainer" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-100 border border-pink-300/80 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
               <span class="text-pink-600 font-extrabold text-base">bK</span>
             </div>
             <div class="min-w-0">
-              <h2 id="bkashDisplayName" class="text-base font-bold text-slate-900 leading-snug break-words">bKash</h2>
-              <p class="text-xs text-slate-500 truncate">Mobile Financial Wallet</p>
+              <h2 id="bkashDisplayName" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">bKash</h2>
+              <p class="text-xs font-medium text-pink-700/80 truncate">Mobile Financial Wallet</p>
             </div>
           </div>
 
           <div class="flex flex-col items-end shrink-0 text-right">
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-pink-50 text-pink-700 border border-pink-200/90">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700 border border-pink-300/80">
               Active: <span id="publicBkashActiveCount" class="tabular-nums">0</span>
             </span>
-            <div id="publicBkashTotalBalance" class="balance-value-smooth tabular-nums text-base sm:text-xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
-            <button id="viewAllBkashBtn" type="button" class="view-all-pill mt-1.5 inline-flex items-center gap-1 rounded-xl bg-pink-600 hover:bg-pink-700 text-white px-3 py-1.5 text-xs font-semibold shadow-xs cursor-pointer">
+            <div id="publicBkashTotalBalance" class="balance-value-smooth tabular-nums text-lg sm:text-2xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
+            <button id="viewAllBkashBtn" type="button" class="view-all-pill mt-2 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white px-3.5 py-1.5 text-xs font-bold shadow-md shadow-pink-600/25 cursor-pointer">
               <span>View All</span>
               <span>&rarr;</span>
             </button>
@@ -284,48 +516,23 @@
         </div>
 
         <!-- Nagad Compact Card -->
-        <div id="publicNagadCard" class="wallet-card-premium wallet-card-nagad px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer min-w-0">
-          <div class="flex items-center gap-3 min-w-0">
-            <div id="nagadLogoContainer" class="w-11 h-11 rounded-2xl bg-orange-50/90 border border-orange-200/80 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+        <div id="publicNagadCard" class="wallet-card-premium wallet-card-nagad px-5 py-4 flex items-center justify-between gap-3 cursor-pointer min-w-0">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="nagadLogoContainer" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-100 to-amber-100 border border-orange-300/80 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
               <span class="text-orange-600 font-extrabold text-base">Ng</span>
             </div>
             <div class="min-w-0">
-              <h2 id="nagadDisplayName" class="text-base font-bold text-slate-900 leading-snug break-words">Nagad</h2>
-              <p class="text-xs text-slate-500 truncate">Digital Financial Wallet</p>
+              <h2 id="nagadDisplayName" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">Nagad</h2>
+              <p class="text-xs font-medium text-orange-700/80 truncate">Digital Financial Wallet</p>
             </div>
           </div>
 
           <div class="flex flex-col items-end shrink-0 text-right">
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-50 text-orange-700 border border-orange-200/90">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-700 border border-orange-300/80">
               Active: <span id="publicNagadActiveCount" class="tabular-nums">0</span>
             </span>
-            <div id="publicNagadTotalBalance" class="balance-value-smooth tabular-nums text-base sm:text-xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
-            <button id="viewAllNagadBtn" type="button" class="view-all-pill mt-1.5 inline-flex items-center gap-1 rounded-xl bg-orange-600 hover:bg-orange-700 text-white px-3 py-1.5 text-xs font-semibold shadow-xs cursor-pointer">
-              <span>View All</span>
-              <span>&rarr;</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Personal Customer Card -->
-        <div id="publicCustomerCard" class="wallet-card-premium wallet-card-customer px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer min-w-0">
-          <div class="flex items-center gap-3 min-w-0">
-            <div id="customerLogoContainer" class="w-11 h-11 rounded-2xl bg-indigo-50/90 border border-indigo-200/80 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
-              <span class="text-indigo-600 font-extrabold text-base">PC</span>
-            </div>
-            <div class="min-w-0">
-              <h2 id="customerDisplayName" class="text-base font-bold text-slate-900 leading-snug break-words">Personal Customer</h2>
-              <p class="text-[11px] font-semibold text-indigo-700 truncate mt-0.5">Total Receivable (আমি পাবো): <span id="publicTotalReceivable" class="tabular-nums">৳0.00</span></p>
-              <p class="text-[11px] font-semibold text-rose-700 truncate">Total Payable (আমি দেবো): <span id="publicTotalPayable" class="tabular-nums">৳0.00</span></p>
-            </div>
-          </div>
-
-          <div class="flex flex-col items-end shrink-0 text-right">
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/90">
-              Profiles: <span id="publicCustomerActiveCount" class="tabular-nums">0</span>
-            </span>
-            <div id="publicCustomerNetBalance" class="balance-value-smooth tabular-nums text-base sm:text-xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
-            <button id="viewAllCustomerBtn" type="button" class="view-all-pill mt-1.5 inline-flex items-center gap-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 text-xs font-semibold shadow-xs cursor-pointer">
+            <div id="publicNagadTotalBalance" class="balance-value-smooth tabular-nums text-lg sm:text-2xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
+            <button id="viewAllNagadBtn" type="button" class="view-all-pill mt-2 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white px-3.5 py-1.5 text-xs font-bold shadow-md shadow-orange-600/25 cursor-pointer">
               <span>View All</span>
               <span>&rarr;</span>
             </button>
@@ -335,159 +542,141 @@
 
       <!-- Public Summary Strip (bKash & Nagad Only) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <div class="home-stat-card p-4 flex flex-col justify-between min-w-0">
-          <div class="text-xs text-slate-500 font-medium">Total Active Wallets</div>
-          <div id="publicTotalActiveWallets" class="balance-value-smooth tabular-nums text-xl font-bold text-slate-900 mt-1.5">0</div>
+        <div class="home-stat-card stat-card-wallets p-4 flex flex-col justify-between min-w-0">
+          <div class="text-xs text-indigo-700 font-bold">Total Active Wallets</div>
+          <div id="publicTotalActiveWallets" class="balance-value-smooth tabular-nums text-2xl font-extrabold text-indigo-950 mt-1.5">0</div>
         </div>
-        <div class="home-stat-card p-4 flex flex-col justify-between min-w-0">
-          <div class="text-xs text-slate-500 font-medium">Today's Money In (BDT)</div>
-          <div id="publicTodayMoneyIn" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-bold text-emerald-700 mt-1.5">৳0.00</div>
+        <div class="home-stat-card stat-card-in p-4 flex flex-col justify-between min-w-0">
+          <div class="text-xs text-emerald-700 font-bold">Today's Money In (BDT)</div>
+          <div id="publicTodayMoneyIn" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-extrabold text-emerald-700 mt-1.5">৳0.00</div>
         </div>
-        <div class="home-stat-card p-4 flex flex-col justify-between min-w-0">
-          <div class="text-xs text-slate-500 font-medium">Today's Money Out (BDT)</div>
-          <div id="publicTodayMoneyOut" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-bold text-rose-700 mt-1.5">৳0.00</div>
+        <div class="home-stat-card stat-card-out p-4 flex flex-col justify-between min-w-0">
+          <div class="text-xs text-rose-700 font-bold">Today's Money Out (BDT)</div>
+          <div id="publicTodayMoneyOut" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-extrabold text-rose-700 mt-1.5">৳0.00</div>
         </div>
-        <div class="home-stat-card p-4 flex flex-col justify-between min-w-0">
-          <div class="text-xs text-slate-500 font-medium">Monthly Volume (BDT)</div>
-          <div id="publicMonthlyVolume" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-bold text-slate-900 mt-1.5">৳0.00</div>
+        <div class="home-stat-card stat-card-vol p-4 flex flex-col justify-between min-w-0">
+          <div class="text-xs text-violet-700 font-bold">Monthly Volume (BDT)</div>
+          <div id="publicMonthlyVolume" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-extrabold text-violet-950 mt-1.5">৳0.00</div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: PROVIDER ACCOUNT LIST (bKash, Nagad or Personal Customer) -->
-    <section id="providerAccountsView" class="hidden space-y-5">
+    <!-- VIEW 2: PROVIDER ACCOUNT LIST (bKash or Nagad) -->
+    <section id="providerAccountsView" class="hidden page-animate space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <button id="backToPublicHomeFromListBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+          <button id="backToPublicHomeFromListBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white/90 hover:bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
             &larr; Back to Overview
           </button>
           <div>
-            <h1 id="providerListTitle" class="text-xl sm:text-2xl font-bold text-slate-900">Accounts</h1>
+            <h1 id="providerListTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Accounts</h1>
             <p id="providerListSubtitle" class="text-xs sm:text-sm text-slate-500">Active wallet accounts</p>
           </div>
         </div>
         <div id="providerListSummaryBox" class="flex flex-wrap items-center gap-2">
-          <div class="bg-white border border-slate-200 rounded-xl px-4 py-2 shadow-sm">
+          <div class="elevated-panel rounded-xl px-4 py-2">
             <span class="text-xs text-slate-500 mr-2">Provider Balance:</span>
             <span id="providerListTotalBalance" class="text-sm sm:text-base font-extrabold text-slate-900">৳0.00</span>
           </div>
         </div>
       </div>
 
-      <div id="providerAccountsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <div id="providerAccountsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
-    <!-- VIEW 3: INDIVIDUAL ACCOUNT / CUSTOMER PROFILE DETAILS DASHBOARD -->
-    <section id="accountDetailView" class="hidden space-y-6">
+    <!-- VIEW 3: INDIVIDUAL ACCOUNT DETAILS DASHBOARD -->
+    <section id="accountDetailView" class="hidden page-animate space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <button id="backFromAccountDetailBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+        <button id="backFromAccountDetailBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white/90 hover:bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
           &larr; Back
         </button>
         <div id="detailAdminActions" class="hidden flex items-center gap-2">
-          <button id="openAdjustmentModalBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+          <button id="openAdjustmentModalBtn" type="button" class="rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
             Manual Balance Adjustment
           </button>
-          <button id="editCurrentDetailAccountBtn" type="button" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+          <button id="editCurrentDetailAccountBtn" type="button" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-md cursor-pointer">
             Edit Account
           </button>
         </div>
       </div>
 
-      <!-- Top Account / Customer Profile Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <!-- Top Account Card -->
+      <div class="elevated-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div id="detailProviderLogo" class="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center font-extrabold text-lg overflow-hidden shrink-0"></div>
+          <div id="detailProviderLogo" class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center font-extrabold text-lg overflow-hidden shrink-0 shadow-sm"></div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 id="detailAccountName" class="text-xl sm:text-2xl font-bold text-slate-900">Account Name</h1>
-              <span id="detailAccountStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">ACTIVE</span>
+              <h1 id="detailAccountName" class="text-xl sm:text-2xl font-extrabold text-slate-900">Account Name</h1>
+              <span id="detailAccountStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">ACTIVE</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              <span id="detailProviderName">Provider</span> &bull; Profile ID: <span id="detailAccountId" class="font-mono text-xs text-slate-400"></span>
+              <span id="detailProviderName">Provider</span> &bull; Account ID: <span id="detailAccountId" class="font-mono text-xs text-slate-400"></span>
             </p>
             <p id="detailDescription" class="text-xs text-slate-500 mt-1"></p>
           </div>
         </div>
-        <div class="sm:text-right bg-slate-50 sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-100">
-          <div id="detailBalanceLabel" class="text-xs font-medium text-slate-500">Current Balance</div>
-          <div id="detailCurrentBalance" class="text-2xl sm:text-3xl font-extrabold text-slate-900">৳0.00</div>
-          <div class="text-xs text-slate-500 mt-0.5">Opening: <span id="detailOpeningBalance">৳0.00</span></div>
+        <div class="sm:text-right bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-4 rounded-2xl shadow-lg">
+          <div id="detailBalanceLabel" class="text-xs font-medium text-indigo-200">Current Balance</div>
+          <div id="detailCurrentBalance" class="tabular-nums text-2xl sm:text-3xl font-extrabold text-white">৳0.00</div>
+          <div class="text-xs text-indigo-200/90 mt-0.5">Opening: <span id="detailOpeningBalance" class="font-semibold text-white">৳0.00</span></div>
         </div>
       </div>
 
-      <!-- Personal Customer Receivable / Payable / Net Balance Breakdown -->
-      <div id="customerProfileSummarySection" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl border border-indigo-200/80 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-indigo-700">Total Receivable (আমি পাবো)</div>
-          <div id="customerDetailReceivable" class="text-xl font-extrabold text-indigo-800 mt-1">৳0.00</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-rose-200/80 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-rose-700">Total Payable (আমি দেবো)</div>
-          <div id="customerDetailPayable" class="text-xl font-extrabold text-rose-800 mt-1">৳0.00</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-600">Net Balance</div>
-          <div id="customerDetailNetBalance" class="text-xl font-extrabold text-slate-900 mt-1">৳0.00</div>
-        </div>
-      </div>
-
-      <!-- Wallet Limits Section (Hidden for Personal Customer) -->
+      <!-- Wallet Limits Section -->
       <div id="detailLimitsSection" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <h3 class="text-base font-bold text-slate-900">Daily Limits (Asia/Dhaka)</h3>
+        <div class="elevated-panel rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Daily Limits (Asia/Dhaka)</h3>
           <div id="detailDailyLimitsContainer" class="space-y-4"></div>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <h3 class="text-base font-bold text-slate-900">Monthly Limits (Asia/Dhaka)</h3>
+        <div class="elevated-panel rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Monthly Limits (Asia/Dhaka)</h3>
           <div id="detailMonthlyLimitsContainer" class="space-y-4"></div>
         </div>
       </div>
 
       <!-- Today's Summary Cards -->
       <div>
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Today's Summary (Asia/Dhaka)</h2>
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-3">Today's Summary (Asia/Dhaka)</h2>
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-medium text-slate-500">Cash In</div>
-            <div id="detailTodayCashIn" class="text-base font-bold text-emerald-700 mt-1">৳0.00</div>
+          <div class="admin-kpi-card bg-gradient-to-br from-white to-emerald-50 rounded-xl border border-emerald-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-emerald-700">Cash In</div>
+            <div id="detailTodayCashIn" class="tabular-nums text-base font-extrabold text-emerald-800 mt-1">৳0.00</div>
           </div>
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-medium text-slate-500">Receive Money</div>
-            <div id="detailTodayReceive" class="text-base font-bold text-emerald-700 mt-1">৳0.00</div>
+          <div class="admin-kpi-card bg-gradient-to-br from-white to-teal-50 rounded-xl border border-teal-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-teal-700">Receive Money</div>
+            <div id="detailTodayReceive" class="tabular-nums text-base font-extrabold text-teal-800 mt-1">৳0.00</div>
           </div>
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-medium text-slate-500">Send Money</div>
-            <div id="detailTodaySend" class="text-base font-bold text-rose-700 mt-1">৳0.00</div>
+          <div class="admin-kpi-card bg-gradient-to-br from-white to-rose-50 rounded-xl border border-rose-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-rose-700">Send Money</div>
+            <div id="detailTodaySend" class="tabular-nums text-base font-extrabold text-rose-800 mt-1">৳0.00</div>
           </div>
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-medium text-slate-500">Cash Out</div>
-            <div id="detailTodayCashOut" class="text-base font-bold text-rose-700 mt-1">৳0.00</div>
+          <div class="admin-kpi-card bg-gradient-to-br from-white to-orange-50 rounded-xl border border-orange-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-orange-700">Cash Out</div>
+            <div id="detailTodayCashOut" class="tabular-nums text-base font-extrabold text-orange-800 mt-1">৳0.00</div>
           </div>
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-medium text-slate-500">Payments</div>
-            <div id="detailTodayPayment" class="text-base font-bold text-rose-700 mt-1">৳0.00</div>
+          <div class="admin-kpi-card bg-gradient-to-br from-white to-pink-50 rounded-xl border border-pink-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-pink-700">Payments</div>
+            <div id="detailTodayPayment" class="tabular-nums text-base font-extrabold text-pink-800 mt-1">৳0.00</div>
           </div>
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-medium text-slate-500">Total Money In</div>
-            <div id="detailTodayMoneyIn" class="text-base font-bold text-slate-900 mt-1">৳0.00</div>
+          <div class="admin-kpi-card bg-gradient-to-br from-white to-indigo-50 rounded-xl border border-indigo-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-indigo-700">Total Money In</div>
+            <div id="detailTodayMoneyIn" class="tabular-nums text-base font-extrabold text-indigo-950 mt-1">৳0.00</div>
           </div>
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-medium text-slate-500">Total Money Out</div>
-            <div id="detailTodayMoneyOut" class="text-base font-bold text-slate-900 mt-1">৳0.00</div>
+          <div class="admin-kpi-card bg-gradient-to-br from-white to-violet-50 rounded-xl border border-violet-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-bold text-violet-700">Total Money Out</div>
+            <div id="detailTodayMoneyOut" class="tabular-nums text-base font-extrabold text-violet-950 mt-1">৳0.00</div>
           </div>
         </div>
       </div>
 
       <!-- Account Transaction History -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="elevated-panel rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <h3 class="text-base font-bold text-slate-900">Account Transaction History</h3>
+          <h3 class="text-base font-extrabold text-slate-900">Account Transaction History</h3>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="detailTxSearch" type="text" placeholder="Search ref or note..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            <input id="detailTxSearch" type="text" placeholder="Search ref or note..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
             <select id="detailTxTypeFilter" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white">
               <option value="ALL">All Types</option>
-              <option value="RECEIVABLE">আমি পাবো (Receivable)</option>
-              <option value="PAYABLE">আমি দেবো (Payable)</option>
               <option value="CASH_IN">Cash In (Credit)</option>
               <option value="RECEIVE_MONEY">Receive Money (Credit)</option>
               <option value="OTHER_MONEY_IN">Other Money In (Credit)</option>
@@ -505,7 +694,7 @@
           <table class="min-w-full text-left text-xs sm:text-sm">
             <thead>
               <tr class="border-b border-slate-200 text-slate-500">
-                <th class="py-2.5 pr-4 font-semibold">Date & Time</th>
+                <th class="py-2.5 pr-4 font-semibold">Date &amp; Time</th>
                 <th class="py-2.5 px-4 font-semibold">Type</th>
                 <th class="py-2.5 px-4 font-semibold">Reference / Note</th>
                 <th class="py-2.5 px-4 font-semibold">Status</th>
@@ -519,57 +708,53 @@
     </section>
 
     <!-- VIEW 4: ADMIN PANEL (PASSWORD AUTHENTICATION MODE) -->
-    <section id="adminDashboardView" class="hidden space-y-6">
+    <section id="adminDashboardView" class="hidden page-animate space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Admin Control Panel</h1>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">AUTHENTICATED</span>
+            <h1 class="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">Admin Control Panel</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">AUTHENTICATED</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500">Signed in as: <span id="adminUserEmailLabel" class="font-semibold text-slate-700"></span></p>
+          <p class="text-xs sm:text-sm text-slate-600">Signed in as: <span id="adminUserEmailLabel" class="font-bold text-indigo-800"></span></p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button data-admin-tab="overview" type="button" class="admin-tab-btn rounded-xl bg-slate-900 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Dashboard & Accounts</button>
-          <button data-admin-tab="transactions" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Transactions & Reports</button>
+          <button data-admin-tab="overview" type="button" class="admin-tab-btn rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">Dashboard &amp; Accounts</button>
+          <button data-admin-tab="transactions" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Transactions &amp; Reports</button>
           <button data-admin-tab="providers" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Wallet Provider Settings</button>
-          <button data-admin-tab="audit" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Audit & Migration</button>
+          <button data-admin-tab="audit" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Audit &amp; Migration</button>
         </div>
       </div>
 
       <!-- Admin KPI Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">Total Accounts</div>
-          <div id="adminKpiTotalAccounts" class="text-xl font-bold text-slate-900 mt-1">0</div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="admin-kpi-card bg-gradient-to-br from-white to-slate-100 border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">Total Accounts</div>
+          <div id="adminKpiTotalAccounts" class="tabular-nums text-2xl font-extrabold text-slate-900 mt-1">0</div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">bKash (Max 10)</div>
-          <div id="adminKpiBkashCount" class="text-xl font-bold text-pink-600 mt-1">0 / 10</div>
+        <div class="admin-kpi-card bg-gradient-to-br from-white to-pink-50 border border-pink-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-pink-600">bKash (Max 10)</div>
+          <div id="adminKpiBkashCount" class="tabular-nums text-2xl font-extrabold text-pink-700 mt-1">0 / 10</div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">Nagad (Max 5)</div>
-          <div id="adminKpiNagadCount" class="text-xl font-bold text-orange-600 mt-1">0 / 5</div>
+        <div class="admin-kpi-card bg-gradient-to-br from-white to-orange-50 border border-orange-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-orange-600">Nagad (Max 5)</div>
+          <div id="adminKpiNagadCount" class="tabular-nums text-2xl font-extrabold text-orange-700 mt-1">0 / 5</div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">Personal Customers</div>
-          <div id="adminKpiCustomerCount" class="text-xl font-bold text-indigo-600 mt-1">0</div>
+        <div class="admin-kpi-card bg-gradient-to-br from-white to-indigo-50 border border-indigo-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-indigo-600">Combined (bK+Ng)</div>
+          <div id="adminKpiCombinedBalance" class="tabular-nums text-xl font-extrabold text-indigo-950 mt-1">৳0.00</div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">Combined (bK+Ng)</div>
-          <div id="adminKpiCombinedBalance" class="text-xl font-bold text-slate-900 mt-1">৳0.00</div>
-        </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">Total Balance</div>
-          <div id="adminKpiCompactTotalBalance" class="text-xl font-bold text-emerald-700 mt-1">৳0.00</div>
+        <div class="admin-kpi-card bg-gradient-to-br from-emerald-600 to-teal-700 border border-emerald-500 p-4 shadow-md text-white">
+          <div class="text-xs font-semibold text-emerald-100">Total Balance</div>
+          <div id="adminKpiCompactTotalBalance" class="tabular-nums text-xl font-extrabold text-white mt-1">৳0.00</div>
         </div>
       </div>
 
       <!-- Admin Tab 1: Accounts Table -->
-      <div id="adminTabOverview" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div id="adminTabOverview" class="elevated-panel rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-bold text-slate-900">All Wallet Accounts & Customer Profiles</h2>
+          <h2 class="text-base font-extrabold text-slate-900">All Wallet Accounts</h2>
           <div class="flex items-center gap-2">
-            <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer">
               <input id="showArchivedAccountsToggle" type="checkbox" class="rounded border-slate-300" />
               Show Archived
             </label>
@@ -580,7 +765,7 @@
             <thead>
               <tr class="border-b border-slate-200 text-slate-500">
                 <th class="py-2.5 pr-3 font-semibold">Provider</th>
-                <th class="py-2.5 px-3 font-semibold">Account / Customer Name</th>
+                <th class="py-2.5 px-3 font-semibold">Account Name</th>
                 <th class="py-2.5 px-3 font-semibold">Status</th>
                 <th class="py-2.5 px-3 font-semibold text-right">Opening</th>
                 <th class="py-2.5 px-3 font-semibold text-right">Current Balance</th>
@@ -593,12 +778,12 @@
       </div>
 
       <!-- Admin Tab 2: All Transactions & Export -->
-      <div id="adminTabTransactions" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div id="adminTabTransactions" class="hidden elevated-panel rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-base font-bold text-slate-900">Master Transaction Ledger</h2>
+          <h2 class="text-base font-extrabold text-slate-900">Master Transaction Ledger</h2>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="exportCsvBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 text-xs font-semibold cursor-pointer">Export CSV</button>
-            <button id="printLedgerBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 text-xs font-semibold cursor-pointer">Print</button>
+            <button id="exportCsvBtn" type="button" class="rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-3 py-1.5 text-xs font-bold cursor-pointer">Export CSV</button>
+            <button id="printLedgerBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 text-xs font-bold cursor-pointer">Print</button>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -606,7 +791,7 @@
             <thead>
               <tr class="border-b border-slate-200 text-slate-500">
                 <th class="py-2.5 pr-3 font-semibold">Date</th>
-                <th class="py-2.5 px-3 font-semibold">Account / Customer</th>
+                <th class="py-2.5 px-3 font-semibold">Account</th>
                 <th class="py-2.5 px-3 font-semibold">Type</th>
                 <th class="py-2.5 px-3 font-semibold">Ref / Note</th>
                 <th class="py-2.5 px-3 font-semibold">Status</th>
@@ -620,80 +805,61 @@
       </div>
 
       <!-- Admin Tab 3: Wallet Provider Settings -->
-      <div id="adminTabProviders" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+      <div id="adminTabProviders" class="hidden elevated-panel rounded-2xl p-5 sm:p-6 space-y-6">
         <div>
-          <h2 class="text-base font-bold text-slate-900">Wallet Provider Settings</h2>
+          <h2 class="text-base font-extrabold text-slate-900">Wallet Provider Settings</h2>
           <p class="text-xs text-slate-500">Select an image for instant preview and save to update provider display names and logos.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- bKash Settings -->
-          <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="border border-pink-200 bg-gradient-to-br from-white to-pink-50/70 rounded-2xl p-4 space-y-3 shadow-sm">
             <div class="flex items-center justify-between">
-              <h3 class="font-bold text-pink-700">bKash Provider</h3>
-              <span id="bkashUploadStatus" class="text-[11px] font-medium text-slate-400">Ready</span>
+              <h3 class="font-extrabold text-pink-700">bKash Provider</h3>
+              <span id="bkashUploadStatus" class="text-[11px] font-semibold text-pink-500">Ready</span>
             </div>
             <div class="flex items-center gap-3">
               <div id="adminBkashLogoPreview" class="w-14 h-14 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-center overflow-hidden font-bold text-pink-700 shrink-0">bK</div>
               <div class="flex-1 space-y-2 min-w-0">
-                <input id="bkashDisplayNameInput" type="text" placeholder="Display Name (e.g. bKash)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+                <input id="bkashDisplayNameInput" type="text" placeholder="Display Name (e.g. bKash)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-white" />
                 <input id="bkashLogoFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-500 cursor-pointer" />
               </div>
             </div>
             <div class="flex items-center gap-2 pt-1">
-              <button id="saveBkashProviderBtn" type="button" class="rounded-xl bg-pink-600 hover:bg-pink-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Save bKash</button>
-              <button id="removeBkashLogoBtn" type="button" class="rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
+              <button id="saveBkashProviderBtn" type="button" class="rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-bold shadow-sm cursor-pointer">Save bKash</button>
+              <button id="removeBkashLogoBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
             </div>
           </div>
 
           <!-- Nagad Settings -->
-          <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="border border-orange-200 bg-gradient-to-br from-white to-orange-50/70 rounded-2xl p-4 space-y-3 shadow-sm">
             <div class="flex items-center justify-between">
-              <h3 class="font-bold text-orange-700">Nagad Provider</h3>
-              <span id="nagadUploadStatus" class="text-[11px] font-medium text-slate-400">Ready</span>
+              <h3 class="font-extrabold text-orange-700">Nagad Provider</h3>
+              <span id="nagadUploadStatus" class="text-[11px] font-semibold text-orange-500">Ready</span>
             </div>
             <div class="flex items-center gap-3">
               <div id="adminNagadLogoPreview" class="w-14 h-14 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center overflow-hidden font-bold text-orange-700 shrink-0">Ng</div>
               <div class="flex-1 space-y-2 min-w-0">
-                <input id="nagadDisplayNameInput" type="text" placeholder="Display Name (e.g. Nagad)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+                <input id="nagadDisplayNameInput" type="text" placeholder="Display Name (e.g. Nagad)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-white" />
                 <input id="nagadLogoFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-500 cursor-pointer" />
               </div>
             </div>
             <div class="flex items-center gap-2 pt-1">
-              <button id="saveNagadProviderBtn" type="button" class="rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Save Nagad</button>
-              <button id="removeNagadLogoBtn" type="button" class="rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
-            </div>
-          </div>
-
-          <!-- Personal Customer Settings -->
-          <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-bold text-indigo-700">Personal Customer</h3>
-              <span id="customerUploadStatus" class="text-[11px] font-medium text-slate-400">Ready</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <div id="adminCustomerLogoPreview" class="w-14 h-14 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center overflow-hidden font-bold text-indigo-700 shrink-0">PC</div>
-              <div class="flex-1 space-y-2 min-w-0">
-                <input id="customerDisplayNameInput" type="text" placeholder="Display Name (e.g. Personal Customer)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
-                <input id="customerLogoFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-500 cursor-pointer" />
-              </div>
-            </div>
-            <div class="flex items-center gap-2 pt-1">
-              <button id="saveCustomerProviderBtn" type="button" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Save Customer</button>
-              <button id="removeCustomerLogoBtn" type="button" class="rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
+              <button id="saveNagadProviderBtn" type="button" class="rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-bold shadow-sm cursor-pointer">Save Nagad</button>
+              <button id="removeNagadLogoBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Admin Tab 4: Audit Logs & localStorage Migration -->
-      <div id="adminTabAudit" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <div id="adminTabAudit" class="hidden elevated-panel rounded-2xl p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-slate-900">localStorage Migration & Audit Logs</h2>
+            <h2 class="text-base font-extrabold text-slate-900">localStorage Migration &amp; Audit Logs</h2>
             <p class="text-xs text-slate-500">Safely migrate legacy local browser records to Firestore without overwriting existing data.</p>
           </div>
-          <button id="runMigrationBtn" type="button" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 text-xs font-semibold cursor-pointer">
+          <button id="runMigrationBtn" type="button" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-3.5 py-2 text-xs font-bold shadow-sm cursor-pointer">
             Migrate localStorage to Firestore
           </button>
         </div>
@@ -703,15 +869,15 @@
   </main>
 
   <!-- Footer -->
-  <footer class="no-print bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+  <footer class="no-print bg-white/80 backdrop-blur border-t border-slate-200/80 py-4 px-4 text-center text-xs text-slate-500">
     Private Multi-Wallet Record System &bull; Not affiliated with bKash Limited or Nagad.
   </footer>
 
-  <!-- MODAL 1: ADD / EDIT ACCOUNT OR CUSTOMER PROFILE -->
+  <!-- MODAL 1: ADD / EDIT ACCOUNT -->
   <div id="accountModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full p-6 shadow-xl my-8">
+    <div class="modal-dialog-anim bg-white rounded-2xl border border-slate-200 max-w-xl w-full p-6 shadow-2xl my-8">
       <div class="flex items-center justify-between mb-4">
-        <h3 id="accountModalTitle" class="text-lg font-bold text-slate-900">Add Wallet / Customer</h3>
+        <h3 id="accountModalTitle" class="text-lg font-extrabold text-slate-900">Add Wallet</h3>
         <button type="button" data-close-modal="accountModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
       </div>
 
@@ -720,11 +886,10 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Provider / Type</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Provider</label>
             <select id="accProvider" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
               <option value="bKash">bKash</option>
               <option value="Nagad">Nagad</option>
-              <option value="Personal Customer">Personal Customer</option>
             </select>
           </div>
           <div>
@@ -740,7 +905,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label id="accNameLabel" class="block text-xs font-semibold text-slate-700 mb-1">Account Name / Number *</label>
-            <input id="accName" type="text" required placeholder="e.g. 017XXXXXXXX or Customer Name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="accName" type="text" required placeholder="e.g. 017XXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Balance (BDT)</label>
@@ -795,7 +960,7 @@
           <button type="button" data-close-modal="accountModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
             Cancel
           </button>
-          <button id="accountSubmitBtn" type="submit" class="rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
+          <button id="accountSubmitBtn" type="submit" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
             Add Wallet
           </button>
         </div>
@@ -805,16 +970,16 @@
 
   <!-- MODAL 2: NEW / EDIT TRANSACTION -->
   <div id="transactionModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl my-8">
+    <div class="modal-dialog-anim bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-2xl my-8">
       <div class="flex items-center justify-between mb-4">
-        <h3 id="transactionModalTitle" class="text-lg font-bold text-slate-900">Record Transaction</h3>
+        <h3 id="transactionModalTitle" class="text-lg font-extrabold text-slate-900">Record Transaction</h3>
         <button type="button" data-close-modal="transactionModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
       </div>
 
       <form id="transactionForm" class="space-y-4">
         <input type="hidden" id="editTransactionId" />
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Wallet Account / Customer Profile</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Wallet Account</label>
           <select id="txAccountSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"></select>
         </div>
 
@@ -839,7 +1004,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Date & Time</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date &amp; Time</label>
             <input id="txDateInput" type="datetime-local" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
@@ -865,7 +1030,7 @@
           <button type="button" data-close-modal="transactionModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
             Cancel
           </button>
-          <button id="txSubmitBtn" type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
+          <button id="txSubmitBtn" type="submit" class="rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
             Save Transaction
           </button>
         </div>
@@ -875,9 +1040,9 @@
 
   <!-- MODAL 3: MANUAL BALANCE ADJUSTMENT -->
   <div id="adjustmentModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+    <div class="modal-dialog-anim bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-slate-900">Manual Balance Adjustment</h3>
+        <h3 class="text-lg font-extrabold text-slate-900">Manual Balance Adjustment</h3>
         <button type="button" data-close-modal="adjustmentModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
       </div>
       <form id="adjustmentForm" class="space-y-4">
@@ -898,7 +1063,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" data-close-modal="adjustmentModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
-          <button id="adjSubmitBtn" type="submit" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Save Adjustment</button>
+          <button id="adjSubmitBtn" type="submit" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">Save Adjustment</button>
         </div>
       </form>
     </div>
@@ -906,9 +1071,9 @@
 
   <!-- MODAL 4: ADMIN SIGN IN (GMAIL / EMAIL & PASSWORD) -->
   <div id="adminLoginModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+    <div class="modal-dialog-anim bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-slate-900">Admin Sign In</h3>
+        <h3 class="text-lg font-extrabold text-slate-900">Admin Sign In</h3>
         <button type="button" data-close-modal="adminLoginModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
       </div>
       <form id="adminLoginForm" class="space-y-4">
@@ -922,7 +1087,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" data-close-modal="adminLoginModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
-          <button id="adminLoginSubmitBtn" type="submit" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Sign In</button>
+          <button id="adminLoginSubmitBtn" type="submit" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">Sign In</button>
         </div>
       </form>
     </div>
@@ -973,8 +1138,6 @@
     const TIMEZONE = "Asia/Dhaka";
 
     const TX_META = {
-      RECEIVABLE: { label: "আমি পাবো (Receivable)", direction: "CREDIT", sign: 1 },
-      PAYABLE: { label: "আমি দেবো (Payable)", direction: "DEBIT", sign: -1 },
       CASH_IN: { label: "Cash In", direction: "CREDIT", sign: 1 },
       RECEIVE_MONEY: { label: "Receive Money", direction: "CREDIT", sign: 1 },
       OTHER_MONEY_IN: { label: "Other Money In", direction: "CREDIT", sign: 1 },
@@ -1005,20 +1168,17 @@
       auditLogs: [],
       providerSettings: {
         bKash: { displayName: "bKash", logoUrl: "", storagePath: "" },
-        Nagad: { displayName: "Nagad", logoUrl: "", storagePath: "" },
-        "Personal Customer": { displayName: "Personal Customer", logoUrl: "", storagePath: "" }
+        Nagad: { displayName: "Nagad", logoUrl: "", storagePath: "" }
       },
       pendingLogoDrafts: {
         bKash: null,
-        Nagad: null,
-        "Personal Customer": null
+        Nagad: null
       },
       isSubmittingAccount: false,
       isSubmittingTx: false,
       isSavingProvider: {
         bKash: false,
-        Nagad: false,
-        "Personal Customer": false
+        Nagad: false
       },
       currentTxIdempotencyKey: null,
       unsubscribers: [],
@@ -1061,18 +1221,19 @@
       const container = document.getElementById("toastContainer");
       if (!container) return;
       const styles = {
-        success: "bg-emerald-900 text-white border-emerald-700",
-        error: "bg-rose-900 text-white border-rose-700",
-        warning: "bg-amber-900 text-white border-amber-700",
-        info: "bg-slate-900 text-white border-slate-700"
+        success: "bg-gradient-to-r from-emerald-700 to-teal-700 text-white border-emerald-500",
+        error: "bg-gradient-to-r from-rose-700 to-red-700 text-white border-rose-500",
+        warning: "bg-gradient-to-r from-amber-600 to-orange-600 text-white border-amber-400",
+        info: "bg-gradient-to-r from-slate-900 to-indigo-900 text-white border-indigo-700"
       };
       const el = document.createElement("div");
-      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg ${styles[type] || styles.info}`;
+      el.className = `toast-anim pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl ${styles[type] || styles.info}`;
       el.textContent = message;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = "0";
-        el.style.transition = "opacity 250ms ease";
+        el.style.transform = "translateX(20px)";
+        el.style.transition = "opacity 250ms ease, transform 250ms ease";
         setTimeout(() => el.remove(), 260);
       }, 3600);
     }
@@ -1118,7 +1279,7 @@
     }
 
     function buildProviderPhoneLockId(provider, normalizedPhone) {
-      const safeProvider = provider === "Nagad" ? "Nagad" : provider === "Personal Customer" ? "PersonalCustomer" : "bKash";
+      const safeProvider = provider === "Nagad" ? "Nagad" : "bKash";
       return `${safeProvider}_${normalizedPhone}`;
     }
 
@@ -1163,7 +1324,7 @@
       const badge = document.getElementById("dbStatusBadge");
       if (!isFirebaseConfigured) {
         if (badge) {
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Configure Firebase`;
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 status-pulse"></span> Configure Firebase`;
         }
         syncAdminHeaderUI();
         renderAll();
@@ -1176,8 +1337,8 @@
       storage = getStorage(app);
 
       if (badge) {
-        badge.className = "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Firebase Connected`;
+        badge.className = "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 status-pulse"></span> Firebase Connected`;
       }
 
       setPersistence(auth, browserLocalPersistence).catch(() => {});
@@ -1209,20 +1370,21 @@
           const data = snap.data();
           if (data.bKash) state.providerSettings.bKash = { ...state.providerSettings.bKash, ...data.bKash };
           if (data.Nagad) state.providerSettings.Nagad = { ...state.providerSettings.Nagad, ...data.Nagad };
-          if (data["Personal Customer"]) {
-            state.providerSettings["Personal Customer"] = { ...state.providerSettings["Personal Customer"], ...data["Personal Customer"] };
-          }
           renderAll();
         }
       }, () => {});
 
       const unsubPubAcc = onSnapshot(collection(db, "public_accounts"), (snap) => {
-        state.publicAccounts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.publicAccounts = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((a) => a.provider === "bKash" || a.provider === "Nagad");
         renderAll();
       }, () => {});
 
       const unsubPubTx = onSnapshot(collection(db, "public_transactions"), (snap) => {
-        state.publicTransactions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.publicTransactions = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((t) => t.provider === "bKash" || t.provider === "Nagad");
         renderAll();
       }, () => {});
 
@@ -1234,12 +1396,16 @@
       if (!db || !hasAdminAccess()) return;
 
       const unsubAcc = onSnapshot(collection(db, "accounts"), (snap) => {
-        state.accounts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.accounts = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((a) => a.provider === "bKash" || a.provider === "Nagad");
         renderAll();
       }, (err) => console.error(err));
 
       const unsubTx = onSnapshot(query(collection(db, "transactions"), orderBy("transactionDate", "desc")), (snap) => {
-        state.transactions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.transactions = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((t) => t.provider === "bKash" || t.provider === "Nagad");
         renderAll();
       }, (err) => console.error(err));
 
@@ -1342,47 +1508,6 @@
       ).length;
     }
 
-    function computeCustomerLedgerSummary(customerAccount) {
-      const opening = Number(customerAccount?.openingBalance || 0);
-      let receivableTotal = opening > 0 ? opening : 0;
-      let payableTotal = opening < 0 ? Math.abs(opening) : 0;
-
-      const txs = getTransactionsSource().filter(
-        (t) => t.accountId === customerAccount?.id && t.status === "COMPLETED"
-      );
-
-      for (const tx of txs) {
-        const amt = Number(tx.amount || 0);
-        if (tx.transactionType === "RECEIVABLE") {
-          receivableTotal += amt;
-        } else if (tx.transactionType === "PAYABLE") {
-          payableTotal += amt;
-        } else if (tx.direction === "CREDIT") {
-          receivableTotal += amt;
-        } else if (tx.direction === "DEBIT") {
-          payableTotal += amt;
-        }
-      }
-
-      const netBalance = receivableTotal - payableTotal;
-      return { receivableTotal, payableTotal, netBalance };
-    }
-
-    function computeAllCustomerTotals(customerAccounts) {
-      let totalReceivable = 0;
-      let totalPayable = 0;
-      let netBalance = 0;
-
-      for (const acc of customerAccounts) {
-        const sum = computeCustomerLedgerSummary(acc);
-        totalReceivable += sum.receivableTotal;
-        totalPayable += sum.payableTotal;
-        netBalance += sum.netBalance;
-      }
-
-      return { totalReceivable, totalPayable, netBalance };
-    }
-
     function computeAccountStats(accountId, referenceDate = new Date()) {
       const todayParts = getDhakaDateParts(referenceDate);
       const txs = getTransactionsSource().filter(
@@ -1413,11 +1538,11 @@
 
         if (isToday) {
           if (tx.transactionType === "CASH_IN") stats.todayCashIn += amt;
-          if (tx.transactionType === "RECEIVE_MONEY" || tx.transactionType === "RECEIVABLE") stats.todayReceive += amt;
+          if (tx.transactionType === "RECEIVE_MONEY") stats.todayReceive += amt;
           if (tx.transactionType === "OTHER_MONEY_IN") stats.todayOtherIn += amt;
           if (tx.transactionType === "SEND_MONEY") stats.todaySend += amt;
           if (tx.transactionType === "CASH_OUT") stats.todayCashOut += amt;
-          if (tx.transactionType === "PAYMENT" || tx.transactionType === "PAYABLE") stats.todayPayment += amt;
+          if (tx.transactionType === "PAYMENT") stats.todayPayment += amt;
           if (tx.transactionType === "OTHER_MONEY_OUT") stats.todayOtherOut += amt;
         }
 
@@ -1439,7 +1564,6 @@
       const meta = TX_META[transactionType];
       if (!meta) return warnings;
 
-      const isCustomer = account.provider === "Personal Customer";
       const currentBal = Number(account.currentBalance || 0);
       const excludedTx = excludeTxId ? state.transactions.find((t) => t.id === excludeTxId) : null;
       const excludedDelta = excludedTx && excludedTx.status === "COMPLETED" && TX_META[excludedTx.transactionType]
@@ -1449,71 +1573,29 @@
       const baseBal = currentBal - excludedDelta;
       const nextBal = baseBal + meta.sign * amount;
 
-      if (!isCustomer && nextBal < 0) {
+      if (nextBal < 0) {
         warnings.push(`Insufficient balance: resulting balance would be ${formatBDT(nextBal)}.`);
       }
 
-      if (!isCustomer) {
-        const stats = computeAccountStats(account.id, txDateObj);
-        const checks = [
-          { match: transactionType === "SEND_MONEY", label: "Daily Send Money limit", limit: Number(account.dailySendLimit || 0), used: stats.todaySend },
-          { match: transactionType === "SEND_MONEY", label: "Monthly Send Money limit", limit: Number(account.monthlySendLimit || 0), used: stats.monthlySend },
-          { match: transactionType === "CASH_OUT", label: "Daily Cash Out limit", limit: Number(account.dailyCashOutLimit || 0), used: stats.todayCashOut },
-          { match: transactionType === "CASH_OUT", label: "Monthly Cash Out limit", limit: Number(account.monthlyCashOutLimit || 0), used: stats.monthlyCashOut },
-          { match: transactionType === "CASH_IN", label: "Daily Cash In limit", limit: Number(account.dailyCashInLimit || 0), used: stats.todayCashIn },
-          { match: transactionType === "CASH_IN", label: "Monthly Cash In limit", limit: Number(account.monthlyCashInLimit || 0), used: stats.monthlyCashIn },
-          { match: transactionType === "PAYMENT", label: "Daily Payment limit", limit: Number(account.dailyPaymentLimit || 0), used: stats.todayPayment },
-          { match: transactionType === "PAYMENT", label: "Monthly Payment limit", limit: Number(account.monthlyPaymentLimit || 0), used: stats.monthlyPayment }
-        ];
+      const stats = computeAccountStats(account.id, txDateObj);
+      const checks = [
+        { match: transactionType === "SEND_MONEY", label: "Daily Send Money limit", limit: Number(account.dailySendLimit || 0), used: stats.todaySend },
+        { match: transactionType === "SEND_MONEY", label: "Monthly Send Money limit", limit: Number(account.monthlySendLimit || 0), used: stats.monthlySend },
+        { match: transactionType === "CASH_OUT", label: "Daily Cash Out limit", limit: Number(account.dailyCashOutLimit || 0), used: stats.todayCashOut },
+        { match: transactionType === "CASH_OUT", label: "Monthly Cash Out limit", limit: Number(account.monthlyCashOutLimit || 0), used: stats.monthlyCashOut },
+        { match: transactionType === "CASH_IN", label: "Daily Cash In limit", limit: Number(account.dailyCashInLimit || 0), used: stats.todayCashIn },
+        { match: transactionType === "CASH_IN", label: "Monthly Cash In limit", limit: Number(account.monthlyCashInLimit || 0), used: stats.monthlyCashIn },
+        { match: transactionType === "PAYMENT", label: "Daily Payment limit", limit: Number(account.dailyPaymentLimit || 0), used: stats.todayPayment },
+        { match: transactionType === "PAYMENT", label: "Monthly Payment limit", limit: Number(account.monthlyPaymentLimit || 0), used: stats.monthlyPayment }
+      ];
 
-        for (const c of checks) {
-          if (c.match && c.limit > 0 && c.used + amount > c.limit) {
-            warnings.push(`${c.label} exceeded (${formatBDT(c.used + amount)} / ${formatBDT(c.limit)}).`);
-          }
+      for (const c of checks) {
+        if (c.match && c.limit > 0 && c.used + amount > c.limit) {
+          warnings.push(`${c.label} exceeded (${formatBDT(c.used + amount)} / ${formatBDT(c.limit)}).`);
         }
       }
 
       return warnings;
-    }
-
-    function syncAccountModalProviderUI(providerValue) {
-      const isCustomer = providerValue === "Personal Customer";
-      document.getElementById("accountLimitsSection")?.classList.toggle("hidden", isCustomer);
-      const nameLabel = document.getElementById("accNameLabel");
-      const nameInput = document.getElementById("accName");
-      if (nameLabel) {
-        nameLabel.textContent = isCustomer ? "Customer Name *" : "Account Name / Number *";
-      }
-      if (nameInput) {
-        nameInput.placeholder = isCustomer ? "e.g. Rahim Uddin" : "e.g. 017XXXXXXXX";
-      }
-    }
-
-    function syncTxTypeOptionsForAccount(account, selectedType = null) {
-      const sel = document.getElementById("txTypeSelect");
-      if (!sel) return;
-      const isCustomer = account?.provider === "Personal Customer";
-
-      if (isCustomer) {
-        sel.innerHTML = `
-          <option value="RECEIVABLE">আমি পাবো (Receivable +)</option>
-          <option value="PAYABLE">আমি দেবো (Payable -)</option>
-        `;
-        sel.value = selectedType === "PAYABLE" ? "PAYABLE" : "RECEIVABLE";
-      } else {
-        sel.innerHTML = `
-          <option value="CASH_IN">Cash In (Credit)</option>
-          <option value="RECEIVE_MONEY">Receive Money (Credit)</option>
-          <option value="OTHER_MONEY_IN">Other Money In (Credit)</option>
-          <option value="SEND_MONEY">Send Money (Debit)</option>
-          <option value="CASH_OUT">Cash Out (Debit)</option>
-          <option value="PAYMENT">Payment (Debit)</option>
-          <option value="OTHER_MONEY_OUT">Other Money Out (Debit)</option>
-        `;
-        if (selectedType && sel.querySelector(`option[value="${selectedType}"]`)) {
-          sel.value = selectedType;
-        }
-      }
     }
 
     async function handleSaveAccount(e) {
@@ -1531,7 +1613,6 @@
       const originalBtnLabel = isEditing ? "Save Account" : "Add Wallet";
 
       const provider = document.getElementById("accProvider").value;
-      const isCustomer = provider === "Personal Customer";
       const status = document.getElementById("accStatus").value;
       const accountName = document.getElementById("accName").value.trim();
       const phoneNumber = accountName;
@@ -1539,48 +1620,34 @@
       const description = document.getElementById("accDescription").value.trim();
       const openingBalance = Number(document.getElementById("accOpeningBalance").value || 0);
 
-      const limitsPayload = isCustomer
-        ? {
-            dailySendLimit: 0, monthlySendLimit: 0,
-            dailyCashOutLimit: 0, monthlyCashOutLimit: 0,
-            dailyCashInLimit: 0, monthlyCashInLimit: 0,
-            dailyPaymentLimit: 0, monthlyPaymentLimit: 0
-          }
-        : {
-            dailySendLimit: Number(document.getElementById("limitDailySend").value || 0),
-            monthlySendLimit: Number(document.getElementById("limitMonthlySend").value || 0),
-            dailyCashOutLimit: Number(document.getElementById("limitDailyCashOut").value || 0),
-            monthlyCashOutLimit: Number(document.getElementById("limitMonthlyCashOut").value || 0),
-            dailyCashInLimit: Number(document.getElementById("limitDailyCashIn").value || 0),
-            monthlyCashInLimit: Number(document.getElementById("limitMonthlyCashIn").value || 0),
-            dailyPaymentLimit: Number(document.getElementById("limitDailyPayment").value || 0),
-            monthlyPaymentLimit: Number(document.getElementById("limitMonthlyPayment").value || 0)
-          };
+      const limitsPayload = {
+        dailySendLimit: Number(document.getElementById("limitDailySend").value || 0),
+        monthlySendLimit: Number(document.getElementById("limitMonthlySend").value || 0),
+        dailyCashOutLimit: Number(document.getElementById("limitDailyCashOut").value || 0),
+        monthlyCashOutLimit: Number(document.getElementById("limitMonthlyCashOut").value || 0),
+        dailyCashInLimit: Number(document.getElementById("limitDailyCashIn").value || 0),
+        monthlyCashInLimit: Number(document.getElementById("limitMonthlyCashIn").value || 0),
+        dailyPaymentLimit: Number(document.getElementById("limitDailyPayment").value || 0),
+        monthlyPaymentLimit: Number(document.getElementById("limitMonthlyPayment").value || 0)
+      };
 
       if (!accountName) {
-        showToast(isCustomer ? "Customer name is required." : "Account name or number is required.", "error");
+        showToast("Account name or number is required.", "error");
         return;
       }
 
-      if (provider === "bKash" || provider === "Nagad") {
-        const maxForProvider = provider === "bKash" ? MAX_BKASH_ACCOUNTS : MAX_NAGAD_ACCOUNTS;
-        const activeProviderCount = countProviderAccounts(provider, editId || null);
-        if (status !== "ARCHIVED" && activeProviderCount >= maxForProvider) {
-          showToast(`Maximum ${maxForProvider} ${provider} accounts allowed.`, "error");
-          return;
-        }
+      const maxForProvider = provider === "bKash" ? MAX_BKASH_ACCOUNTS : MAX_NAGAD_ACCOUNTS;
+      const activeProviderCount = countProviderAccounts(provider, editId || null);
+      if (status !== "ARCHIVED" && activeProviderCount >= maxForProvider) {
+        showToast(`Maximum ${maxForProvider} ${provider} accounts allowed.`, "error");
+        return;
       }
 
-      const duplicateMsg =
-        provider === "Nagad"
-          ? "This Nagad number already exists."
-          : provider === "Personal Customer"
-            ? "This customer profile already exists."
-            : "This bKash number already exists.";
+      const duplicateMsg = provider === "Nagad"
+        ? "This Nagad number already exists."
+        : "This bKash number already exists.";
 
-      const uniqueKey = isCustomer
-        ? accountName.toLowerCase()
-        : (normalizedPhone || accountName.toLowerCase());
+      const uniqueKey = normalizedPhone || accountName.toLowerCase();
 
       state.isSubmittingAccount = true;
       if (submitBtn) {
@@ -1635,27 +1702,22 @@
             });
 
             transaction.set(docRef("accounts", newId), payload);
-            if (!isCustomer) {
-              transaction.set(docRef("limit_settings", newId), {
-                accountId: newId,
-                ...limitsPayload,
-                updatedAt: serverTimestamp()
-              });
-            }
+            transaction.set(docRef("limit_settings", newId), {
+              accountId: newId,
+              ...limitsPayload,
+              updatedAt: serverTimestamp()
+            });
           });
 
           await syncPublicAccountProjection(newId, payload);
           await writeAuditLog("ACCOUNT_CREATED", `Created ${provider} entry "${accountName}" (${newId}).`);
-          showToast(`${provider} profile added.`, "success");
+          showToast(`${provider} account added.`, "success");
         } else {
           const existing = state.accounts.find((a) => a.id === editId);
           if (!existing) throw new Error("Account not found");
 
           const oldProvider = existing.provider;
-          const oldIsCustomer = oldProvider === "Personal Customer";
-          const oldKey = oldIsCustomer
-            ? String(existing.accountName || "").trim().toLowerCase()
-            : (normalizePhoneNumber(existing.phoneNumber || existing.accountName) || String(existing.accountName || "").trim().toLowerCase());
+          const oldKey = normalizePhoneNumber(existing.phoneNumber || existing.accountName) || String(existing.accountName || "").trim().toLowerCase();
           const oldLockId = buildProviderPhoneLockId(oldProvider, oldKey);
           const newLockId = buildProviderPhoneLockId(provider, uniqueKey);
 
@@ -1709,13 +1771,11 @@
               currentBalance: nextBalance,
               updatedAt: serverTimestamp()
             });
-            if (!isCustomer) {
-              transaction.set(docRef("limit_settings", editId), {
-                accountId: editId,
-                ...limitsPayload,
-                updatedAt: serverTimestamp()
-              });
-            }
+            transaction.set(docRef("limit_settings", editId), {
+              accountId: editId,
+              ...limitsPayload,
+              updatedAt: serverTimestamp()
+            });
           });
 
           await syncPublicAccountProjection(editId, { ...existing, ...updatedFields, currentBalance: nextBalance });
@@ -1725,7 +1785,6 @@
 
         document.getElementById("accountForm").reset();
         document.getElementById("editAccountId").value = "";
-        syncAccountModalProviderUI("bKash");
         closeModal("accountModal");
       } catch (err) {
         console.error(err);
@@ -2112,12 +2171,7 @@
     }
 
     async function handleLogoFileSelected(providerKey, file) {
-      const statusId =
-        providerKey === "bKash"
-          ? "bkashUploadStatus"
-          : providerKey === "Nagad"
-            ? "nagadUploadStatus"
-            : "customerUploadStatus";
+      const statusId = providerKey === "bKash" ? "bkashUploadStatus" : "nagadUploadStatus";
       const statusEl = document.getElementById(statusId);
       if (!file) {
         state.pendingLogoDrafts[providerKey] = null;
@@ -2152,15 +2206,12 @@
     function renderProviderPreviews() {
       const bkashCfg = state.providerSettings.bKash || {};
       const nagadCfg = state.providerSettings.Nagad || {};
-      const custCfg = state.providerSettings["Personal Customer"] || {};
 
       const bkashPreviewUrl = state.pendingLogoDrafts.bKash?.previewUrl || bkashCfg.logoUrl || "";
       const nagadPreviewUrl = state.pendingLogoDrafts.Nagad?.previewUrl || nagadCfg.logoUrl || "";
-      const custPreviewUrl = state.pendingLogoDrafts["Personal Customer"]?.previewUrl || custCfg.logoUrl || "";
 
       const bkashBox = document.getElementById("adminBkashLogoPreview");
       const nagadBox = document.getElementById("adminNagadLogoPreview");
-      const custBox = document.getElementById("adminCustomerLogoPreview");
 
       if (bkashBox) {
         bkashBox.innerHTML = bkashPreviewUrl
@@ -2172,11 +2223,6 @@
           ? `<img src="${nagadPreviewUrl}" alt="Nagad preview" class="w-full h-full object-contain" />`
           : `<span class="text-orange-700 font-extrabold text-base">Ng</span>`;
       }
-      if (custBox) {
-        custBox.innerHTML = custPreviewUrl
-          ? `<img src="${custPreviewUrl}" alt="Personal Customer preview" class="w-full h-full object-contain" />`
-          : `<span class="text-indigo-700 font-extrabold text-base">PC</span>`;
-      }
     }
 
     async function saveProviderSettings(providerKey) {
@@ -2184,30 +2230,10 @@
       if (!actor || !db) return;
       if (state.isSavingProvider[providerKey]) return;
 
-      const nameInputId =
-        providerKey === "bKash"
-          ? "bkashDisplayNameInput"
-          : providerKey === "Nagad"
-            ? "nagadDisplayNameInput"
-            : "customerDisplayNameInput";
-      const fileInputId =
-        providerKey === "bKash"
-          ? "bkashLogoFileInput"
-          : providerKey === "Nagad"
-            ? "nagadLogoFileInput"
-            : "customerLogoFileInput";
-      const saveBtnId =
-        providerKey === "bKash"
-          ? "saveBkashProviderBtn"
-          : providerKey === "Nagad"
-            ? "saveNagadProviderBtn"
-            : "saveCustomerProviderBtn";
-      const statusId =
-        providerKey === "bKash"
-          ? "bkashUploadStatus"
-          : providerKey === "Nagad"
-            ? "nagadUploadStatus"
-            : "customerUploadStatus";
+      const nameInputId = providerKey === "bKash" ? "bkashDisplayNameInput" : "nagadDisplayNameInput";
+      const fileInputId = providerKey === "bKash" ? "bkashLogoFileInput" : "nagadLogoFileInput";
+      const saveBtnId = providerKey === "bKash" ? "saveBkashProviderBtn" : "saveNagadProviderBtn";
+      const statusId = providerKey === "bKash" ? "bkashUploadStatus" : "nagadUploadStatus";
 
       const saveBtn = document.getElementById(saveBtnId);
       const statusEl = document.getElementById(statusId);
@@ -2265,12 +2291,7 @@
         state.isSavingProvider[providerKey] = false;
         if (saveBtn) {
           saveBtn.disabled = false;
-          saveBtn.textContent =
-            providerKey === "bKash"
-              ? "Save bKash"
-              : providerKey === "Nagad"
-                ? "Save Nagad"
-                : "Save Customer";
+          saveBtn.textContent = providerKey === "bKash" ? "Save bKash" : "Save Nagad";
         }
       }
     }
@@ -2279,18 +2300,8 @@
       const actor = getActiveActor();
       if (!actor || !db) return;
       const current = state.providerSettings[providerKey] || {};
-      const fileInputId =
-        providerKey === "bKash"
-          ? "bkashLogoFileInput"
-          : providerKey === "Nagad"
-            ? "nagadLogoFileInput"
-            : "customerLogoFileInput";
-      const statusId =
-        providerKey === "bKash"
-          ? "bkashUploadStatus"
-          : providerKey === "Nagad"
-            ? "nagadUploadStatus"
-            : "customerUploadStatus";
+      const fileInputId = providerKey === "bKash" ? "bkashLogoFileInput" : "nagadLogoFileInput";
+      const statusId = providerKey === "bKash" ? "bkashUploadStatus" : "nagadUploadStatus";
 
       try {
         if (current.storagePath && storage) {
@@ -2332,17 +2343,12 @@
           return;
         }
 
-        for (const item of parsed) {
+        const walletItems = parsed.filter((item) => item.provider !== "Personal Customer");
+        for (const item of walletItems) {
           const accId = item.accountId || item.id || ("acc_mig_" + crypto.randomUUID());
           const accName = item.accountName || item.name || item.phoneNumber || item.phone || "Migrated Account";
-          const provider = item.provider === "Nagad"
-            ? "Nagad"
-            : item.provider === "Personal Customer"
-              ? "Personal Customer"
-              : "bKash";
-          const normPhone = provider === "Personal Customer"
-            ? accName.toLowerCase()
-            : normalizePhoneNumber(item.phoneNumber || item.phone || accName);
+          const provider = item.provider === "Nagad" ? "Nagad" : "bKash";
+          const normPhone = normalizePhoneNumber(item.phoneNumber || item.phone || accName);
           const payload = {
             id: accId,
             accountId: accId,
@@ -2371,8 +2377,8 @@
         }
 
         localStorage.setItem("mwm_migrated_v1", "true");
-        await writeAuditLog("LOCALSTORAGE_MIGRATED", `Migrated ${parsed.length} accounts from localStorage.`);
-        showToast(`Migrated ${parsed.length} accounts cleanly.`, "success");
+        await writeAuditLog("LOCALSTORAGE_MIGRATED", `Migrated ${walletItems.length} accounts from localStorage.`);
+        showToast(`Migrated ${walletItems.length} accounts cleanly.`, "success");
       } catch (err) {
         console.error(err);
         showToast("Migration failed: " + (err.message || "Unknown error"), "error");
@@ -2445,9 +2451,6 @@
       if (provider === "Nagad") {
         return `<span class="text-orange-600 font-extrabold text-base">Ng</span>`;
       }
-      if (provider === "Personal Customer") {
-        return `<span class="text-indigo-600 font-extrabold text-base">PC</span>`;
-      }
       return `<span class="text-pink-600 font-extrabold text-base">bK</span>`;
     }
 
@@ -2461,9 +2464,6 @@
       const nagadActive = activeAccounts
         .filter((a) => a.provider === "Nagad")
         .sort((a, b) => (a.accountName || "").localeCompare(b.accountName || ""));
-      const customerActive = activeAccounts
-        .filter((a) => a.provider === "Personal Customer")
-        .sort((a, b) => (a.accountName || "").localeCompare(b.accountName || ""));
 
       const walletActiveAccounts = [...bkashActive, ...nagadActive];
       const walletAccountIds = new Set(walletActiveAccounts.map((a) => a.id));
@@ -2472,47 +2472,33 @@
       const nagadBalance = nagadActive.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
       const combinedBalance = bkashBalance + nagadBalance;
 
-      const customerTotals = computeAllCustomerTotals(customerActive);
-      const compactTotalBalance = combinedBalance + customerTotals.totalReceivable - customerTotals.totalPayable;
-
       document.getElementById("publicCombinedBalance").textContent = formatBDT(combinedBalance);
-      document.getElementById("publicCompactTotalBalance").textContent = formatBDT(compactTotalBalance);
+      document.getElementById("publicCompactTotalBalance").textContent = formatBDT(combinedBalance);
 
       document.getElementById("publicBkashActiveCount").textContent = String(bkashActive.length);
       document.getElementById("publicNagadActiveCount").textContent = String(nagadActive.length);
-      document.getElementById("publicCustomerActiveCount").textContent = String(customerActive.length);
 
       document.getElementById("publicBkashTotalBalance").textContent = formatBDT(bkashBalance);
       document.getElementById("publicNagadTotalBalance").textContent = formatBDT(nagadBalance);
-      document.getElementById("publicTotalReceivable").textContent = formatBDT(customerTotals.totalReceivable);
-      document.getElementById("publicTotalPayable").textContent = formatBDT(customerTotals.totalPayable);
-      document.getElementById("publicCustomerNetBalance").textContent = formatBDT(customerTotals.netBalance);
 
       document.getElementById("publicTotalActiveWallets").textContent = String(walletActiveAccounts.length);
 
       const bkashCfg = state.providerSettings.bKash || {};
       const nagadCfg = state.providerSettings.Nagad || {};
-      const custCfg = state.providerSettings["Personal Customer"] || {};
 
       document.getElementById("bkashDisplayName").textContent = bkashCfg.displayName || "bKash";
       document.getElementById("nagadDisplayName").textContent = nagadCfg.displayName || "Nagad";
-      document.getElementById("customerDisplayName").textContent = custCfg.displayName || "Personal Customer";
 
       document.getElementById("bkashLogoContainer").innerHTML = renderProviderLogoHtml("bKash", "w-11 h-11");
       document.getElementById("nagadLogoContainer").innerHTML = renderProviderLogoHtml("Nagad", "w-11 h-11");
-      document.getElementById("customerLogoContainer").innerHTML = renderProviderLogoHtml("Personal Customer", "w-11 h-11");
 
       const bkashNameInput = document.getElementById("bkashDisplayNameInput");
       const nagadNameInput = document.getElementById("nagadDisplayNameInput");
-      const custNameInput = document.getElementById("customerDisplayNameInput");
       if (bkashNameInput && document.activeElement !== bkashNameInput) {
         bkashNameInput.value = bkashCfg.displayName || "bKash";
       }
       if (nagadNameInput && document.activeElement !== nagadNameInput) {
         nagadNameInput.value = nagadCfg.displayName || "Nagad";
-      }
-      if (custNameInput && document.activeElement !== custNameInput) {
-        custNameInput.value = custCfg.displayName || "Personal Customer";
       }
       renderProviderPreviews();
 
@@ -2543,12 +2529,7 @@
       document.getElementById("publicMonthlyVolume").textContent = formatBDT(monthlyVol);
 
       if (state.currentView === "provider-list" && state.selectedProvider) {
-        const listForProv =
-          state.selectedProvider === "bKash"
-            ? bkashActive
-            : state.selectedProvider === "Nagad"
-              ? nagadActive
-              : customerActive;
+        const listForProv = state.selectedProvider === "bKash" ? bkashActive : nagadActive;
         renderProviderAccountList(state.selectedProvider, listForProv);
       }
 
@@ -2564,127 +2545,69 @@
     function renderProviderAccountList(provider, list) {
       const titleEl = document.getElementById("providerListTitle");
       const subEl = document.getElementById("providerListSubtitle");
-      const balEl = document.getElementById("providerListTotalBalance");
       const summaryBox = document.getElementById("providerListSummaryBox");
       const gridEl = document.getElementById("providerAccountsGrid");
 
-      const isCustomer = provider === "Personal Customer";
       const displayName = state.providerSettings[provider]?.displayName || provider;
 
-      if (titleEl) titleEl.textContent = isCustomer ? `${displayName} Profiles` : `${displayName} Active Accounts`;
-      if (subEl) subEl.textContent = isCustomer ? `${list.length} active customer profile(s)` : `${list.length} active ${displayName} account(s)`;
+      if (titleEl) titleEl.textContent = `${displayName} Active Accounts`;
+      if (subEl) subEl.textContent = `${list.length} active ${displayName} account(s)`;
       const total = list.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
-      if (balEl) balEl.textContent = formatBDT(total);
 
       if (summaryBox) {
-        if (isCustomer) {
-          const custTotals = computeAllCustomerTotals(list);
-          summaryBox.innerHTML = `
-            <div class="bg-white border border-indigo-200 rounded-xl px-3.5 py-2 shadow-sm">
-              <span class="text-xs text-slate-500 mr-1.5">Total Receivable:</span>
-              <span class="text-sm font-extrabold text-indigo-700">${formatBDT(custTotals.totalReceivable)}</span>
-            </div>
-            <div class="bg-white border border-rose-200 rounded-xl px-3.5 py-2 shadow-sm">
-              <span class="text-xs text-slate-500 mr-1.5">Total Payable:</span>
-              <span class="text-sm font-extrabold text-rose-700">${formatBDT(custTotals.totalPayable)}</span>
-            </div>
-          `;
-        } else {
-          summaryBox.innerHTML = `
-            <div class="bg-white border border-slate-200 rounded-xl px-4 py-2 shadow-sm">
-              <span class="text-xs text-slate-500 mr-2">Provider Balance:</span>
-              <span id="providerListTotalBalance" class="text-sm sm:text-base font-extrabold text-slate-900">${formatBDT(total)}</span>
-            </div>
-          `;
-        }
+        summaryBox.innerHTML = `
+          <div class="elevated-panel rounded-xl px-4 py-2">
+            <span class="text-xs text-slate-500 mr-2">Provider Balance:</span>
+            <span id="providerListTotalBalance" class="tabular-nums text-sm sm:text-base font-extrabold text-slate-900">${formatBDT(total)}</span>
+          </div>
+        `;
       }
 
       if (!gridEl) return;
       if (list.length === 0) {
-        gridEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No active ${displayName} records found.</div>`;
+        gridEl.innerHTML = `<div class="col-span-full elevated-panel rounded-2xl p-8 text-center text-sm text-slate-500">No active ${displayName} records found.</div>`;
         return;
       }
 
       if (provider === "bKash") {
         gridEl.innerHTML = list.map((acc) => `
-          <div class="bg-white rounded-xl border border-pink-200/80 hover:border-pink-300 px-3.5 py-2.5 shadow-sm hover:shadow transition flex items-center justify-between gap-2.5">
+          <div class="admin-kpi-card bg-gradient-to-br from-white to-pink-50 rounded-xl border border-pink-200 hover:border-pink-400 px-4 py-3 shadow-sm flex items-center justify-between gap-2.5">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="font-semibold text-slate-900 text-sm truncate">${escapeHtml(acc.accountName)}</h3>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${escapeHtml(acc.status)}</span>
+                <h3 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(acc.accountName)}</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${escapeHtml(acc.status)}</span>
               </div>
               <div class="flex items-center gap-2 mt-0.5">
                 <span class="text-[10px] font-mono text-slate-400 truncate">ID: ${escapeHtml(acc.accountId || acc.id)}</span>
               </div>
               <div class="flex items-baseline justify-between gap-2 mt-1">
-                <span class="text-sm font-bold text-slate-900">${formatBDT(acc.currentBalance)}</span>
-                ${acc.description ? `<span class="text-[11px] text-slate-400 truncate">${escapeHtml(acc.description)}</span>` : ""}
+                <span class="tabular-nums text-base font-extrabold text-pink-700">${formatBDT(acc.currentBalance)}</span>
+                ${acc.description ? `<span class="text-[11px] text-slate-500 truncate">${escapeHtml(acc.description)}</span>` : ""}
               </div>
             </div>
-            <button type="button" data-open-detail="${acc.id}" class="shrink-0 rounded-lg bg-pink-600 hover:bg-pink-700 text-white px-2.5 py-1.5 text-xs font-semibold shadow-sm cursor-pointer transition">
+            <button type="button" data-open-detail="${acc.id}" class="shrink-0 rounded-lg bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white px-3 py-1.5 text-xs font-bold shadow-sm cursor-pointer">
               View Details
             </button>
           </div>
         `).join("");
-      } else if (isCustomer) {
-        gridEl.innerHTML = list.map((acc) => {
-          const sum = computeCustomerLedgerSummary(acc);
-          const posTag = sum.netBalance > 0
-            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Receivable</span>`
-            : sum.netBalance < 0
-              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Payable</span>`
-              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Settled</span>`;
-
-          return `
-            <div class="bg-white rounded-2xl border border-indigo-200/80 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 class="font-bold text-slate-900 text-base">${escapeHtml(acc.accountName)}</h3>
-                    <p class="text-[11px] font-mono text-slate-400 mt-0.5 truncate">Profile ID: ${escapeHtml(acc.accountId || acc.id)}</p>
-                  </div>
-                  ${posTag}
-                </div>
-                <div class="mt-3 space-y-1 text-xs">
-                  <div class="flex justify-between text-indigo-700 font-semibold">
-                    <span>Receivable (আমি পাবো):</span>
-                    <span>${formatBDT(sum.receivableTotal)}</span>
-                  </div>
-                  <div class="flex justify-between text-rose-700 font-semibold">
-                    <span>Payable (আমি দেবো):</span>
-                    <span>${formatBDT(sum.payableTotal)}</span>
-                  </div>
-                </div>
-                <div class="mt-3 pt-2 border-t border-slate-100 flex items-baseline justify-between">
-                  <span class="text-xs text-slate-500">Net Balance</span>
-                  <span class="text-lg font-extrabold ${sum.netBalance >= 0 ? "text-indigo-700" : "text-rose-700"}">${formatBDT(sum.netBalance)}</span>
-                </div>
-                ${acc.description ? `<p class="text-xs text-slate-500 mt-2">${escapeHtml(acc.description)}</p>` : ""}
-              </div>
-              <button type="button" data-open-detail="${acc.id}" class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
-                View Profile
-              </button>
-            </div>
-          `;
-        }).join("");
       } else {
         gridEl.innerHTML = list.map((acc) => `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div class="admin-kpi-card bg-gradient-to-br from-white to-orange-50 rounded-2xl border border-orange-200 hover:border-orange-400 p-5 shadow-sm flex flex-col justify-between gap-4">
             <div>
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <h3 class="font-bold text-slate-900 text-base">${escapeHtml(acc.accountName)}</h3>
+                  <h3 class="font-extrabold text-slate-900 text-base">${escapeHtml(acc.accountName)}</h3>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(acc.status)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(acc.status)}</span>
               </div>
               <div class="mt-4">
-                <div class="text-xs text-slate-500">Current Balance</div>
-                <div class="text-xl font-extrabold text-slate-900">${formatBDT(acc.currentBalance)}</div>
+                <div class="text-xs font-semibold text-orange-700/80">Current Balance</div>
+                <div class="tabular-nums text-2xl font-extrabold text-slate-900">${formatBDT(acc.currentBalance)}</div>
               </div>
               ${acc.description ? `<p class="text-xs text-slate-500 mt-2">${escapeHtml(acc.description)}</p>` : ""}
               <p class="text-[11px] font-mono text-slate-400 mt-2 truncate">ID: ${escapeHtml(acc.accountId || acc.id)}</p>
             </div>
-            <button type="button" data-open-detail="${acc.id}" class="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+            <button type="button" data-open-detail="${acc.id}" class="w-full rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white py-2 text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
               View Details
             </button>
           </div>
@@ -2703,16 +2626,20 @@
       const u = Number(used || 0);
       const rem = Math.max(0, lim - u);
       const pct = lim > 0 ? Math.min(100, Math.round((u / lim) * 100)) : 0;
-      const barColor = pct >= 90 ? "bg-rose-600" : pct >= 70 ? "bg-amber-500" : "bg-emerald-600";
+      const barColor = pct >= 90
+        ? "bg-gradient-to-r from-rose-600 to-red-500"
+        : pct >= 70
+          ? "bg-gradient-to-r from-amber-500 to-orange-500"
+          : "bg-gradient-to-r from-emerald-500 to-teal-500";
 
       return `
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700">
             <span>${label}</span>
             <span>Limit: ${formatBDT(lim)} (${pct}%)</span>
           </div>
-          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-            <div class="h-full ${barColor} transition-all" style="width: ${pct}%"></div>
+          <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden shadow-inner">
+            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-500">
             <span>Used: <strong class="text-slate-700">${formatBDT(u)}</strong></span>
@@ -2726,7 +2653,6 @@
       const acc = getActiveAccountsSource().find((a) => a.id === state.selectedDetailAccountId);
       if (!acc) return;
 
-      const isCustomer = acc.provider === "Personal Customer";
       document.getElementById("detailProviderLogo").innerHTML = renderProviderLogoHtml(acc.provider, "w-12 h-12");
       document.getElementById("detailAccountName").textContent = acc.accountName;
       document.getElementById("detailProviderName").textContent = state.providerSettings[acc.provider]?.displayName || acc.provider;
@@ -2735,30 +2661,12 @@
       document.getElementById("detailCurrentBalance").textContent = formatBDT(acc.currentBalance);
       document.getElementById("detailOpeningBalance").textContent = formatBDT(acc.openingBalance);
 
-      const balLabel = document.getElementById("detailBalanceLabel");
-      if (balLabel) {
-        const bal = Number(acc.currentBalance || 0);
-        balLabel.textContent = isCustomer
-          ? (bal > 0 ? "Net Receivable Balance" : bal < 0 ? "Net Payable Balance" : "Current Balance")
-          : "Current Balance";
-      }
-
-      document.getElementById("customerProfileSummarySection")?.classList.toggle("hidden", !isCustomer);
-      document.getElementById("detailLimitsSection")?.classList.toggle("hidden", isCustomer);
-
-      if (isCustomer) {
-        const custSum = computeCustomerLedgerSummary(acc);
-        document.getElementById("customerDetailReceivable").textContent = formatBDT(custSum.receivableTotal);
-        document.getElementById("customerDetailPayable").textContent = formatBDT(custSum.payableTotal);
-        document.getElementById("customerDetailNetBalance").textContent = formatBDT(custSum.netBalance);
-      }
-
       const badge = document.getElementById("detailAccountStatusBadge");
       if (badge) {
         badge.textContent = acc.status || "ACTIVE";
         badge.className = acc.status === "ACTIVE"
-          ? "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
-          : "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200";
+          ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"
+          : "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200";
       }
 
       document.getElementById("detailAdminActions")?.classList.toggle("hidden", !hasAdminAccess());
@@ -2772,15 +2680,13 @@
       document.getElementById("detailTodayMoneyIn").textContent = formatBDT(stats.todayMoneyIn);
       document.getElementById("detailTodayMoneyOut").textContent = formatBDT(stats.todayMoneyOut);
 
-      if (!isCustomer) {
-        document.getElementById("detailDailyLimitsContainer").innerHTML =
-          renderLimitBar("Daily Send Money", stats.todaySend, acc.dailySendLimit) +
-          renderLimitBar("Daily Cash Out", stats.todayCashOut, acc.dailyCashOutLimit);
+      document.getElementById("detailDailyLimitsContainer").innerHTML =
+        renderLimitBar("Daily Send Money", stats.todaySend, acc.dailySendLimit) +
+        renderLimitBar("Daily Cash Out", stats.todayCashOut, acc.dailyCashOutLimit);
 
-        document.getElementById("detailMonthlyLimitsContainer").innerHTML =
-          renderLimitBar("Monthly Send Money", stats.monthlySend, acc.monthlySendLimit) +
-          renderLimitBar("Monthly Cash Out", stats.monthlyCashOut, acc.monthlyCashOutLimit);
-      }
+      document.getElementById("detailMonthlyLimitsContainer").innerHTML =
+        renderLimitBar("Monthly Send Money", stats.monthlySend, acc.monthlySendLimit) +
+        renderLimitBar("Monthly Cash Out", stats.monthlyCashOut, acc.monthlyCashOutLimit);
 
       const searchTerm = (document.getElementById("detailTxSearch")?.value || "").trim().toLowerCase();
       const typeFilter = document.getElementById("detailTxTypeFilter")?.value || "ALL";
@@ -2818,10 +2724,10 @@
         return `
           <tr>
             <td class="py-2.5 pr-4 whitespace-nowrap text-slate-600">${formatDhakaDateTime(t.transactionDate)}</td>
-            <td class="py-2.5 px-4 font-medium text-slate-800">${escapeHtml(metaLabel)}</td>
+            <td class="py-2.5 px-4 font-semibold text-slate-800">${escapeHtml(metaLabel)}</td>
             <td class="py-2.5 px-4 text-xs text-slate-500">${escapeHtml(refAndNote)}</td>
-            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${t.status === "DELETED" || t.status === "REVERSED" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-700"}">${escapeHtml(t.status)}</span></td>
-            <td class="py-2.5 pl-4 text-right font-bold ${amtClass}">${signPrefix}${formatBDT(t.amount)}</td>
+            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${t.status === "DELETED" || t.status === "REVERSED" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-700"}">${escapeHtml(t.status)}</span></td>
+            <td class="py-2.5 pl-4 text-right font-extrabold tabular-nums ${amtClass}">${signPrefix}${formatBDT(t.amount)}</td>
           </tr>
         `;
       }).join("");
@@ -2833,21 +2739,17 @@
 
       const bkashCount = nonArchived.filter((a) => a.provider === "bKash").length;
       const nagadCount = nonArchived.filter((a) => a.provider === "Nagad").length;
-      const customerCount = nonArchived.filter((a) => a.provider === "Personal Customer").length;
 
       const bkashBal = activeOnly.filter((a) => a.provider === "bKash").reduce((s, a) => s + Number(a.currentBalance || 0), 0);
       const nagadBal = activeOnly.filter((a) => a.provider === "Nagad").reduce((s, a) => s + Number(a.currentBalance || 0), 0);
-      const customerTotals = computeAllCustomerTotals(activeOnly.filter((a) => a.provider === "Personal Customer"));
 
       const combinedBal = bkashBal + nagadBal;
-      const compactTotalBal = combinedBal + customerTotals.totalReceivable - customerTotals.totalPayable;
 
       document.getElementById("adminKpiTotalAccounts").textContent = String(nonArchived.length);
       document.getElementById("adminKpiBkashCount").textContent = `${bkashCount} / ${MAX_BKASH_ACCOUNTS}`;
       document.getElementById("adminKpiNagadCount").textContent = `${nagadCount} / ${MAX_NAGAD_ACCOUNTS}`;
-      document.getElementById("adminKpiCustomerCount").textContent = String(customerCount);
       document.getElementById("adminKpiCombinedBalance").textContent = formatBDT(combinedBal);
-      document.getElementById("adminKpiCompactTotalBalance").textContent = formatBDT(compactTotalBal);
+      document.getElementById("adminKpiCompactTotalBalance").textContent = formatBDT(combinedBal);
 
       const showArchived = document.getElementById("showArchivedAccountsToggle")?.checked || false;
       const visibleAccounts = state.accounts.filter((a) => (showArchived ? true : a.status !== "ARCHIVED"));
@@ -2855,15 +2757,15 @@
       if (accTbody) {
         accTbody.innerHTML = visibleAccounts.map((acc) => `
           <tr>
-            <td class="py-2.5 pr-3 font-semibold">${escapeHtml(acc.provider)}</td>
-            <td class="py-2.5 px-3 font-medium text-slate-900">
-              <button type="button" data-admin-detail="${acc.id}" class="underline hover:text-blue-700 cursor-pointer">${escapeHtml(acc.accountName)}</button>
+            <td class="py-2.5 pr-3 font-bold ${acc.provider === "bKash" ? "text-pink-700" : "text-orange-700"}">${escapeHtml(acc.provider)}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">
+              <button type="button" data-admin-detail="${acc.id}" class="underline hover:text-indigo-700 cursor-pointer">${escapeHtml(acc.accountName)}</button>
             </td>
-            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${escapeHtml(acc.status)}</span></td>
-            <td class="py-2.5 px-3 text-right">${formatBDT(acc.openingBalance)}</td>
-            <td class="py-2.5 px-3 text-right font-bold">${formatBDT(acc.currentBalance)}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">${escapeHtml(acc.status)}</span></td>
+            <td class="py-2.5 px-3 text-right tabular-nums">${formatBDT(acc.openingBalance)}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold tabular-nums">${formatBDT(acc.currentBalance)}</td>
             <td class="py-2.5 pl-3 text-right">
-              <button type="button" data-edit-acc="${acc.id}" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold hover:bg-slate-100 cursor-pointer">Edit</button>
+              <button type="button" data-edit-acc="${acc.id}" class="rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-800 px-2.5 py-1 text-xs font-bold hover:bg-indigo-100 cursor-pointer">Edit</button>
             </td>
           </tr>
         `).join("");
@@ -2884,14 +2786,14 @@
           return `
             <tr>
               <td class="py-2.5 pr-3 whitespace-nowrap text-xs text-slate-600">${formatDhakaDateTime(t.transactionDate)}</td>
-              <td class="py-2.5 px-3 text-xs font-medium">${escapeHtml(t.accountName || t.accountId)}</td>
+              <td class="py-2.5 px-3 text-xs font-semibold">${escapeHtml(t.accountName || t.accountId)}</td>
               <td class="py-2.5 px-3 text-xs">${escapeHtml(TX_META[t.transactionType]?.label || t.transactionType)}</td>
               <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(refAndNote)}</td>
-              <td class="py-2.5 px-3 text-xs font-semibold">${escapeHtml(t.status)}</td>
-              <td class="py-2.5 px-3 text-right font-bold">${formatBDT(t.amount)}</td>
+              <td class="py-2.5 px-3 text-xs font-bold">${escapeHtml(t.status)}</td>
+              <td class="py-2.5 px-3 text-right font-extrabold tabular-nums">${formatBDT(t.amount)}</td>
               <td class="py-2.5 pl-3 text-right whitespace-nowrap space-x-1">
                 ${isMutable ? `<button type="button" data-edit-tx="${t.id}" class="rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 px-2.5 py-1 text-xs font-semibold cursor-pointer">Edit</button>` : ""}
-                ${isMutable ? `<button type="button" data-delete-tx="${t.id}" class="rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 px-2.5 py-1 text-xs font-semibold cursor-pointer">Delete</button>` : ""}
+                ${isMutable ? `<button type="button" data-delete-tx="${t.id}" class="rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 px-2.5 py-1 text-xs font-semibold cursor-pointer">Delete</button>` : ""}
               </td>
             </tr>
           `;
@@ -2920,9 +2822,9 @@
         return;
       }
       box.innerHTML = state.auditLogs.map((l) => `
-        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+        <div class="rounded-xl border border-slate-200/80 bg-gradient-to-r from-slate-50 to-indigo-50/40 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
           <div>
-            <span class="font-bold text-slate-800">${escapeHtml(l.actionType)}</span>
+            <span class="font-extrabold text-indigo-900">${escapeHtml(l.actionType)}</span>
             <span class="text-slate-600 ml-2">${escapeHtml(l.details)}</span>
           </div>
           <span class="text-[11px] text-slate-400 whitespace-nowrap">${formatDhakaDateTime(l.createdAt)}</span>
@@ -2933,7 +2835,7 @@
     function openEditAccountModal(accId) {
       const acc = state.accounts.find((a) => a.id === accId);
       if (!acc) return;
-      document.getElementById("accountModalTitle").textContent = "Edit Wallet / Customer";
+      document.getElementById("accountModalTitle").textContent = "Edit Wallet";
       const subBtn = document.getElementById("accountSubmitBtn");
       if (subBtn) {
         subBtn.disabled = false;
@@ -2941,7 +2843,6 @@
       }
       document.getElementById("editAccountId").value = acc.id;
       document.getElementById("accProvider").value = acc.provider;
-      syncAccountModalProviderUI(acc.provider);
       document.getElementById("accStatus").value = acc.status || "ACTIVE";
       document.getElementById("accName").value = acc.accountName || acc.phoneNumber || "";
       document.getElementById("accOpeningBalance").value = Number(acc.openingBalance || 0);
@@ -2961,8 +2862,6 @@
       const tx = state.transactions.find((t) => t.id === txId);
       if (!tx) return;
       populateAccountSelectors(tx.accountId);
-      const acc = state.accounts.find((a) => a.id === tx.accountId) || { provider: tx.provider };
-      syncTxTypeOptionsForAccount(acc, tx.transactionType);
 
       document.getElementById("transactionModalTitle").textContent = "Edit Transaction";
       document.getElementById("editTransactionId").value = tx.id;
@@ -3055,21 +2954,6 @@
         navigateTo("provider-list", { provider: "Nagad" });
       });
 
-      document.getElementById("publicCustomerCard")?.addEventListener("click", () => navigateTo("provider-list", { provider: "Personal Customer" }));
-      document.getElementById("viewAllCustomerBtn")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        navigateTo("provider-list", { provider: "Personal Customer" });
-      });
-
-      document.getElementById("accProvider")?.addEventListener("change", (e) => {
-        syncAccountModalProviderUI(e.target.value);
-      });
-
-      document.getElementById("txAccountSelect")?.addEventListener("change", (e) => {
-        const chosen = state.accounts.find((a) => a.id === e.target.value);
-        syncTxTypeOptionsForAccount(chosen);
-      });
-
       document.getElementById("backToPublicHomeFromListBtn")?.addEventListener("click", () => navigateTo("public-home"));
       document.getElementById("backFromAccountDetailBtn")?.addEventListener("click", () => navigateTo(state.previousViewBeforeDetail || "public-home"));
 
@@ -3122,7 +3006,7 @@
       });
 
       document.getElementById("openNewAccountBtn")?.addEventListener("click", () => {
-        document.getElementById("accountModalTitle").textContent = "Add Wallet / Customer";
+        document.getElementById("accountModalTitle").textContent = "Add Wallet";
         const subBtn = document.getElementById("accountSubmitBtn");
         if (subBtn) {
           subBtn.disabled = false;
@@ -3130,14 +3014,13 @@
         }
         document.getElementById("accountForm").reset();
         document.getElementById("editAccountId").value = "";
-        syncAccountModalProviderUI("bKash");
         openModal("accountModal");
       });
 
       document.getElementById("openNewTxBtn")?.addEventListener("click", () => {
         const activeList = state.accounts.filter((a) => a.status === "ACTIVE");
         if (activeList.length === 0) {
-          showToast("Create an ACTIVE wallet account or customer profile first.", "warning");
+          showToast("Create an ACTIVE wallet account first.", "warning");
           return;
         }
         state.isSubmittingTx = false;
@@ -3155,7 +3038,6 @@
         const localIso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
         document.getElementById("txDateInput").value = localIso;
         populateAccountSelectors();
-        syncTxTypeOptionsForAccount(activeList[0]);
         openModal("transactionModal");
       });
 
@@ -3174,7 +3056,7 @@
           document.querySelectorAll(".admin-tab-btn").forEach((b) => {
             b.className = "admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer";
           });
-          btn.className = "admin-tab-btn rounded-xl bg-slate-900 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer";
+          btn.className = "admin-tab-btn rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer";
 
           document.getElementById("adminTabOverview")?.classList.toggle("hidden", tab !== "overview");
           document.getElementById("adminTabTransactions")?.classList.toggle("hidden", tab !== "transactions");
@@ -3189,17 +3071,12 @@
       document.getElementById("nagadLogoFileInput")?.addEventListener("change", (e) => {
         handleLogoFileSelected("Nagad", e.target.files?.[0] || null);
       });
-      document.getElementById("customerLogoFileInput")?.addEventListener("change", (e) => {
-        handleLogoFileSelected("Personal Customer", e.target.files?.[0] || null);
-      });
 
       document.getElementById("showArchivedAccountsToggle")?.addEventListener("change", renderAll);
       document.getElementById("saveBkashProviderBtn")?.addEventListener("click", () => saveProviderSettings("bKash"));
       document.getElementById("saveNagadProviderBtn")?.addEventListener("click", () => saveProviderSettings("Nagad"));
-      document.getElementById("saveCustomerProviderBtn")?.addEventListener("click", () => saveProviderSettings("Personal Customer"));
       document.getElementById("removeBkashLogoBtn")?.addEventListener("click", () => removeProviderLogo("bKash"));
       document.getElementById("removeNagadLogoBtn")?.addEventListener("click", () => removeProviderLogo("Nagad"));
-      document.getElementById("removeCustomerLogoBtn")?.addEventListener("click", () => removeProviderLogo("Personal Customer"));
       document.getElementById("runMigrationBtn")?.addEventListener("click", runLocalStorageMigration);
       document.getElementById("exportCsvBtn")?.addEventListener("click", exportTransactionsCsv);
       document.getElementById("printLedgerBtn")?.addEventListener("click", () => window.print());
