@@ -1,0 +1,3216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi Wallet Manager – bKash & Nagad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(236, 72, 153, 0.05), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.05), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(99, 102, 241, 0.05), transparent 42%);
+      color: #0f172a;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+    }
+    .fintech-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 4px 20px -10px rgba(15, 23, 42, 0.08);
+    }
+    .fintech-brand-badge {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.35);
+    }
+    .fintech-admin-btn {
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .fintech-admin-btn:hover {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.14);
+    }
+    .fintech-admin-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes homeFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes cardStaggerIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .home-view-enter {
+      animation: homeFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .home-summary-bar {
+      animation: cardStaggerIn 340ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+    }
+    .wallet-card-premium {
+      position: relative;
+      border-radius: 1.15rem;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+      will-change: transform;
+      animation: cardStaggerIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .wallet-card-premium:nth-child(1) { animation-delay: 80ms; }
+    .wallet-card-premium:nth-child(2) { animation-delay: 140ms; }
+    .wallet-card-premium:nth-child(3) { animation-delay: 200ms; }
+
+    .wallet-card-premium:hover {
+      transform: translateY(-3px);
+    }
+    .wallet-card-premium:active {
+      transform: scale(0.985);
+    }
+
+    .wallet-card-bkash {
+      background: linear-gradient(145deg, #ffffff 0%, #fff8fb 65%, #fdf2f8 100%);
+      border: 1px solid #fbcfe8;
+      box-shadow: 0 8px 24px -12px rgba(219, 39, 119, 0.16), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    }
+    .wallet-card-bkash:hover {
+      border-color: #f472b6;
+      box-shadow: 0 14px 28px -12px rgba(219, 39, 119, 0.24), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    .wallet-card-nagad {
+      background: linear-gradient(145deg, #ffffff 0%, #fffaf5 65%, #fff7ed 100%);
+      border: 1px solid #fed7aa;
+      box-shadow: 0 8px 24px -12px rgba(234, 88, 12, 0.16), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    }
+    .wallet-card-nagad:hover {
+      border-color: #fb923c;
+      box-shadow: 0 14px 28px -12px rgba(234, 88, 12, 0.24), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    .wallet-card-customer {
+      background: linear-gradient(145deg, #ffffff 0%, #f8f9ff 65%, #eef2ff 100%);
+      border: 1px solid #c7d2fe;
+      box-shadow: 0 8px 24px -12px rgba(79, 70, 229, 0.16), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    }
+    .wallet-card-customer:hover {
+      border-color: #818cf8;
+      box-shadow: 0 14px 28px -12px rgba(79, 70, 229, 0.24), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    .view-all-pill {
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
+    }
+    .view-all-pill:hover {
+      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.28);
+    }
+    .view-all-pill:active {
+      transform: scale(0.95);
+    }
+
+    .home-stat-card {
+      border-radius: 1rem;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 16px -10px rgba(15, 23, 42, 0.12);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+      animation: cardStaggerIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .home-stat-card:nth-child(1) { animation-delay: 220ms; }
+    .home-stat-card:nth-child(2) { animation-delay: 250ms; }
+    .home-stat-card:nth-child(3) { animation-delay: 280ms; }
+    .home-stat-card:nth-child(4) { animation-delay: 310ms; }
+
+    .home-stat-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.16);
+    }
+
+    .balance-value-smooth {
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-view-enter,
+      .home-summary-bar,
+      .wallet-card-premium,
+      .home-stat-card {
+        animation: none !important;
+      }
+      .wallet-card-premium,
+      .wallet-card-premium:hover,
+      .wallet-card-premium:active,
+      .home-stat-card,
+      .home-stat-card:hover,
+      .view-all-pill,
+      .view-all-pill:active,
+      .fintech-admin-btn,
+      .fintech-admin-btn:active,
+      .balance-value-smooth {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; background-image: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Top Navigation Header -->
+  <header class="no-print fintech-header sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer">
+          <div class="fintech-brand-badge w-9 h-9 rounded-xl text-white flex items-center justify-center font-extrabold text-sm tracking-tight group-hover:opacity-95 transition">
+            MW
+          </div>
+          <div class="truncate">
+            <span class="font-bold text-sm sm:text-base text-slate-900 block leading-tight tracking-tight truncate">Multi Wallet Manager</span>
+            <span class="text-[11px] text-slate-500 hidden sm:block">bKash, Nagad & Personal Customer</span>
+          </div>
+        </button>
+
+        <nav id="publicBreadcrumbNav" class="hidden md:flex items-center gap-1.5 ml-4 text-xs font-medium text-slate-500">
+          <button type="button" data-nav="public-home" class="hover:text-slate-900 cursor-pointer">Overview</button>
+          <span id="crumbSep1" class="hidden">/</span>
+          <button type="button" id="crumbProviderBtn" class="hidden hover:text-slate-900 cursor-pointer"></button>
+          <span id="crumbSep2" class="hidden">/</span>
+          <span id="crumbAccountName" class="hidden text-slate-800 font-semibold"></span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span id="dbStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          Configure Firebase
+        </span>
+
+        <div id="adminHeaderControls" class="hidden items-center gap-2">
+          <button id="openNewTxBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer transition">
+            + Transaction
+          </button>
+          <button id="openNewAccountBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer transition">
+            + Add Wallet
+          </button>
+          <button id="adminLogoutBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer transition">
+            Sign Out
+          </button>
+        </div>
+
+        <button id="openAdminLoginBtn" type="button" title="Admin Sign In" class="fintech-admin-btn inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-xs cursor-pointer">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
+
+    <!-- VIEW 1: PUBLIC LANDING DASHBOARD (VIEW ONLY) -->
+    <section id="publicDashboardView" class="home-view-enter space-y-4 sm:space-y-5">
+      <div class="home-summary-bar flex flex-wrap items-center justify-between gap-2.5">
+        <div class="inline-flex items-center gap-2 bg-white/95 border border-slate-200/90 rounded-2xl px-3.5 py-2 shadow-xs min-w-0">
+          <span class="text-xs font-medium text-slate-500 whitespace-nowrap">bKash + Nagad Combined:</span>
+          <span id="publicCombinedBalance" class="balance-value-smooth tabular-nums text-sm sm:text-base font-extrabold text-slate-900">৳0.00</span>
+        </div>
+        <div class="inline-flex items-center gap-2 bg-slate-900 text-white border border-slate-800 rounded-2xl px-3.5 py-2 shadow-sm min-w-0">
+          <span class="text-xs font-medium text-slate-300 whitespace-nowrap">Total Balance:</span>
+          <span id="publicCompactTotalBalance" class="balance-value-smooth tabular-nums text-sm sm:text-base font-extrabold text-white">৳0.00</span>
+        </div>
+      </div>
+
+      <!-- Provider Sections: bKash, Nagad & Personal Customer -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- bKash Compact Card -->
+        <div id="publicBkashCard" class="wallet-card-premium wallet-card-bkash px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer min-w-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="bkashLogoContainer" class="w-11 h-11 rounded-2xl bg-pink-50/90 border border-pink-200/80 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+              <span class="text-pink-600 font-extrabold text-base">bK</span>
+            </div>
+            <div class="min-w-0">
+              <h2 id="bkashDisplayName" class="text-base font-bold text-slate-900 leading-snug break-words">bKash</h2>
+              <p class="text-xs text-slate-500 truncate">Mobile Financial Wallet</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end shrink-0 text-right">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-pink-50 text-pink-700 border border-pink-200/90">
+              Active: <span id="publicBkashActiveCount" class="tabular-nums">0</span>
+            </span>
+            <div id="publicBkashTotalBalance" class="balance-value-smooth tabular-nums text-base sm:text-xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
+            <button id="viewAllBkashBtn" type="button" class="view-all-pill mt-1.5 inline-flex items-center gap-1 rounded-xl bg-pink-600 hover:bg-pink-700 text-white px-3 py-1.5 text-xs font-semibold shadow-xs cursor-pointer">
+              <span>View All</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Nagad Compact Card -->
+        <div id="publicNagadCard" class="wallet-card-premium wallet-card-nagad px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer min-w-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="nagadLogoContainer" class="w-11 h-11 rounded-2xl bg-orange-50/90 border border-orange-200/80 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+              <span class="text-orange-600 font-extrabold text-base">Ng</span>
+            </div>
+            <div class="min-w-0">
+              <h2 id="nagadDisplayName" class="text-base font-bold text-slate-900 leading-snug break-words">Nagad</h2>
+              <p class="text-xs text-slate-500 truncate">Digital Financial Wallet</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end shrink-0 text-right">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-50 text-orange-700 border border-orange-200/90">
+              Active: <span id="publicNagadActiveCount" class="tabular-nums">0</span>
+            </span>
+            <div id="publicNagadTotalBalance" class="balance-value-smooth tabular-nums text-base sm:text-xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
+            <button id="viewAllNagadBtn" type="button" class="view-all-pill mt-1.5 inline-flex items-center gap-1 rounded-xl bg-orange-600 hover:bg-orange-700 text-white px-3 py-1.5 text-xs font-semibold shadow-xs cursor-pointer">
+              <span>View All</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Personal Customer Card -->
+        <div id="publicCustomerCard" class="wallet-card-premium wallet-card-customer px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer min-w-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="customerLogoContainer" class="w-11 h-11 rounded-2xl bg-indigo-50/90 border border-indigo-200/80 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+              <span class="text-indigo-600 font-extrabold text-base">PC</span>
+            </div>
+            <div class="min-w-0">
+              <h2 id="customerDisplayName" class="text-base font-bold text-slate-900 leading-snug break-words">Personal Customer</h2>
+              <p class="text-[11px] font-semibold text-indigo-700 truncate mt-0.5">Total Receivable (আমি পাবো): <span id="publicTotalReceivable" class="tabular-nums">৳0.00</span></p>
+              <p class="text-[11px] font-semibold text-rose-700 truncate">Total Payable (আমি দেবো): <span id="publicTotalPayable" class="tabular-nums">৳0.00</span></p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end shrink-0 text-right">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/90">
+              Profiles: <span id="publicCustomerActiveCount" class="tabular-nums">0</span>
+            </span>
+            <div id="publicCustomerNetBalance" class="balance-value-smooth tabular-nums text-base sm:text-xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
+            <button id="viewAllCustomerBtn" type="button" class="view-all-pill mt-1.5 inline-flex items-center gap-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 text-xs font-semibold shadow-xs cursor-pointer">
+              <span>View All</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Public Summary Strip (bKash & Nagad Only) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="home-stat-card p-4 flex flex-col justify-between min-w-0">
+          <div class="text-xs text-slate-500 font-medium">Total Active Wallets</div>
+          <div id="publicTotalActiveWallets" class="balance-value-smooth tabular-nums text-xl font-bold text-slate-900 mt-1.5">0</div>
+        </div>
+        <div class="home-stat-card p-4 flex flex-col justify-between min-w-0">
+          <div class="text-xs text-slate-500 font-medium">Today's Money In (BDT)</div>
+          <div id="publicTodayMoneyIn" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-bold text-emerald-700 mt-1.5">৳0.00</div>
+        </div>
+        <div class="home-stat-card p-4 flex flex-col justify-between min-w-0">
+          <div class="text-xs text-slate-500 font-medium">Today's Money Out (BDT)</div>
+          <div id="publicTodayMoneyOut" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-bold text-rose-700 mt-1.5">৳0.00</div>
+        </div>
+        <div class="home-stat-card p-4 flex flex-col justify-between min-w-0">
+          <div class="text-xs text-slate-500 font-medium">Monthly Volume (BDT)</div>
+          <div id="publicMonthlyVolume" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-bold text-slate-900 mt-1.5">৳0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PROVIDER ACCOUNT LIST (bKash, Nagad or Personal Customer) -->
+    <section id="providerAccountsView" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="backToPublicHomeFromListBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+            &larr; Back to Overview
+          </button>
+          <div>
+            <h1 id="providerListTitle" class="text-xl sm:text-2xl font-bold text-slate-900">Accounts</h1>
+            <p id="providerListSubtitle" class="text-xs sm:text-sm text-slate-500">Active wallet accounts</p>
+          </div>
+        </div>
+        <div id="providerListSummaryBox" class="flex flex-wrap items-center gap-2">
+          <div class="bg-white border border-slate-200 rounded-xl px-4 py-2 shadow-sm">
+            <span class="text-xs text-slate-500 mr-2">Provider Balance:</span>
+            <span id="providerListTotalBalance" class="text-sm sm:text-base font-extrabold text-slate-900">৳0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="providerAccountsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- VIEW 3: INDIVIDUAL ACCOUNT / CUSTOMER PROFILE DETAILS DASHBOARD -->
+    <section id="accountDetailView" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button id="backFromAccountDetailBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+          &larr; Back
+        </button>
+        <div id="detailAdminActions" class="hidden flex items-center gap-2">
+          <button id="openAdjustmentModalBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+            Manual Balance Adjustment
+          </button>
+          <button id="editCurrentDetailAccountBtn" type="button" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+            Edit Account
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Account / Customer Profile Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="detailProviderLogo" class="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center font-extrabold text-lg overflow-hidden shrink-0"></div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="detailAccountName" class="text-xl sm:text-2xl font-bold text-slate-900">Account Name</h1>
+              <span id="detailAccountStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">ACTIVE</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              <span id="detailProviderName">Provider</span> &bull; Profile ID: <span id="detailAccountId" class="font-mono text-xs text-slate-400"></span>
+            </p>
+            <p id="detailDescription" class="text-xs text-slate-500 mt-1"></p>
+          </div>
+        </div>
+        <div class="sm:text-right bg-slate-50 sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-100">
+          <div id="detailBalanceLabel" class="text-xs font-medium text-slate-500">Current Balance</div>
+          <div id="detailCurrentBalance" class="text-2xl sm:text-3xl font-extrabold text-slate-900">৳0.00</div>
+          <div class="text-xs text-slate-500 mt-0.5">Opening: <span id="detailOpeningBalance">৳0.00</span></div>
+        </div>
+      </div>
+
+      <!-- Personal Customer Receivable / Payable / Net Balance Breakdown -->
+      <div id="customerProfileSummarySection" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-indigo-200/80 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-indigo-700">Total Receivable (আমি পাবো)</div>
+          <div id="customerDetailReceivable" class="text-xl font-extrabold text-indigo-800 mt-1">৳0.00</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-rose-200/80 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-rose-700">Total Payable (আমি দেবো)</div>
+          <div id="customerDetailPayable" class="text-xl font-extrabold text-rose-800 mt-1">৳0.00</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-600">Net Balance</div>
+          <div id="customerDetailNetBalance" class="text-xl font-extrabold text-slate-900 mt-1">৳0.00</div>
+        </div>
+      </div>
+
+      <!-- Wallet Limits Section (Hidden for Personal Customer) -->
+      <div id="detailLimitsSection" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="text-base font-bold text-slate-900">Daily Limits (Asia/Dhaka)</h3>
+          <div id="detailDailyLimitsContainer" class="space-y-4"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="text-base font-bold text-slate-900">Monthly Limits (Asia/Dhaka)</h3>
+          <div id="detailMonthlyLimitsContainer" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Today's Summary Cards -->
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Today's Summary (Asia/Dhaka)</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Cash In</div>
+            <div id="detailTodayCashIn" class="text-base font-bold text-emerald-700 mt-1">৳0.00</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Receive Money</div>
+            <div id="detailTodayReceive" class="text-base font-bold text-emerald-700 mt-1">৳0.00</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Send Money</div>
+            <div id="detailTodaySend" class="text-base font-bold text-rose-700 mt-1">৳0.00</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Cash Out</div>
+            <div id="detailTodayCashOut" class="text-base font-bold text-rose-700 mt-1">৳0.00</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Payments</div>
+            <div id="detailTodayPayment" class="text-base font-bold text-rose-700 mt-1">৳0.00</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Total Money In</div>
+            <div id="detailTodayMoneyIn" class="text-base font-bold text-slate-900 mt-1">৳0.00</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-medium text-slate-500">Total Money Out</div>
+            <div id="detailTodayMoneyOut" class="text-base font-bold text-slate-900 mt-1">৳0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Transaction History -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <h3 class="text-base font-bold text-slate-900">Account Transaction History</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="detailTxSearch" type="text" placeholder="Search ref or note..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            <select id="detailTxTypeFilter" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white">
+              <option value="ALL">All Types</option>
+              <option value="RECEIVABLE">আমি পাবো (Receivable)</option>
+              <option value="PAYABLE">আমি দেবো (Payable)</option>
+              <option value="CASH_IN">Cash In (Credit)</option>
+              <option value="RECEIVE_MONEY">Receive Money (Credit)</option>
+              <option value="OTHER_MONEY_IN">Other Money In (Credit)</option>
+              <option value="SEND_MONEY">Send Money (Debit)</option>
+              <option value="CASH_OUT">Cash Out (Debit)</option>
+              <option value="PAYMENT">Payment (Debit)</option>
+              <option value="OTHER_MONEY_OUT">Other Money Out (Debit)</option>
+              <option value="REVERSAL">Reversal</option>
+            </select>
+            <input id="detailTxDateFilter" type="date" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2.5 pr-4 font-semibold">Date & Time</th>
+                <th class="py-2.5 px-4 font-semibold">Type</th>
+                <th class="py-2.5 px-4 font-semibold">Reference / Note</th>
+                <th class="py-2.5 px-4 font-semibold">Status</th>
+                <th class="py-2.5 pl-4 font-semibold text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="detailTxTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN PANEL (PASSWORD AUTHENTICATION MODE) -->
+    <section id="adminDashboardView" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Admin Control Panel</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">AUTHENTICATED</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">Signed in as: <span id="adminUserEmailLabel" class="font-semibold text-slate-700"></span></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-admin-tab="overview" type="button" class="admin-tab-btn rounded-xl bg-slate-900 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Dashboard & Accounts</button>
+          <button data-admin-tab="transactions" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Transactions & Reports</button>
+          <button data-admin-tab="providers" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Wallet Provider Settings</button>
+          <button data-admin-tab="audit" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Audit & Migration</button>
+        </div>
+      </div>
+
+      <!-- Admin KPI Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500">Total Accounts</div>
+          <div id="adminKpiTotalAccounts" class="text-xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500">bKash (Max 10)</div>
+          <div id="adminKpiBkashCount" class="text-xl font-bold text-pink-600 mt-1">0 / 10</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500">Nagad (Max 5)</div>
+          <div id="adminKpiNagadCount" class="text-xl font-bold text-orange-600 mt-1">0 / 5</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500">Personal Customers</div>
+          <div id="adminKpiCustomerCount" class="text-xl font-bold text-indigo-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500">Combined (bK+Ng)</div>
+          <div id="adminKpiCombinedBalance" class="text-xl font-bold text-slate-900 mt-1">৳0.00</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500">Total Balance</div>
+          <div id="adminKpiCompactTotalBalance" class="text-xl font-bold text-emerald-700 mt-1">৳0.00</div>
+        </div>
+      </div>
+
+      <!-- Admin Tab 1: Accounts Table -->
+      <div id="adminTabOverview" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-slate-900">All Wallet Accounts & Customer Profiles</h2>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+              <input id="showArchivedAccountsToggle" type="checkbox" class="rounded border-slate-300" />
+              Show Archived
+            </label>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2.5 pr-3 font-semibold">Provider</th>
+                <th class="py-2.5 px-3 font-semibold">Account / Customer Name</th>
+                <th class="py-2.5 px-3 font-semibold">Status</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Opening</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Current Balance</th>
+                <th class="py-2.5 pl-3 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminAccountsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab 2: All Transactions & Export -->
+      <div id="adminTabTransactions" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-base font-bold text-slate-900">Master Transaction Ledger</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="exportCsvBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 text-xs font-semibold cursor-pointer">Export CSV</button>
+            <button id="printLedgerBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 text-xs font-semibold cursor-pointer">Print</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2.5 pr-3 font-semibold">Date</th>
+                <th class="py-2.5 px-3 font-semibold">Account / Customer</th>
+                <th class="py-2.5 px-3 font-semibold">Type</th>
+                <th class="py-2.5 px-3 font-semibold">Ref / Note</th>
+                <th class="py-2.5 px-3 font-semibold">Status</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Amount</th>
+                <th class="py-2.5 pl-3 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminTxTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab 3: Wallet Provider Settings -->
+      <div id="adminTabProviders" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Wallet Provider Settings</h2>
+          <p class="text-xs text-slate-500">Select an image for instant preview and save to update provider display names and logos.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- bKash Settings -->
+          <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-pink-700">bKash Provider</h3>
+              <span id="bkashUploadStatus" class="text-[11px] font-medium text-slate-400">Ready</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div id="adminBkashLogoPreview" class="w-14 h-14 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-center overflow-hidden font-bold text-pink-700 shrink-0">bK</div>
+              <div class="flex-1 space-y-2 min-w-0">
+                <input id="bkashDisplayNameInput" type="text" placeholder="Display Name (e.g. bKash)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+                <input id="bkashLogoFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-500 cursor-pointer" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button id="saveBkashProviderBtn" type="button" class="rounded-xl bg-pink-600 hover:bg-pink-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Save bKash</button>
+              <button id="removeBkashLogoBtn" type="button" class="rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
+            </div>
+          </div>
+
+          <!-- Nagad Settings -->
+          <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-orange-700">Nagad Provider</h3>
+              <span id="nagadUploadStatus" class="text-[11px] font-medium text-slate-400">Ready</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div id="adminNagadLogoPreview" class="w-14 h-14 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center overflow-hidden font-bold text-orange-700 shrink-0">Ng</div>
+              <div class="flex-1 space-y-2 min-w-0">
+                <input id="nagadDisplayNameInput" type="text" placeholder="Display Name (e.g. Nagad)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+                <input id="nagadLogoFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-500 cursor-pointer" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button id="saveNagadProviderBtn" type="button" class="rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Save Nagad</button>
+              <button id="removeNagadLogoBtn" type="button" class="rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
+            </div>
+          </div>
+
+          <!-- Personal Customer Settings -->
+          <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-indigo-700">Personal Customer</h3>
+              <span id="customerUploadStatus" class="text-[11px] font-medium text-slate-400">Ready</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div id="adminCustomerLogoPreview" class="w-14 h-14 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center overflow-hidden font-bold text-indigo-700 shrink-0">PC</div>
+              <div class="flex-1 space-y-2 min-w-0">
+                <input id="customerDisplayNameInput" type="text" placeholder="Display Name (e.g. Personal Customer)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm" />
+                <input id="customerLogoFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-500 cursor-pointer" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button id="saveCustomerProviderBtn" type="button" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Save Customer</button>
+              <button id="removeCustomerLogoBtn" type="button" class="rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab 4: Audit Logs & localStorage Migration -->
+      <div id="adminTabAudit" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">localStorage Migration & Audit Logs</h2>
+            <p class="text-xs text-slate-500">Safely migrate legacy local browser records to Firestore without overwriting existing data.</p>
+          </div>
+          <button id="runMigrationBtn" type="button" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 text-xs font-semibold cursor-pointer">
+            Migrate localStorage to Firestore
+          </button>
+        </div>
+        <div id="auditLogsList" class="space-y-2 max-h-80 overflow-y-auto text-xs"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    Private Multi-Wallet Record System &bull; Not affiliated with bKash Limited or Nagad.
+  </footer>
+
+  <!-- MODAL 1: ADD / EDIT ACCOUNT OR CUSTOMER PROFILE -->
+  <div id="accountModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full p-6 shadow-xl my-8">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="accountModalTitle" class="text-lg font-bold text-slate-900">Add Wallet / Customer</h3>
+        <button type="button" data-close-modal="accountModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <form id="accountForm" class="space-y-4">
+        <input type="hidden" id="editAccountId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Provider / Type</label>
+            <select id="accProvider" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+              <option value="Personal Customer">Personal Customer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+            <select id="accStatus" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="INACTIVE">INACTIVE</option>
+              <option value="ARCHIVED">ARCHIVED</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label id="accNameLabel" class="block text-xs font-semibold text-slate-700 mb-1">Account Name / Number *</label>
+            <input id="accName" type="text" required placeholder="e.g. 017XXXXXXXX or Customer Name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Balance (BDT)</label>
+            <input id="accOpeningBalance" type="number" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Description / Note (Optional)</label>
+          <input id="accDescription" type="text" placeholder="Short note" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+
+        <div id="accountLimitsSection" class="border-t border-slate-100 pt-3">
+          <div class="text-xs font-bold text-slate-700 mb-2">Transaction Limits (BDT)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+            <div>
+              <label class="block text-slate-500 mb-1">Daily Send</label>
+              <input id="limitDailySend" type="number" step="1" value="25000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Monthly Send</label>
+              <input id="limitMonthlySend" type="number" step="1" value="200000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Daily Cash Out</label>
+              <input id="limitDailyCashOut" type="number" step="1" value="25000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Monthly Cash Out</label>
+              <input id="limitMonthlyCashOut" type="number" step="1" value="150000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Daily Cash In</label>
+              <input id="limitDailyCashIn" type="number" step="1" value="50000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Monthly Cash In</label>
+              <input id="limitMonthlyCashIn" type="number" step="1" value="300000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Daily Payment</label>
+              <input id="limitDailyPayment" type="number" step="1" value="50000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block text-slate-500 mb-1">Monthly Payment</label>
+              <input id="limitMonthlyPayment" type="number" step="1" value="300000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" data-close-modal="accountModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+            Cancel
+          </button>
+          <button id="accountSubmitBtn" type="submit" class="rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
+            Add Wallet
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: NEW / EDIT TRANSACTION -->
+  <div id="transactionModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl my-8">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="transactionModalTitle" class="text-lg font-bold text-slate-900">Record Transaction</h3>
+        <button type="button" data-close-modal="transactionModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <form id="transactionForm" class="space-y-4">
+        <input type="hidden" id="editTransactionId" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Wallet Account / Customer Profile</label>
+          <select id="txAccountSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"></select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Transaction Type</label>
+            <select id="txTypeSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="CASH_IN">Cash In (Credit)</option>
+              <option value="RECEIVE_MONEY">Receive Money (Credit)</option>
+              <option value="OTHER_MONEY_IN">Other Money In (Credit)</option>
+              <option value="SEND_MONEY">Send Money (Debit)</option>
+              <option value="CASH_OUT">Cash Out (Debit)</option>
+              <option value="PAYMENT">Payment (Debit)</option>
+              <option value="OTHER_MONEY_OUT">Other Money Out (Debit)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (BDT) *</label>
+            <input id="txAmountInput" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date & Time</label>
+            <input id="txDateInput" type="datetime-local" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Transaction Reference</label>
+            <input id="txRefInput" type="text" placeholder="Optional TrxID / Ref" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Notes</label>
+          <input id="txDescInput" type="text" placeholder="Optional note" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+
+        <div id="txGuardWarningBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+          <p id="txGuardWarningText" class="text-xs font-medium text-amber-800"></p>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-amber-900 cursor-pointer">
+            <input id="txOverrideCheckbox" type="checkbox" class="rounded border-amber-400" />
+            Override balance/limit warning and record in audit log
+          </label>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="transactionModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+            Cancel
+          </button>
+          <button id="txSubmitBtn" type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
+            Save Transaction
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: MANUAL BALANCE ADJUSTMENT -->
+  <div id="adjustmentModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Manual Balance Adjustment</h3>
+        <button type="button" data-close-modal="adjustmentModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <form id="adjustmentForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Adjustment Direction</label>
+          <select id="adjDirection" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="INCREASE">Increase Balance (+)</option>
+            <option value="DECREASE">Decrease Balance (-)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (BDT) *</label>
+          <input id="adjAmount" type="number" step="0.01" min="0.01" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Reason for Adjustment *</label>
+          <input id="adjReason" type="text" required placeholder="Audit correction reason" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="adjustmentModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
+          <button id="adjSubmitBtn" type="submit" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Save Adjustment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADMIN SIGN IN (GMAIL / EMAIL & PASSWORD) -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Admin Sign In</h3>
+        <button type="button" data-close-modal="adminLoginModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Gmail / Email</label>
+          <input id="adminEmailInput" type="email" required placeholder="your-admin@gmail.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+          <input id="adminPasswordInput" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="adminLoginModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
+          <button id="adminLoginSubmitBtn" type="submit" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      runTransaction,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getStorage,
+      ref as storageRef,
+      uploadBytes,
+      getDownloadURL,
+      deleteObject
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const FIREBASE_CONFIG_PLACEHOLDER = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const ADMIN_TEST_MODE = false;
+
+    const MAX_BKASH_ACCOUNTS = 10;
+    const MAX_NAGAD_ACCOUNTS = 5;
+    const TIMEZONE = "Asia/Dhaka";
+
+    const TX_META = {
+      RECEIVABLE: { label: "আমি পাবো (Receivable)", direction: "CREDIT", sign: 1 },
+      PAYABLE: { label: "আমি দেবো (Payable)", direction: "DEBIT", sign: -1 },
+      CASH_IN: { label: "Cash In", direction: "CREDIT", sign: 1 },
+      RECEIVE_MONEY: { label: "Receive Money", direction: "CREDIT", sign: 1 },
+      OTHER_MONEY_IN: { label: "Other Money In", direction: "CREDIT", sign: 1 },
+      SEND_MONEY: { label: "Send Money", direction: "DEBIT", sign: -1 },
+      CASH_OUT: { label: "Cash Out", direction: "DEBIT", sign: -1 },
+      PAYMENT: { label: "Payment", direction: "DEBIT", sign: -1 },
+      OTHER_MONEY_OUT: { label: "Other Money Out", direction: "DEBIT", sign: -1 },
+      REVERSAL: { label: "Reversal", direction: "ADJUSTMENT", sign: 0 }
+    };
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let storage = null;
+    let isFirebaseConfigured = false;
+
+    const state = {
+      user: null,
+      testAdminActive: false,
+      currentView: "public-home",
+      selectedProvider: null,
+      selectedDetailAccountId: null,
+      previousViewBeforeDetail: "public-home",
+      accounts: [],
+      publicAccounts: [],
+      transactions: [],
+      publicTransactions: [],
+      auditLogs: [],
+      providerSettings: {
+        bKash: { displayName: "bKash", logoUrl: "", storagePath: "" },
+        Nagad: { displayName: "Nagad", logoUrl: "", storagePath: "" },
+        "Personal Customer": { displayName: "Personal Customer", logoUrl: "", storagePath: "" }
+      },
+      pendingLogoDrafts: {
+        bKash: null,
+        Nagad: null,
+        "Personal Customer": null
+      },
+      isSubmittingAccount: false,
+      isSubmittingTx: false,
+      isSavingProvider: {
+        bKash: false,
+        Nagad: false,
+        "Personal Customer": false
+      },
+      currentTxIdempotencyKey: null,
+      unsubscribers: [],
+      publicUnsubscribers: []
+    };
+
+    function hasAdminAccess() {
+      return Boolean(state.user);
+    }
+
+    function getActiveActor() {
+      return state.user || null;
+    }
+
+    function syncAdminHeaderUI() {
+      const hasAccess = hasAdminAccess();
+      const actor = getActiveActor();
+      const adminControls = document.getElementById("adminHeaderControls");
+      const loginBtn = document.getElementById("openAdminLoginBtn");
+      const emailLabel = document.getElementById("adminUserEmailLabel");
+
+      if (hasAccess) {
+        adminControls?.classList.remove("hidden");
+        adminControls?.classList.add("flex");
+        loginBtn?.classList.add("hidden");
+        if (emailLabel) emailLabel.textContent = actor?.email || actor?.uid || "Admin";
+      } else {
+        adminControls?.classList.add("hidden");
+        adminControls?.classList.remove("flex");
+        loginBtn?.classList.remove("hidden");
+      }
+    }
+
+    function formatBDT(num) {
+      const n = Number(num || 0);
+      return "৳" + n.toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const styles = {
+        success: "bg-emerald-900 text-white border-emerald-700",
+        error: "bg-rose-900 text-white border-rose-700",
+        warning: "bg-amber-900 text-white border-amber-700",
+        info: "bg-slate-900 text-white border-slate-700"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 250ms ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3600);
+    }
+
+    function getDhakaDateParts(dateInput = new Date()) {
+      const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+      const formatter = new Intl.DateTimeFormat("en-CA", {
+        timeZone: TIMEZONE,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+      const [year, month, day] = formatter.format(d).split("-");
+      return { year, month, day, dayKey: `${year}-${month}-${day}`, monthKey: `${year}-${month}` };
+    }
+
+    function formatDhakaDateTime(isoOrTs) {
+      if (!isoOrTs) return "-";
+      const d = typeof isoOrTs?.toDate === "function" ? isoOrTs.toDate() : new Date(isoOrTs);
+      if (isNaN(d.getTime())) return "-";
+      return d.toLocaleString("en-GB", {
+        timeZone: TIMEZONE,
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function normalizePhoneNumber(rawPhone) {
+      const digitsOnly = String(rawPhone || "").replace(/[^0-9]/g, "");
+      if (digitsOnly.startsWith("8801") && digitsOnly.length === 13) {
+        return digitsOnly.slice(2);
+      }
+      if (digitsOnly.startsWith("01") && digitsOnly.length === 11) {
+        return digitsOnly;
+      }
+      if (digitsOnly.startsWith("1") && digitsOnly.length === 10) {
+        return "0" + digitsOnly;
+      }
+      return digitsOnly;
+    }
+
+    function buildProviderPhoneLockId(provider, normalizedPhone) {
+      const safeProvider = provider === "Nagad" ? "Nagad" : provider === "Personal Customer" ? "PersonalCustomer" : "bKash";
+      return `${safeProvider}_${normalizedPhone}`;
+    }
+
+    function isVersionConflictError(err) {
+      const code = String(err?.code || "").toLowerCase();
+      const msg = String(err?.message || "").toLowerCase();
+      return (
+        code.includes("failed-precondition") ||
+        code.includes("aborted") ||
+        msg.includes("stored version does not match") ||
+        msg.includes("required base version") ||
+        msg.includes("version") ||
+        msg.includes("concurrent")
+      );
+    }
+
+    async function runFirestoreTransactionWithRetry(operationFn, maxRetries = 4) {
+      let attempt = 0;
+      while (true) {
+        try {
+          return await runTransaction(db, operationFn);
+        } catch (err) {
+          attempt += 1;
+          if (!isVersionConflictError(err) || attempt > maxRetries) {
+            throw err;
+          }
+          const backoffMs = Math.min(800, 120 * Math.pow(2, attempt - 1)) + Math.floor(Math.random() * 60);
+          await new Promise((resolve) => setTimeout(resolve, backoffMs));
+        }
+      }
+    }
+
+    function docRef(colName, id) {
+      return doc(db, colName, id);
+    }
+
+    function initFirebase() {
+      isFirebaseConfigured =
+        Boolean(FIREBASE_CONFIG_PLACEHOLDER.apiKey) &&
+        !FIREBASE_CONFIG_PLACEHOLDER.apiKey.startsWith("YOUR_");
+
+      const badge = document.getElementById("dbStatusBadge");
+      if (!isFirebaseConfigured) {
+        if (badge) {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Configure Firebase`;
+        }
+        syncAdminHeaderUI();
+        renderAll();
+        return;
+      }
+
+      app = initializeApp(FIREBASE_CONFIG_PLACEHOLDER);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      storage = getStorage(app);
+
+      if (badge) {
+        badge.className = "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Firebase Connected`;
+      }
+
+      setPersistence(auth, browserLocalPersistence).catch(() => {});
+      subscribePublicListeners();
+
+      onAuthStateChanged(auth, (user) => {
+        state.user = user || null;
+        syncAdminHeaderUI();
+        if (hasAdminAccess()) {
+          subscribeAdminListeners();
+          navigateTo("admin-dashboard");
+        } else {
+          unsubscribeAdminListeners();
+          if (state.currentView === "admin-dashboard") {
+            navigateTo("public-home");
+          }
+        }
+        renderAll();
+      });
+    }
+
+    function subscribePublicListeners() {
+      state.publicUnsubscribers.forEach((fn) => fn());
+      state.publicUnsubscribers = [];
+      if (!db) return;
+
+      const unsubSettings = onSnapshot(doc(db, "settings", "providers"), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.bKash) state.providerSettings.bKash = { ...state.providerSettings.bKash, ...data.bKash };
+          if (data.Nagad) state.providerSettings.Nagad = { ...state.providerSettings.Nagad, ...data.Nagad };
+          if (data["Personal Customer"]) {
+            state.providerSettings["Personal Customer"] = { ...state.providerSettings["Personal Customer"], ...data["Personal Customer"] };
+          }
+          renderAll();
+        }
+      }, () => {});
+
+      const unsubPubAcc = onSnapshot(collection(db, "public_accounts"), (snap) => {
+        state.publicAccounts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, () => {});
+
+      const unsubPubTx = onSnapshot(collection(db, "public_transactions"), (snap) => {
+        state.publicTransactions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, () => {});
+
+      state.publicUnsubscribers.push(unsubSettings, unsubPubAcc, unsubPubTx);
+    }
+
+    function subscribeAdminListeners() {
+      unsubscribeAdminListeners();
+      if (!db || !hasAdminAccess()) return;
+
+      const unsubAcc = onSnapshot(collection(db, "accounts"), (snap) => {
+        state.accounts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, (err) => console.error(err));
+
+      const unsubTx = onSnapshot(query(collection(db, "transactions"), orderBy("transactionDate", "desc")), (snap) => {
+        state.transactions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAll();
+      }, (err) => console.error(err));
+
+      const unsubAudit = onSnapshot(query(collection(db, "audit_logs"), orderBy("createdAt", "desc")), (snap) => {
+        state.auditLogs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAuditLogs();
+      }, () => {});
+
+      state.unsubscribers.push(unsubAcc, unsubTx, unsubAudit);
+    }
+
+    function unsubscribeAdminListeners() {
+      state.unsubscribers.forEach((fn) => fn());
+      state.unsubscribers = [];
+    }
+
+    async function syncPublicAccountProjection(accountId, accData) {
+      if (!db || !accountId || !accData) return;
+      try {
+        await setDoc(doc(db, "public_accounts", accountId), {
+          accountId,
+          provider: accData.provider,
+          accountName: accData.accountName,
+          phoneNumber: accData.phoneNumber || accData.accountName,
+          normalizedPhone: accData.normalizedPhone || normalizePhoneNumber(accData.phoneNumber || accData.accountName),
+          description: accData.description || "",
+          openingBalance: Number(accData.openingBalance || 0),
+          currentBalance: Number(accData.currentBalance || 0),
+          dailySendLimit: Number(accData.dailySendLimit || 0),
+          monthlySendLimit: Number(accData.monthlySendLimit || 0),
+          dailyCashOutLimit: Number(accData.dailyCashOutLimit || 0),
+          monthlyCashOutLimit: Number(accData.monthlyCashOutLimit || 0),
+          dailyCashInLimit: Number(accData.dailyCashInLimit || 0),
+          monthlyCashInLimit: Number(accData.monthlyCashInLimit || 0),
+          dailyPaymentLimit: Number(accData.dailyPaymentLimit || 0),
+          monthlyPaymentLimit: Number(accData.monthlyPaymentLimit || 0),
+          status: accData.status || "ACTIVE",
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        console.warn("Public account projection sync skipped:", err.message);
+      }
+    }
+
+    async function syncPublicTransactionProjection(txId, txData) {
+      if (!db || !txId || !txData) return;
+      try {
+        await setDoc(doc(db, "public_transactions", txId), {
+          transactionId: txData.transactionId || txId,
+          accountId: txData.accountId,
+          provider: txData.provider,
+          transactionType: txData.transactionType,
+          direction: txData.direction,
+          amount: Number(txData.amount || 0),
+          referenceId: txData.referenceId || "",
+          description: txData.description || "",
+          transactionDate: txData.transactionDate,
+          status: txData.status || "COMPLETED"
+        }, { merge: true });
+      } catch (err) {
+        console.warn("Public tx projection sync skipped:", err.message);
+      }
+    }
+
+    async function writeAuditLog(actionType, details) {
+      const actor = getActiveActor();
+      if (!actor || !db) return;
+      const logEntry = {
+        logId: "log_" + crypto.randomUUID(),
+        actionType,
+        details,
+        actorUid: actor.uid,
+        actorEmail: actor.email || "admin",
+        createdAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "audit_logs", logEntry.logId), logEntry);
+      } catch (err) {
+        console.warn("Audit log write failed:", err.message);
+      }
+    }
+
+    function getActiveAccountsSource() {
+      if (hasAdminAccess() && state.accounts.length > 0) {
+        return state.accounts;
+      }
+      return state.publicAccounts;
+    }
+
+    function getTransactionsSource() {
+      if (hasAdminAccess() && state.transactions.length > 0) {
+        return state.transactions;
+      }
+      return state.publicTransactions;
+    }
+
+    function countProviderAccounts(provider, excludeId = null) {
+      return state.accounts.filter(
+        (a) => a.provider === provider && a.status !== "ARCHIVED" && a.id !== excludeId
+      ).length;
+    }
+
+    function computeCustomerLedgerSummary(customerAccount) {
+      const opening = Number(customerAccount?.openingBalance || 0);
+      let receivableTotal = opening > 0 ? opening : 0;
+      let payableTotal = opening < 0 ? Math.abs(opening) : 0;
+
+      const txs = getTransactionsSource().filter(
+        (t) => t.accountId === customerAccount?.id && t.status === "COMPLETED"
+      );
+
+      for (const tx of txs) {
+        const amt = Number(tx.amount || 0);
+        if (tx.transactionType === "RECEIVABLE") {
+          receivableTotal += amt;
+        } else if (tx.transactionType === "PAYABLE") {
+          payableTotal += amt;
+        } else if (tx.direction === "CREDIT") {
+          receivableTotal += amt;
+        } else if (tx.direction === "DEBIT") {
+          payableTotal += amt;
+        }
+      }
+
+      const netBalance = receivableTotal - payableTotal;
+      return { receivableTotal, payableTotal, netBalance };
+    }
+
+    function computeAllCustomerTotals(customerAccounts) {
+      let totalReceivable = 0;
+      let totalPayable = 0;
+      let netBalance = 0;
+
+      for (const acc of customerAccounts) {
+        const sum = computeCustomerLedgerSummary(acc);
+        totalReceivable += sum.receivableTotal;
+        totalPayable += sum.payableTotal;
+        netBalance += sum.netBalance;
+      }
+
+      return { totalReceivable, totalPayable, netBalance };
+    }
+
+    function computeAccountStats(accountId, referenceDate = new Date()) {
+      const todayParts = getDhakaDateParts(referenceDate);
+      const txs = getTransactionsSource().filter(
+        (t) => t.accountId === accountId && t.status === "COMPLETED"
+      );
+
+      const stats = {
+        todayCashIn: 0,
+        todayReceive: 0,
+        todayOtherIn: 0,
+        todaySend: 0,
+        todayCashOut: 0,
+        todayPayment: 0,
+        todayOtherOut: 0,
+        todayMoneyIn: 0,
+        todayMoneyOut: 0,
+        monthlySend: 0,
+        monthlyCashOut: 0,
+        monthlyCashIn: 0,
+        monthlyPayment: 0
+      };
+
+      for (const tx of txs) {
+        const amt = Number(tx.amount || 0);
+        const txParts = getDhakaDateParts(tx.transactionDate);
+        const isToday = txParts.dayKey === todayParts.dayKey;
+        const isMonth = txParts.monthKey === todayParts.monthKey;
+
+        if (isToday) {
+          if (tx.transactionType === "CASH_IN") stats.todayCashIn += amt;
+          if (tx.transactionType === "RECEIVE_MONEY" || tx.transactionType === "RECEIVABLE") stats.todayReceive += amt;
+          if (tx.transactionType === "OTHER_MONEY_IN") stats.todayOtherIn += amt;
+          if (tx.transactionType === "SEND_MONEY") stats.todaySend += amt;
+          if (tx.transactionType === "CASH_OUT") stats.todayCashOut += amt;
+          if (tx.transactionType === "PAYMENT" || tx.transactionType === "PAYABLE") stats.todayPayment += amt;
+          if (tx.transactionType === "OTHER_MONEY_OUT") stats.todayOtherOut += amt;
+        }
+
+        if (isMonth) {
+          if (tx.transactionType === "SEND_MONEY") stats.monthlySend += amt;
+          if (tx.transactionType === "CASH_OUT") stats.monthlyCashOut += amt;
+          if (tx.transactionType === "CASH_IN") stats.monthlyCashIn += amt;
+          if (tx.transactionType === "PAYMENT") stats.monthlyPayment += amt;
+        }
+      }
+
+      stats.todayMoneyIn = stats.todayCashIn + stats.todayReceive + stats.todayOtherIn;
+      stats.todayMoneyOut = stats.todaySend + stats.todayCashOut + stats.todayPayment + stats.todayOtherOut;
+      return stats;
+    }
+
+    function evaluateTransactionGuards(account, transactionType, amount, txDateObj, excludeTxId = null) {
+      const warnings = [];
+      const meta = TX_META[transactionType];
+      if (!meta) return warnings;
+
+      const isCustomer = account.provider === "Personal Customer";
+      const currentBal = Number(account.currentBalance || 0);
+      const excludedTx = excludeTxId ? state.transactions.find((t) => t.id === excludeTxId) : null;
+      const excludedDelta = excludedTx && excludedTx.status === "COMPLETED" && TX_META[excludedTx.transactionType]
+        ? TX_META[excludedTx.transactionType].sign * Number(excludedTx.amount || 0)
+        : 0;
+
+      const baseBal = currentBal - excludedDelta;
+      const nextBal = baseBal + meta.sign * amount;
+
+      if (!isCustomer && nextBal < 0) {
+        warnings.push(`Insufficient balance: resulting balance would be ${formatBDT(nextBal)}.`);
+      }
+
+      if (!isCustomer) {
+        const stats = computeAccountStats(account.id, txDateObj);
+        const checks = [
+          { match: transactionType === "SEND_MONEY", label: "Daily Send Money limit", limit: Number(account.dailySendLimit || 0), used: stats.todaySend },
+          { match: transactionType === "SEND_MONEY", label: "Monthly Send Money limit", limit: Number(account.monthlySendLimit || 0), used: stats.monthlySend },
+          { match: transactionType === "CASH_OUT", label: "Daily Cash Out limit", limit: Number(account.dailyCashOutLimit || 0), used: stats.todayCashOut },
+          { match: transactionType === "CASH_OUT", label: "Monthly Cash Out limit", limit: Number(account.monthlyCashOutLimit || 0), used: stats.monthlyCashOut },
+          { match: transactionType === "CASH_IN", label: "Daily Cash In limit", limit: Number(account.dailyCashInLimit || 0), used: stats.todayCashIn },
+          { match: transactionType === "CASH_IN", label: "Monthly Cash In limit", limit: Number(account.monthlyCashInLimit || 0), used: stats.monthlyCashIn },
+          { match: transactionType === "PAYMENT", label: "Daily Payment limit", limit: Number(account.dailyPaymentLimit || 0), used: stats.todayPayment },
+          { match: transactionType === "PAYMENT", label: "Monthly Payment limit", limit: Number(account.monthlyPaymentLimit || 0), used: stats.monthlyPayment }
+        ];
+
+        for (const c of checks) {
+          if (c.match && c.limit > 0 && c.used + amount > c.limit) {
+            warnings.push(`${c.label} exceeded (${formatBDT(c.used + amount)} / ${formatBDT(c.limit)}).`);
+          }
+        }
+      }
+
+      return warnings;
+    }
+
+    function syncAccountModalProviderUI(providerValue) {
+      const isCustomer = providerValue === "Personal Customer";
+      document.getElementById("accountLimitsSection")?.classList.toggle("hidden", isCustomer);
+      const nameLabel = document.getElementById("accNameLabel");
+      const nameInput = document.getElementById("accName");
+      if (nameLabel) {
+        nameLabel.textContent = isCustomer ? "Customer Name *" : "Account Name / Number *";
+      }
+      if (nameInput) {
+        nameInput.placeholder = isCustomer ? "e.g. Rahim Uddin" : "e.g. 017XXXXXXXX";
+      }
+    }
+
+    function syncTxTypeOptionsForAccount(account, selectedType = null) {
+      const sel = document.getElementById("txTypeSelect");
+      if (!sel) return;
+      const isCustomer = account?.provider === "Personal Customer";
+
+      if (isCustomer) {
+        sel.innerHTML = `
+          <option value="RECEIVABLE">আমি পাবো (Receivable +)</option>
+          <option value="PAYABLE">আমি দেবো (Payable -)</option>
+        `;
+        sel.value = selectedType === "PAYABLE" ? "PAYABLE" : "RECEIVABLE";
+      } else {
+        sel.innerHTML = `
+          <option value="CASH_IN">Cash In (Credit)</option>
+          <option value="RECEIVE_MONEY">Receive Money (Credit)</option>
+          <option value="OTHER_MONEY_IN">Other Money In (Credit)</option>
+          <option value="SEND_MONEY">Send Money (Debit)</option>
+          <option value="CASH_OUT">Cash Out (Debit)</option>
+          <option value="PAYMENT">Payment (Debit)</option>
+          <option value="OTHER_MONEY_OUT">Other Money Out (Debit)</option>
+        `;
+        if (selectedType && sel.querySelector(`option[value="${selectedType}"]`)) {
+          sel.value = selectedType;
+        }
+      }
+    }
+
+    async function handleSaveAccount(e) {
+      e.preventDefault();
+      const actor = getActiveActor();
+      if (!actor || !db) {
+        showToast("Please sign in as Admin first.", "error");
+        return;
+      }
+      if (state.isSubmittingAccount) return;
+
+      const submitBtn = document.getElementById("accountSubmitBtn");
+      const editId = document.getElementById("editAccountId").value.trim();
+      const isEditing = Boolean(editId);
+      const originalBtnLabel = isEditing ? "Save Account" : "Add Wallet";
+
+      const provider = document.getElementById("accProvider").value;
+      const isCustomer = provider === "Personal Customer";
+      const status = document.getElementById("accStatus").value;
+      const accountName = document.getElementById("accName").value.trim();
+      const phoneNumber = accountName;
+      const normalizedPhone = normalizePhoneNumber(phoneNumber);
+      const description = document.getElementById("accDescription").value.trim();
+      const openingBalance = Number(document.getElementById("accOpeningBalance").value || 0);
+
+      const limitsPayload = isCustomer
+        ? {
+            dailySendLimit: 0, monthlySendLimit: 0,
+            dailyCashOutLimit: 0, monthlyCashOutLimit: 0,
+            dailyCashInLimit: 0, monthlyCashInLimit: 0,
+            dailyPaymentLimit: 0, monthlyPaymentLimit: 0
+          }
+        : {
+            dailySendLimit: Number(document.getElementById("limitDailySend").value || 0),
+            monthlySendLimit: Number(document.getElementById("limitMonthlySend").value || 0),
+            dailyCashOutLimit: Number(document.getElementById("limitDailyCashOut").value || 0),
+            monthlyCashOutLimit: Number(document.getElementById("limitMonthlyCashOut").value || 0),
+            dailyCashInLimit: Number(document.getElementById("limitDailyCashIn").value || 0),
+            monthlyCashInLimit: Number(document.getElementById("limitMonthlyCashIn").value || 0),
+            dailyPaymentLimit: Number(document.getElementById("limitDailyPayment").value || 0),
+            monthlyPaymentLimit: Number(document.getElementById("limitMonthlyPayment").value || 0)
+          };
+
+      if (!accountName) {
+        showToast(isCustomer ? "Customer name is required." : "Account name or number is required.", "error");
+        return;
+      }
+
+      if (provider === "bKash" || provider === "Nagad") {
+        const maxForProvider = provider === "bKash" ? MAX_BKASH_ACCOUNTS : MAX_NAGAD_ACCOUNTS;
+        const activeProviderCount = countProviderAccounts(provider, editId || null);
+        if (status !== "ARCHIVED" && activeProviderCount >= maxForProvider) {
+          showToast(`Maximum ${maxForProvider} ${provider} accounts allowed.`, "error");
+          return;
+        }
+      }
+
+      const duplicateMsg =
+        provider === "Nagad"
+          ? "This Nagad number already exists."
+          : provider === "Personal Customer"
+            ? "This customer profile already exists."
+            : "This bKash number already exists.";
+
+      const uniqueKey = isCustomer
+        ? accountName.toLowerCase()
+        : (normalizedPhone || accountName.toLowerCase());
+
+      state.isSubmittingAccount = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = isEditing ? "Saving..." : "Adding...";
+      }
+
+      try {
+        if (!editId) {
+          const newId = "acc_" + crypto.randomUUID();
+          const lockId = buildProviderPhoneLockId(provider, uniqueKey);
+          const payload = {
+            id: newId,
+            accountId: newId,
+            provider,
+            accountName,
+            phoneNumber,
+            normalizedPhone: uniqueKey,
+            description,
+            openingBalance,
+            currentBalance: openingBalance,
+            ...limitsPayload,
+            status,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+            createdBy: actor.uid
+          };
+
+          await runFirestoreTransactionWithRetry(async (transaction) => {
+            const lockRef = docRef("provider_phone_locks", lockId);
+            const lockSnap = await transaction.get(lockRef);
+
+            if (lockSnap.exists()) {
+              const lockedAccountId = lockSnap.data()?.accountId;
+              if (lockedAccountId) {
+                const lockedAccSnap = await transaction.get(docRef("accounts", lockedAccountId));
+                if (lockedAccSnap.exists() && lockedAccSnap.data()?.status !== "ARCHIVED") {
+                  throw new Error(duplicateMsg);
+                }
+              } else {
+                throw new Error(duplicateMsg);
+              }
+            }
+
+            transaction.set(lockRef, {
+              lockId,
+              provider,
+              normalizedPhone: uniqueKey,
+              accountId: newId,
+              createdBy: actor.uid,
+              updatedAt: serverTimestamp()
+            });
+
+            transaction.set(docRef("accounts", newId), payload);
+            if (!isCustomer) {
+              transaction.set(docRef("limit_settings", newId), {
+                accountId: newId,
+                ...limitsPayload,
+                updatedAt: serverTimestamp()
+              });
+            }
+          });
+
+          await syncPublicAccountProjection(newId, payload);
+          await writeAuditLog("ACCOUNT_CREATED", `Created ${provider} entry "${accountName}" (${newId}).`);
+          showToast(`${provider} profile added.`, "success");
+        } else {
+          const existing = state.accounts.find((a) => a.id === editId);
+          if (!existing) throw new Error("Account not found");
+
+          const oldProvider = existing.provider;
+          const oldIsCustomer = oldProvider === "Personal Customer";
+          const oldKey = oldIsCustomer
+            ? String(existing.accountName || "").trim().toLowerCase()
+            : (normalizePhoneNumber(existing.phoneNumber || existing.accountName) || String(existing.accountName || "").trim().toLowerCase());
+          const oldLockId = buildProviderPhoneLockId(oldProvider, oldKey);
+          const newLockId = buildProviderPhoneLockId(provider, uniqueKey);
+
+          let nextBalance = Number(existing.currentBalance || 0);
+          const updatedFields = {
+            provider,
+            accountName,
+            phoneNumber,
+            normalizedPhone: uniqueKey,
+            description,
+            openingBalance,
+            ...limitsPayload,
+            status
+          };
+
+          await runFirestoreTransactionWithRetry(async (transaction) => {
+            const accRef = docRef("accounts", editId);
+            const accSnap = await transaction.get(accRef);
+            if (!accSnap.exists()) throw new Error("Account not found");
+            const latestAcc = accSnap.data();
+
+            if (oldLockId !== newLockId) {
+              const newLockRef = docRef("provider_phone_locks", newLockId);
+              const newLockSnap = await transaction.get(newLockRef);
+              if (newLockSnap.exists() && newLockSnap.data()?.accountId !== editId) {
+                const lockedId = newLockSnap.data()?.accountId;
+                if (lockedId) {
+                  const otherSnap = await transaction.get(docRef("accounts", lockedId));
+                  if (otherSnap.exists() && otherSnap.data()?.status !== "ARCHIVED") {
+                    throw new Error(duplicateMsg);
+                  }
+                } else {
+                  throw new Error(duplicateMsg);
+                }
+              }
+              transaction.set(newLockRef, {
+                lockId: newLockId,
+                provider,
+                normalizedPhone: uniqueKey,
+                accountId: editId,
+                updatedBy: actor.uid,
+                updatedAt: serverTimestamp()
+              });
+            }
+
+            const delta = openingBalance - Number(latestAcc.openingBalance || 0);
+            nextBalance = Number(latestAcc.currentBalance || 0) + delta;
+
+            transaction.update(accRef, {
+              ...updatedFields,
+              currentBalance: nextBalance,
+              updatedAt: serverTimestamp()
+            });
+            if (!isCustomer) {
+              transaction.set(docRef("limit_settings", editId), {
+                accountId: editId,
+                ...limitsPayload,
+                updatedAt: serverTimestamp()
+              });
+            }
+          });
+
+          await syncPublicAccountProjection(editId, { ...existing, ...updatedFields, currentBalance: nextBalance });
+          await writeAuditLog("ACCOUNT_UPDATED", `Updated "${accountName}" (${editId}).`);
+          showToast("Account updated.", "success");
+        }
+
+        document.getElementById("accountForm").reset();
+        document.getElementById("editAccountId").value = "";
+        syncAccountModalProviderUI("bKash");
+        closeModal("accountModal");
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || "Failed to save account.", "error");
+      } finally {
+        state.isSubmittingAccount = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnLabel;
+        }
+      }
+    }
+
+    async function handleCreateOrEditTransaction(e) {
+      e.preventDefault();
+      const actor = getActiveActor();
+      if (!actor || !db) return;
+      if (state.isSubmittingTx) return;
+
+      const submitBtn = document.getElementById("txSubmitBtn");
+      const editTxId = document.getElementById("editTransactionId").value.trim();
+      const isEditingTx = Boolean(editTxId);
+      const originalBtnText = "Save Transaction";
+
+      const accountId = document.getElementById("txAccountSelect").value;
+      const transactionType = document.getElementById("txTypeSelect").value;
+      const amount = Number(document.getElementById("txAmountInput").value || 0);
+      const txDateRaw = document.getElementById("txDateInput").value;
+      const referenceId = document.getElementById("txRefInput").value.trim();
+      const description = document.getElementById("txDescInput").value.trim();
+      const overrideChecked = document.getElementById("txOverrideCheckbox").checked;
+
+      const account = state.accounts.find((a) => a.id === accountId);
+      const meta = TX_META[transactionType];
+      if (!account || !meta || amount <= 0) {
+        showToast("Select an active account and a positive amount.", "error");
+        return;
+      }
+      if (account.status !== "ACTIVE" && !isEditingTx) {
+        showToast("Transactions can only be recorded on ACTIVE accounts.", "error");
+        return;
+      }
+
+      const txDateObj = txDateRaw ? new Date(txDateRaw) : new Date();
+      const warnings = evaluateTransactionGuards(account, transactionType, amount, txDateObj, isEditingTx ? editTxId : null);
+
+      if (warnings.length > 0 && !overrideChecked) {
+        const box = document.getElementById("txGuardWarningBox");
+        const txt = document.getElementById("txGuardWarningText");
+        txt.textContent = warnings.join(" ");
+        box.classList.remove("hidden");
+        showToast("Warning triggered: check override box to continue.", "warning");
+        return;
+      }
+
+      state.isSubmittingTx = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Saving...";
+      }
+
+      try {
+        if (isEditingTx) {
+          const existingTx = state.transactions.find((t) => t.id === editTxId);
+          if (!existingTx) throw new Error("Transaction not found.");
+
+          const oldAccountId = existingTx.accountId;
+          const oldAccount = state.accounts.find((a) => a.id === oldAccountId);
+          const newSignedAmount = meta.sign * amount;
+
+          let oldAccNextBal = Number(oldAccount?.currentBalance || 0);
+          let newAccNextBal = Number(account.currentBalance || 0);
+
+          const updatedTxPayload = {
+            accountId,
+            provider: account.provider,
+            accountName: account.accountName,
+            phoneNumber: account.phoneNumber || account.accountName,
+            transactionType,
+            direction: meta.direction,
+            amount,
+            referenceId,
+            description,
+            transactionDate: txDateObj.toISOString(),
+            status: "COMPLETED",
+            editedAt: serverTimestamp(),
+            editedBy: actor.uid
+          };
+
+          await runFirestoreTransactionWithRetry(async (transaction) => {
+            const txRefDoc = docRef("transactions", editTxId);
+            const txSnap = await transaction.get(txRefDoc);
+            if (!txSnap.exists()) throw new Error("Transaction not found.");
+            const latestTx = txSnap.data();
+
+            const latestOldMeta = TX_META[latestTx.transactionType];
+            const latestOldSigned = latestTx.status === "COMPLETED" && latestOldMeta
+              ? latestOldMeta.sign * Number(latestTx.amount || 0)
+              : 0;
+
+            if (latestTx.accountId === accountId) {
+              const accRef = docRef("accounts", accountId);
+              const accSnap = await transaction.get(accRef);
+              if (!accSnap.exists()) throw new Error("Account not found.");
+              const curBal = Number(accSnap.data().currentBalance || 0);
+              newAccNextBal = curBal - latestOldSigned + newSignedAmount;
+              oldAccNextBal = newAccNextBal;
+              transaction.update(accRef, { currentBalance: newAccNextBal, updatedAt: serverTimestamp() });
+            } else {
+              const prevAccRef = docRef("accounts", latestTx.accountId);
+              const nextAccRef = docRef("accounts", accountId);
+              const prevAccSnap = await transaction.get(prevAccRef);
+              const nextAccSnap = await transaction.get(nextAccRef);
+              if (!prevAccSnap.exists() || !nextAccSnap.exists()) throw new Error("Account not found.");
+              oldAccNextBal = Number(prevAccSnap.data().currentBalance || 0) - latestOldSigned;
+              newAccNextBal = Number(nextAccSnap.data().currentBalance || 0) + newSignedAmount;
+              transaction.update(prevAccRef, { currentBalance: oldAccNextBal, updatedAt: serverTimestamp() });
+              transaction.update(nextAccRef, { currentBalance: newAccNextBal, updatedAt: serverTimestamp() });
+            }
+
+            transaction.update(txRefDoc, updatedTxPayload);
+          });
+
+          await syncPublicTransactionProjection(editTxId, { ...existingTx, ...updatedTxPayload });
+          if (oldAccountId === accountId) {
+            await syncPublicAccountProjection(accountId, { ...account, currentBalance: newAccNextBal });
+          } else {
+            if (oldAccount) await syncPublicAccountProjection(oldAccountId, { ...oldAccount, currentBalance: oldAccNextBal });
+            await syncPublicAccountProjection(accountId, { ...account, currentBalance: newAccNextBal });
+          }
+
+          await writeAuditLog("TRANSACTION_EDITED", `Edited ${editTxId} (${meta.label} ${formatBDT(amount)}) on ${account.accountName}.`);
+          showToast("Transaction updated and balances recalculated.", "success");
+        } else {
+          if (!state.currentTxIdempotencyKey) {
+            state.currentTxIdempotencyKey = "idem_" + crypto.randomUUID();
+          }
+          const idempotencyKey = state.currentTxIdempotencyKey;
+          const txId = "tx_" + idempotencyKey.replace(/[^a-zA-Z0-9_-]/g, "_");
+
+          let nextBal = Number(account.currentBalance || 0) + meta.sign * amount;
+          let accDataSnapshot = account;
+          let alreadyCompleted = false;
+
+          const txRecord = {
+            transactionId: txId,
+            idempotencyKey,
+            accountId,
+            provider: account.provider,
+            accountName: account.accountName,
+            phoneNumber: account.phoneNumber || account.accountName,
+            transactionType,
+            direction: meta.direction,
+            amount,
+            description,
+            referenceId,
+            transactionDate: txDateObj.toISOString(),
+            createdAt: serverTimestamp(),
+            createdBy: actor.uid,
+            status: "COMPLETED",
+            overrideUsed: warnings.length > 0 && overrideChecked
+          };
+
+          await runFirestoreTransactionWithRetry(async (transaction) => {
+            const idempotencyRef = docRef("idempotency_keys", idempotencyKey);
+            const idempSnap = await transaction.get(idempotencyRef);
+
+            if (idempSnap.exists() && idempSnap.data()?.status === "COMPLETED") {
+              alreadyCompleted = true;
+              return;
+            }
+
+            const accRef = docRef("accounts", accountId);
+            const accSnap = await transaction.get(accRef);
+            if (!accSnap.exists()) throw new Error("Target account not found.");
+            accDataSnapshot = accSnap.data();
+
+            const currentBal = Number(accDataSnapshot.currentBalance || 0);
+            nextBal = currentBal + meta.sign * amount;
+
+            transaction.set(docRef("transactions", txId), txRecord);
+            transaction.update(accRef, {
+              currentBalance: nextBal,
+              updatedAt: serverTimestamp()
+            });
+            transaction.set(idempotencyRef, {
+              idempotencyKey,
+              transactionId: txId,
+              accountId,
+              status: "COMPLETED",
+              createdBy: actor.uid,
+              completedAt: serverTimestamp()
+            });
+          });
+
+          if (!alreadyCompleted) {
+            await syncPublicTransactionProjection(txId, txRecord);
+            if (accDataSnapshot) {
+              await syncPublicAccountProjection(accountId, { ...accDataSnapshot, currentBalance: nextBal });
+            }
+            if (warnings.length > 0 && overrideChecked) {
+              await writeAuditLog("LIMIT_OR_BALANCE_OVERRIDE", `Overrode [${warnings.join(" | ")}] for ${meta.label} ${formatBDT(amount)} on ${account.accountName}.`);
+            }
+          }
+
+          state.currentTxIdempotencyKey = null;
+          showToast("Transaction Saved Successfully.", "success");
+        }
+
+        document.getElementById("transactionForm").reset();
+        document.getElementById("editTransactionId").value = "";
+        document.getElementById("txGuardWarningBox").classList.add("hidden");
+        closeModal("transactionModal");
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || "Transaction failed.", "error");
+      } finally {
+        state.isSubmittingTx = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    }
+
+    async function deleteOrReverseTransaction(tx) {
+      const actor = getActiveActor();
+      if (!actor || !db) return;
+
+      const acc = state.accounts.find((a) => a.id === tx.accountId);
+      let nextBal = Number(acc?.currentBalance || 0);
+      let accSnapshot = acc;
+
+      try {
+        await runFirestoreTransactionWithRetry(async (transaction) => {
+          const txRefDoc = docRef("transactions", tx.id);
+          const txSnap = await transaction.get(txRefDoc);
+          if (!txSnap.exists()) throw new Error("Transaction not found.");
+          const latestTx = txSnap.data();
+
+          const latestMeta = TX_META[latestTx.transactionType];
+          const latestRevert = latestTx.status === "COMPLETED" && latestMeta
+            ? -(latestMeta.sign * Number(latestTx.amount || 0))
+            : 0;
+
+          const accRef = docRef("accounts", latestTx.accountId);
+          const accSnap = await transaction.get(accRef);
+          if (!accSnap.exists()) throw new Error("Account not found.");
+          accSnapshot = accSnap.data();
+
+          nextBal = Number(accSnapshot.currentBalance || 0) + latestRevert;
+
+          transaction.update(txRefDoc, {
+            status: "DELETED",
+            deletedAt: serverTimestamp(),
+            deletedBy: actor.uid
+          });
+          transaction.update(accRef, {
+            currentBalance: nextBal,
+            updatedAt: serverTimestamp()
+          });
+        });
+
+        await syncPublicTransactionProjection(tx.id, { ...tx, status: "DELETED" });
+        if (accSnapshot) {
+          await syncPublicAccountProjection(tx.accountId, { ...accSnapshot, currentBalance: nextBal });
+        }
+
+        await writeAuditLog("TRANSACTION_DELETED", `Deleted transaction ${tx.transactionId} (${formatBDT(tx.amount)}) on ${tx.accountName || tx.accountId}.`);
+        showToast("Transaction deleted and balances recalculated.", "success");
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || "Failed to delete transaction.", "error");
+      }
+    }
+
+    async function handleManualAdjustment(e) {
+      e.preventDefault();
+      const actor = getActiveActor();
+      if (!actor || !db) return;
+      const account = state.accounts.find((a) => a.id === state.selectedDetailAccountId);
+      if (!account) return;
+
+      const direction = document.getElementById("adjDirection").value;
+      const amount = Number(document.getElementById("adjAmount").value || 0);
+      const reason = document.getElementById("adjReason").value.trim();
+      if (amount <= 0 || !reason) {
+        showToast("Enter a positive amount and reason.", "error");
+        return;
+      }
+
+      const adjId = "adj_" + crypto.randomUUID();
+      const delta = direction === "INCREASE" ? amount : -amount;
+      let nextBal = Number(account.currentBalance || 0) + delta;
+      let accSnapshot = account;
+
+      try {
+        await runFirestoreTransactionWithRetry(async (transaction) => {
+          const accRef = docRef("accounts", account.id);
+          const adjRef = docRef("adjustments", adjId);
+          const accSnap = await transaction.get(accRef);
+          if (!accSnap.exists()) throw new Error("Account not found");
+          accSnapshot = accSnap.data();
+
+          nextBal = Number(accSnapshot.currentBalance || 0) + delta;
+
+          transaction.set(adjRef, {
+            adjustmentId: adjId,
+            accountId: account.id,
+            provider: account.provider,
+            accountName: account.accountName,
+            direction,
+            amount,
+            reason,
+            adjustedBy: actor.uid,
+            adjustedByEmail: actor.email || "admin",
+            createdAt: serverTimestamp()
+          });
+          transaction.update(accRef, {
+            currentBalance: nextBal,
+            updatedAt: serverTimestamp()
+          });
+        });
+
+        if (accSnapshot) {
+          await syncPublicAccountProjection(account.id, { ...accSnapshot, currentBalance: nextBal });
+        }
+
+        await writeAuditLog("MANUAL_BALANCE_ADJUSTMENT", `${direction} ${formatBDT(amount)} on ${account.accountName}: ${reason}`);
+        showToast("Manual adjustment saved.", "success");
+        closeModal("adjustmentModal");
+        document.getElementById("adjustmentForm").reset();
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || "Adjustment failed.", "error");
+      }
+    }
+
+    function readFileAsFastDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (typeof FileReader !== "undefined") {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("Could not read selected image."));
+          reader.readAsDataURL(file);
+        } else {
+          resolve(URL.createObjectURL(file));
+        }
+      });
+    }
+
+    function optimizeLogoDataUrl(dataUrl, maxDim = 256) {
+      return new Promise((resolve) => {
+        if (!dataUrl || !dataUrl.startsWith("data:image/")) {
+          resolve(dataUrl);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth || img.width || 128;
+          const h = img.naturalHeight || img.height || 128;
+          const scale = Math.min(1, maxDim / Math.max(w, h));
+          const targetW = Math.max(1, Math.round(w * scale));
+          const targetH = Math.max(1, Math.round(h * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            resolve(dataUrl);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          const mime = dataUrl.includes("image/jpeg") || dataUrl.includes("image/jpg") ? "image/jpeg" : "image/png";
+          try {
+            resolve(canvas.toDataURL(mime, 0.85));
+          } catch {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    async function handleLogoFileSelected(providerKey, file) {
+      const statusId =
+        providerKey === "bKash"
+          ? "bkashUploadStatus"
+          : providerKey === "Nagad"
+            ? "nagadUploadStatus"
+            : "customerUploadStatus";
+      const statusEl = document.getElementById(statusId);
+      if (!file) {
+        state.pendingLogoDrafts[providerKey] = null;
+        if (statusEl) statusEl.textContent = "Ready";
+        renderProviderPreviews();
+        return;
+      }
+
+      if (file.type && !file.type.startsWith("image/")) {
+        showToast("Please select a valid image file.", "error");
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        showToast("Image size must be under 3MB.", "error");
+        return;
+      }
+
+      if (statusEl) statusEl.textContent = "Previewing...";
+      try {
+        const rawDataUrl = await readFileAsFastDataUrl(file);
+        const compactDataUrl = await optimizeLogoDataUrl(rawDataUrl, 256);
+        state.pendingLogoDrafts[providerKey] = { file, previewUrl: compactDataUrl };
+        if (statusEl) statusEl.textContent = "Preview ready";
+        renderProviderPreviews();
+      } catch (err) {
+        console.error(err);
+        if (statusEl) statusEl.textContent = "Preview error";
+        showToast(err.message || "Failed to preview image.", "error");
+      }
+    }
+
+    function renderProviderPreviews() {
+      const bkashCfg = state.providerSettings.bKash || {};
+      const nagadCfg = state.providerSettings.Nagad || {};
+      const custCfg = state.providerSettings["Personal Customer"] || {};
+
+      const bkashPreviewUrl = state.pendingLogoDrafts.bKash?.previewUrl || bkashCfg.logoUrl || "";
+      const nagadPreviewUrl = state.pendingLogoDrafts.Nagad?.previewUrl || nagadCfg.logoUrl || "";
+      const custPreviewUrl = state.pendingLogoDrafts["Personal Customer"]?.previewUrl || custCfg.logoUrl || "";
+
+      const bkashBox = document.getElementById("adminBkashLogoPreview");
+      const nagadBox = document.getElementById("adminNagadLogoPreview");
+      const custBox = document.getElementById("adminCustomerLogoPreview");
+
+      if (bkashBox) {
+        bkashBox.innerHTML = bkashPreviewUrl
+          ? `<img src="${bkashPreviewUrl}" alt="bKash preview" class="w-full h-full object-contain" />`
+          : `<span class="text-pink-700 font-extrabold text-base">bK</span>`;
+      }
+      if (nagadBox) {
+        nagadBox.innerHTML = nagadPreviewUrl
+          ? `<img src="${nagadPreviewUrl}" alt="Nagad preview" class="w-full h-full object-contain" />`
+          : `<span class="text-orange-700 font-extrabold text-base">Ng</span>`;
+      }
+      if (custBox) {
+        custBox.innerHTML = custPreviewUrl
+          ? `<img src="${custPreviewUrl}" alt="Personal Customer preview" class="w-full h-full object-contain" />`
+          : `<span class="text-indigo-700 font-extrabold text-base">PC</span>`;
+      }
+    }
+
+    async function saveProviderSettings(providerKey) {
+      const actor = getActiveActor();
+      if (!actor || !db) return;
+      if (state.isSavingProvider[providerKey]) return;
+
+      const nameInputId =
+        providerKey === "bKash"
+          ? "bkashDisplayNameInput"
+          : providerKey === "Nagad"
+            ? "nagadDisplayNameInput"
+            : "customerDisplayNameInput";
+      const fileInputId =
+        providerKey === "bKash"
+          ? "bkashLogoFileInput"
+          : providerKey === "Nagad"
+            ? "nagadLogoFileInput"
+            : "customerLogoFileInput";
+      const saveBtnId =
+        providerKey === "bKash"
+          ? "saveBkashProviderBtn"
+          : providerKey === "Nagad"
+            ? "saveNagadProviderBtn"
+            : "saveCustomerProviderBtn";
+      const statusId =
+        providerKey === "bKash"
+          ? "bkashUploadStatus"
+          : providerKey === "Nagad"
+            ? "nagadUploadStatus"
+            : "customerUploadStatus";
+
+      const saveBtn = document.getElementById(saveBtnId);
+      const statusEl = document.getElementById(statusId);
+      const displayName = document.getElementById(nameInputId).value.trim() || providerKey;
+      const draft = state.pendingLogoDrafts[providerKey];
+
+      let logoUrl = state.providerSettings[providerKey]?.logoUrl || "";
+      let storagePath = state.providerSettings[providerKey]?.storagePath || "";
+
+      state.isSavingProvider[providerKey] = true;
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+      }
+      if (statusEl) statusEl.textContent = "Saving...";
+
+      try {
+        if (draft) {
+          logoUrl = draft.previewUrl;
+          if (storage && draft.file) {
+            try {
+              const safeKey = providerKey.replace(/\s+/g, "_");
+              const path = `provider_logos/${safeKey}_${Date.now()}_${draft.file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+              const sRef = storageRef(storage, path);
+              await uploadBytes(sRef, draft.file);
+              logoUrl = await getDownloadURL(sRef);
+              storagePath = path;
+            } catch (storageErr) {
+              console.warn("Storage upload fallback to preview data URL:", storageErr);
+            }
+          }
+        }
+
+        const nextConfig = { displayName, logoUrl, storagePath };
+        state.providerSettings[providerKey] = nextConfig;
+        state.pendingLogoDrafts[providerKey] = null;
+
+        const fileEl = document.getElementById(fileInputId);
+        if (fileEl) fileEl.value = "";
+
+        await setDoc(doc(db, "settings", "providers"), {
+          [providerKey]: nextConfig,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        if (statusEl) statusEl.textContent = "Saved";
+        await writeAuditLog("PROVIDER_SETTINGS_UPDATED", `Updated ${providerKey} settings.`);
+        showToast(`${providerKey} logo & settings saved.`, "success");
+        renderAll();
+      } catch (err) {
+        console.error(err);
+        if (statusEl) statusEl.textContent = "Save failed";
+        showToast(err.message || "Failed to save provider settings.", "error");
+      } finally {
+        state.isSavingProvider[providerKey] = false;
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent =
+            providerKey === "bKash"
+              ? "Save bKash"
+              : providerKey === "Nagad"
+                ? "Save Nagad"
+                : "Save Customer";
+        }
+      }
+    }
+
+    async function removeProviderLogo(providerKey) {
+      const actor = getActiveActor();
+      if (!actor || !db) return;
+      const current = state.providerSettings[providerKey] || {};
+      const fileInputId =
+        providerKey === "bKash"
+          ? "bkashLogoFileInput"
+          : providerKey === "Nagad"
+            ? "nagadLogoFileInput"
+            : "customerLogoFileInput";
+      const statusId =
+        providerKey === "bKash"
+          ? "bkashUploadStatus"
+          : providerKey === "Nagad"
+            ? "nagadUploadStatus"
+            : "customerUploadStatus";
+
+      try {
+        if (current.storagePath && storage) {
+          await deleteObject(storageRef(storage, current.storagePath)).catch(() => {});
+        }
+        state.pendingLogoDrafts[providerKey] = null;
+        const fileEl = document.getElementById(fileInputId);
+        if (fileEl) fileEl.value = "";
+
+        const nextConfig = { displayName: current.displayName || providerKey, logoUrl: "", storagePath: "" };
+        state.providerSettings[providerKey] = nextConfig;
+
+        await setDoc(doc(db, "settings", "providers"), {
+          [providerKey]: nextConfig,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        const statusEl = document.getElementById(statusId);
+        if (statusEl) statusEl.textContent = "Logo removed";
+        showToast(`${providerKey} logo removed.`, "success");
+        renderAll();
+      } catch (err) {
+        showToast(err.message || "Failed to remove logo.", "error");
+      }
+    }
+
+    async function runLocalStorageMigration() {
+      const actor = getActiveActor();
+      if (!actor || !db) return;
+      try {
+        const rawAccounts = localStorage.getItem("mwm_accounts");
+        if (!rawAccounts) {
+          showToast("No legacy localStorage account records found.", "info");
+          return;
+        }
+        const parsed = JSON.parse(rawAccounts);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          showToast("No legacy accounts to migrate.", "info");
+          return;
+        }
+
+        for (const item of parsed) {
+          const accId = item.accountId || item.id || ("acc_mig_" + crypto.randomUUID());
+          const accName = item.accountName || item.name || item.phoneNumber || item.phone || "Migrated Account";
+          const provider = item.provider === "Nagad"
+            ? "Nagad"
+            : item.provider === "Personal Customer"
+              ? "Personal Customer"
+              : "bKash";
+          const normPhone = provider === "Personal Customer"
+            ? accName.toLowerCase()
+            : normalizePhoneNumber(item.phoneNumber || item.phone || accName);
+          const payload = {
+            id: accId,
+            accountId: accId,
+            provider,
+            accountName: accName,
+            phoneNumber: item.phoneNumber || item.phone || accName,
+            normalizedPhone: normPhone,
+            description: item.description || "Migrated from localStorage",
+            openingBalance: Number(item.openingBalance || 0),
+            currentBalance: Number(item.currentBalance ?? item.openingBalance ?? 0),
+            dailySendLimit: Number(item.dailySendLimit || 25000),
+            monthlySendLimit: Number(item.monthlySendLimit || 200000),
+            dailyCashOutLimit: Number(item.dailyCashOutLimit || 25000),
+            monthlyCashOutLimit: Number(item.monthlyCashOutLimit || 150000),
+            dailyCashInLimit: Number(item.dailyCashInLimit || 50000),
+            monthlyCashInLimit: Number(item.monthlyCashInLimit || 300000),
+            dailyPaymentLimit: Number(item.dailyPaymentLimit || 50000),
+            monthlyPaymentLimit: Number(item.monthlyPaymentLimit || 300000),
+            status: item.status || "ACTIVE",
+            migratedAt: serverTimestamp(),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          };
+          await setDoc(doc(db, "accounts", accId), payload, { merge: true });
+          await syncPublicAccountProjection(accId, payload);
+        }
+
+        localStorage.setItem("mwm_migrated_v1", "true");
+        await writeAuditLog("LOCALSTORAGE_MIGRATED", `Migrated ${parsed.length} accounts from localStorage.`);
+        showToast(`Migrated ${parsed.length} accounts cleanly.`, "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Migration failed: " + (err.message || "Unknown error"), "error");
+      }
+    }
+
+    function navigateTo(viewName, options = {}) {
+      if (viewName === "admin-dashboard" && !hasAdminAccess()) {
+        openModal("adminLoginModal");
+        return;
+      }
+
+      if (viewName === "account-detail" && options.accountId) {
+        state.previousViewBeforeDetail = state.currentView === "account-detail" ? state.previousViewBeforeDetail : state.currentView;
+        state.selectedDetailAccountId = options.accountId;
+      }
+
+      if (viewName === "provider-list" && options.provider) {
+        state.selectedProvider = options.provider;
+      }
+
+      state.currentView = viewName;
+
+      document.getElementById("publicDashboardView")?.classList.toggle("hidden", viewName !== "public-home");
+      document.getElementById("providerAccountsView")?.classList.toggle("hidden", viewName !== "provider-list");
+      document.getElementById("accountDetailView")?.classList.toggle("hidden", viewName !== "account-detail");
+      document.getElementById("adminDashboardView")?.classList.toggle("hidden", viewName !== "admin-dashboard");
+
+      updateBreadcrumb();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateBreadcrumb() {
+      const sep1 = document.getElementById("crumbSep1");
+      const provBtn = document.getElementById("crumbProviderBtn");
+      const sep2 = document.getElementById("crumbSep2");
+      const accSpan = document.getElementById("crumbAccountName");
+
+      sep1?.classList.add("hidden");
+      provBtn?.classList.add("hidden");
+      sep2?.classList.add("hidden");
+      accSpan?.classList.add("hidden");
+
+      if (state.currentView === "provider-list" && state.selectedProvider) {
+        sep1?.classList.remove("hidden");
+        provBtn?.classList.remove("hidden");
+        if (provBtn) provBtn.textContent = state.selectedProvider;
+      } else if (state.currentView === "account-detail") {
+        const acc = getActiveAccountsSource().find((a) => a.id === state.selectedDetailAccountId);
+        const prov = acc?.provider || state.selectedProvider;
+        if (prov) {
+          sep1?.classList.remove("hidden");
+          provBtn?.classList.remove("hidden");
+          if (provBtn) provBtn.textContent = prov;
+        }
+        if (acc) {
+          sep2?.classList.remove("hidden");
+          accSpan?.classList.remove("hidden");
+          if (accSpan) accSpan.textContent = acc.accountName;
+        }
+      }
+    }
+
+    function renderProviderLogoHtml(provider, sizeClass = "w-12 h-12") {
+      const cfg = state.providerSettings[provider] || {};
+      if (cfg.logoUrl) {
+        return `<img src="${cfg.logoUrl}" alt="${provider} logo" class="${sizeClass} object-contain rounded-xl" />`;
+      }
+      if (provider === "Nagad") {
+        return `<span class="text-orange-600 font-extrabold text-base">Ng</span>`;
+      }
+      if (provider === "Personal Customer") {
+        return `<span class="text-indigo-600 font-extrabold text-base">PC</span>`;
+      }
+      return `<span class="text-pink-600 font-extrabold text-base">bK</span>`;
+    }
+
+    function renderAll() {
+      const accounts = getActiveAccountsSource();
+      const activeAccounts = accounts.filter((a) => a.status === "ACTIVE");
+
+      const bkashActive = activeAccounts
+        .filter((a) => a.provider === "bKash")
+        .sort((a, b) => (a.accountName || "").localeCompare(b.accountName || ""));
+      const nagadActive = activeAccounts
+        .filter((a) => a.provider === "Nagad")
+        .sort((a, b) => (a.accountName || "").localeCompare(b.accountName || ""));
+      const customerActive = activeAccounts
+        .filter((a) => a.provider === "Personal Customer")
+        .sort((a, b) => (a.accountName || "").localeCompare(b.accountName || ""));
+
+      const walletActiveAccounts = [...bkashActive, ...nagadActive];
+      const walletAccountIds = new Set(walletActiveAccounts.map((a) => a.id));
+
+      const bkashBalance = bkashActive.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
+      const nagadBalance = nagadActive.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
+      const combinedBalance = bkashBalance + nagadBalance;
+
+      const customerTotals = computeAllCustomerTotals(customerActive);
+      const compactTotalBalance = combinedBalance + customerTotals.totalReceivable - customerTotals.totalPayable;
+
+      document.getElementById("publicCombinedBalance").textContent = formatBDT(combinedBalance);
+      document.getElementById("publicCompactTotalBalance").textContent = formatBDT(compactTotalBalance);
+
+      document.getElementById("publicBkashActiveCount").textContent = String(bkashActive.length);
+      document.getElementById("publicNagadActiveCount").textContent = String(nagadActive.length);
+      document.getElementById("publicCustomerActiveCount").textContent = String(customerActive.length);
+
+      document.getElementById("publicBkashTotalBalance").textContent = formatBDT(bkashBalance);
+      document.getElementById("publicNagadTotalBalance").textContent = formatBDT(nagadBalance);
+      document.getElementById("publicTotalReceivable").textContent = formatBDT(customerTotals.totalReceivable);
+      document.getElementById("publicTotalPayable").textContent = formatBDT(customerTotals.totalPayable);
+      document.getElementById("publicCustomerNetBalance").textContent = formatBDT(customerTotals.netBalance);
+
+      document.getElementById("publicTotalActiveWallets").textContent = String(walletActiveAccounts.length);
+
+      const bkashCfg = state.providerSettings.bKash || {};
+      const nagadCfg = state.providerSettings.Nagad || {};
+      const custCfg = state.providerSettings["Personal Customer"] || {};
+
+      document.getElementById("bkashDisplayName").textContent = bkashCfg.displayName || "bKash";
+      document.getElementById("nagadDisplayName").textContent = nagadCfg.displayName || "Nagad";
+      document.getElementById("customerDisplayName").textContent = custCfg.displayName || "Personal Customer";
+
+      document.getElementById("bkashLogoContainer").innerHTML = renderProviderLogoHtml("bKash", "w-11 h-11");
+      document.getElementById("nagadLogoContainer").innerHTML = renderProviderLogoHtml("Nagad", "w-11 h-11");
+      document.getElementById("customerLogoContainer").innerHTML = renderProviderLogoHtml("Personal Customer", "w-11 h-11");
+
+      const bkashNameInput = document.getElementById("bkashDisplayNameInput");
+      const nagadNameInput = document.getElementById("nagadDisplayNameInput");
+      const custNameInput = document.getElementById("customerDisplayNameInput");
+      if (bkashNameInput && document.activeElement !== bkashNameInput) {
+        bkashNameInput.value = bkashCfg.displayName || "bKash";
+      }
+      if (nagadNameInput && document.activeElement !== nagadNameInput) {
+        nagadNameInput.value = nagadCfg.displayName || "Nagad";
+      }
+      if (custNameInput && document.activeElement !== custNameInput) {
+        custNameInput.value = custCfg.displayName || "Personal Customer";
+      }
+      renderProviderPreviews();
+
+      const todayParts = getDhakaDateParts(new Date());
+      let todayIn = 0;
+      let todayOut = 0;
+      let monthlyVol = 0;
+      for (const tx of getTransactionsSource()) {
+        if (tx.status !== "COMPLETED") continue;
+        const isWalletTx =
+          tx.provider === "bKash" ||
+          tx.provider === "Nagad" ||
+          (walletAccountIds.size > 0 && walletAccountIds.has(tx.accountId));
+        if (!isWalletTx) continue;
+
+        const amt = Number(tx.amount || 0);
+        const p = getDhakaDateParts(tx.transactionDate);
+        if (p.dayKey === todayParts.dayKey) {
+          if (tx.direction === "CREDIT") todayIn += amt;
+          if (tx.direction === "DEBIT") todayOut += amt;
+        }
+        if (p.monthKey === todayParts.monthKey) {
+          monthlyVol += amt;
+        }
+      }
+      document.getElementById("publicTodayMoneyIn").textContent = formatBDT(todayIn);
+      document.getElementById("publicTodayMoneyOut").textContent = formatBDT(todayOut);
+      document.getElementById("publicMonthlyVolume").textContent = formatBDT(monthlyVol);
+
+      if (state.currentView === "provider-list" && state.selectedProvider) {
+        const listForProv =
+          state.selectedProvider === "bKash"
+            ? bkashActive
+            : state.selectedProvider === "Nagad"
+              ? nagadActive
+              : customerActive;
+        renderProviderAccountList(state.selectedProvider, listForProv);
+      }
+
+      if (state.currentView === "account-detail" && state.selectedDetailAccountId) {
+        renderAccountDetail();
+      }
+
+      if (hasAdminAccess()) {
+        renderAdminDashboard();
+      }
+    }
+
+    function renderProviderAccountList(provider, list) {
+      const titleEl = document.getElementById("providerListTitle");
+      const subEl = document.getElementById("providerListSubtitle");
+      const balEl = document.getElementById("providerListTotalBalance");
+      const summaryBox = document.getElementById("providerListSummaryBox");
+      const gridEl = document.getElementById("providerAccountsGrid");
+
+      const isCustomer = provider === "Personal Customer";
+      const displayName = state.providerSettings[provider]?.displayName || provider;
+
+      if (titleEl) titleEl.textContent = isCustomer ? `${displayName} Profiles` : `${displayName} Active Accounts`;
+      if (subEl) subEl.textContent = isCustomer ? `${list.length} active customer profile(s)` : `${list.length} active ${displayName} account(s)`;
+      const total = list.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
+      if (balEl) balEl.textContent = formatBDT(total);
+
+      if (summaryBox) {
+        if (isCustomer) {
+          const custTotals = computeAllCustomerTotals(list);
+          summaryBox.innerHTML = `
+            <div class="bg-white border border-indigo-200 rounded-xl px-3.5 py-2 shadow-sm">
+              <span class="text-xs text-slate-500 mr-1.5">Total Receivable:</span>
+              <span class="text-sm font-extrabold text-indigo-700">${formatBDT(custTotals.totalReceivable)}</span>
+            </div>
+            <div class="bg-white border border-rose-200 rounded-xl px-3.5 py-2 shadow-sm">
+              <span class="text-xs text-slate-500 mr-1.5">Total Payable:</span>
+              <span class="text-sm font-extrabold text-rose-700">${formatBDT(custTotals.totalPayable)}</span>
+            </div>
+          `;
+        } else {
+          summaryBox.innerHTML = `
+            <div class="bg-white border border-slate-200 rounded-xl px-4 py-2 shadow-sm">
+              <span class="text-xs text-slate-500 mr-2">Provider Balance:</span>
+              <span id="providerListTotalBalance" class="text-sm sm:text-base font-extrabold text-slate-900">${formatBDT(total)}</span>
+            </div>
+          `;
+        }
+      }
+
+      if (!gridEl) return;
+      if (list.length === 0) {
+        gridEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No active ${displayName} records found.</div>`;
+        return;
+      }
+
+      if (provider === "bKash") {
+        gridEl.innerHTML = list.map((acc) => `
+          <div class="bg-white rounded-xl border border-pink-200/80 hover:border-pink-300 px-3.5 py-2.5 shadow-sm hover:shadow transition flex items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-semibold text-slate-900 text-sm truncate">${escapeHtml(acc.accountName)}</h3>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${escapeHtml(acc.status)}</span>
+              </div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-[10px] font-mono text-slate-400 truncate">ID: ${escapeHtml(acc.accountId || acc.id)}</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2 mt-1">
+                <span class="text-sm font-bold text-slate-900">${formatBDT(acc.currentBalance)}</span>
+                ${acc.description ? `<span class="text-[11px] text-slate-400 truncate">${escapeHtml(acc.description)}</span>` : ""}
+              </div>
+            </div>
+            <button type="button" data-open-detail="${acc.id}" class="shrink-0 rounded-lg bg-pink-600 hover:bg-pink-700 text-white px-2.5 py-1.5 text-xs font-semibold shadow-sm cursor-pointer transition">
+              View Details
+            </button>
+          </div>
+        `).join("");
+      } else if (isCustomer) {
+        gridEl.innerHTML = list.map((acc) => {
+          const sum = computeCustomerLedgerSummary(acc);
+          const posTag = sum.netBalance > 0
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Receivable</span>`
+            : sum.netBalance < 0
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Payable</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Settled</span>`;
+
+          return `
+            <div class="bg-white rounded-2xl border border-indigo-200/80 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-base">${escapeHtml(acc.accountName)}</h3>
+                    <p class="text-[11px] font-mono text-slate-400 mt-0.5 truncate">Profile ID: ${escapeHtml(acc.accountId || acc.id)}</p>
+                  </div>
+                  ${posTag}
+                </div>
+                <div class="mt-3 space-y-1 text-xs">
+                  <div class="flex justify-between text-indigo-700 font-semibold">
+                    <span>Receivable (আমি পাবো):</span>
+                    <span>${formatBDT(sum.receivableTotal)}</span>
+                  </div>
+                  <div class="flex justify-between text-rose-700 font-semibold">
+                    <span>Payable (আমি দেবো):</span>
+                    <span>${formatBDT(sum.payableTotal)}</span>
+                  </div>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 flex items-baseline justify-between">
+                  <span class="text-xs text-slate-500">Net Balance</span>
+                  <span class="text-lg font-extrabold ${sum.netBalance >= 0 ? "text-indigo-700" : "text-rose-700"}">${formatBDT(sum.netBalance)}</span>
+                </div>
+                ${acc.description ? `<p class="text-xs text-slate-500 mt-2">${escapeHtml(acc.description)}</p>` : ""}
+              </div>
+              <button type="button" data-open-detail="${acc.id}" class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+                View Profile
+              </button>
+            </div>
+          `;
+        }).join("");
+      } else {
+        gridEl.innerHTML = list.map((acc) => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">${escapeHtml(acc.accountName)}</h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(acc.status)}</span>
+              </div>
+              <div class="mt-4">
+                <div class="text-xs text-slate-500">Current Balance</div>
+                <div class="text-xl font-extrabold text-slate-900">${formatBDT(acc.currentBalance)}</div>
+              </div>
+              ${acc.description ? `<p class="text-xs text-slate-500 mt-2">${escapeHtml(acc.description)}</p>` : ""}
+              <p class="text-[11px] font-mono text-slate-400 mt-2 truncate">ID: ${escapeHtml(acc.accountId || acc.id)}</p>
+            </div>
+            <button type="button" data-open-detail="${acc.id}" class="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white py-2 text-xs sm:text-sm font-semibold cursor-pointer transition">
+              View Details
+            </button>
+          </div>
+        `).join("");
+      }
+
+      gridEl.querySelectorAll("[data-open-detail]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigateTo("account-detail", { accountId: btn.getAttribute("data-open-detail") });
+        });
+      });
+    }
+
+    function renderLimitBar(label, used, limit) {
+      const lim = Number(limit || 0);
+      const u = Number(used || 0);
+      const rem = Math.max(0, lim - u);
+      const pct = lim > 0 ? Math.min(100, Math.round((u / lim) * 100)) : 0;
+      const barColor = pct >= 90 ? "bg-rose-600" : pct >= 70 ? "bg-amber-500" : "bg-emerald-600";
+
+      return `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+            <span>${label}</span>
+            <span>Limit: ${formatBDT(lim)} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full ${barColor} transition-all" style="width: ${pct}%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span>Used: <strong class="text-slate-700">${formatBDT(u)}</strong></span>
+            <span>Remaining: <strong class="text-slate-900">${formatBDT(rem)}</strong></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAccountDetail() {
+      const acc = getActiveAccountsSource().find((a) => a.id === state.selectedDetailAccountId);
+      if (!acc) return;
+
+      const isCustomer = acc.provider === "Personal Customer";
+      document.getElementById("detailProviderLogo").innerHTML = renderProviderLogoHtml(acc.provider, "w-12 h-12");
+      document.getElementById("detailAccountName").textContent = acc.accountName;
+      document.getElementById("detailProviderName").textContent = state.providerSettings[acc.provider]?.displayName || acc.provider;
+      document.getElementById("detailAccountId").textContent = acc.accountId || acc.id;
+      document.getElementById("detailDescription").textContent = acc.description || "";
+      document.getElementById("detailCurrentBalance").textContent = formatBDT(acc.currentBalance);
+      document.getElementById("detailOpeningBalance").textContent = formatBDT(acc.openingBalance);
+
+      const balLabel = document.getElementById("detailBalanceLabel");
+      if (balLabel) {
+        const bal = Number(acc.currentBalance || 0);
+        balLabel.textContent = isCustomer
+          ? (bal > 0 ? "Net Receivable Balance" : bal < 0 ? "Net Payable Balance" : "Current Balance")
+          : "Current Balance";
+      }
+
+      document.getElementById("customerProfileSummarySection")?.classList.toggle("hidden", !isCustomer);
+      document.getElementById("detailLimitsSection")?.classList.toggle("hidden", isCustomer);
+
+      if (isCustomer) {
+        const custSum = computeCustomerLedgerSummary(acc);
+        document.getElementById("customerDetailReceivable").textContent = formatBDT(custSum.receivableTotal);
+        document.getElementById("customerDetailPayable").textContent = formatBDT(custSum.payableTotal);
+        document.getElementById("customerDetailNetBalance").textContent = formatBDT(custSum.netBalance);
+      }
+
+      const badge = document.getElementById("detailAccountStatusBadge");
+      if (badge) {
+        badge.textContent = acc.status || "ACTIVE";
+        badge.className = acc.status === "ACTIVE"
+          ? "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+          : "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200";
+      }
+
+      document.getElementById("detailAdminActions")?.classList.toggle("hidden", !hasAdminAccess());
+
+      const stats = computeAccountStats(acc.id, new Date());
+      document.getElementById("detailTodayCashIn").textContent = formatBDT(stats.todayCashIn);
+      document.getElementById("detailTodayReceive").textContent = formatBDT(stats.todayReceive);
+      document.getElementById("detailTodaySend").textContent = formatBDT(stats.todaySend);
+      document.getElementById("detailTodayCashOut").textContent = formatBDT(stats.todayCashOut);
+      document.getElementById("detailTodayPayment").textContent = formatBDT(stats.todayPayment);
+      document.getElementById("detailTodayMoneyIn").textContent = formatBDT(stats.todayMoneyIn);
+      document.getElementById("detailTodayMoneyOut").textContent = formatBDT(stats.todayMoneyOut);
+
+      if (!isCustomer) {
+        document.getElementById("detailDailyLimitsContainer").innerHTML =
+          renderLimitBar("Daily Send Money", stats.todaySend, acc.dailySendLimit) +
+          renderLimitBar("Daily Cash Out", stats.todayCashOut, acc.dailyCashOutLimit);
+
+        document.getElementById("detailMonthlyLimitsContainer").innerHTML =
+          renderLimitBar("Monthly Send Money", stats.monthlySend, acc.monthlySendLimit) +
+          renderLimitBar("Monthly Cash Out", stats.monthlyCashOut, acc.monthlyCashOutLimit);
+      }
+
+      const searchTerm = (document.getElementById("detailTxSearch")?.value || "").trim().toLowerCase();
+      const typeFilter = document.getElementById("detailTxTypeFilter")?.value || "ALL";
+      const dateFilter = document.getElementById("detailTxDateFilter")?.value || "";
+
+      const rows = getTransactionsSource()
+        .filter((t) => t.accountId === acc.id)
+        .filter((t) => (typeFilter === "ALL" ? true : t.transactionType === typeFilter))
+        .filter((t) => {
+          if (!dateFilter) return true;
+          return getDhakaDateParts(t.transactionDate).dayKey === dateFilter;
+        })
+        .filter((t) => {
+          if (!searchTerm) return true;
+          return (
+            String(t.referenceId || "").toLowerCase().includes(searchTerm) ||
+            String(t.description || "").toLowerCase().includes(searchTerm) ||
+            String(t.transactionId || "").toLowerCase().includes(searchTerm)
+          );
+        });
+
+      const tbody = document.getElementById("detailTxTableBody");
+      if (!tbody) return;
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No matching transactions for this account.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((t) => {
+        const isCredit = t.direction === "CREDIT";
+        const amtClass = isCredit ? "text-emerald-700" : "text-rose-700";
+        const signPrefix = isCredit ? "+" : "-";
+        const metaLabel = TX_META[t.transactionType]?.label || t.transactionType;
+        const refAndNote = [t.referenceId, t.description].filter(Boolean).join(" • ") || "-";
+        return `
+          <tr>
+            <td class="py-2.5 pr-4 whitespace-nowrap text-slate-600">${formatDhakaDateTime(t.transactionDate)}</td>
+            <td class="py-2.5 px-4 font-medium text-slate-800">${escapeHtml(metaLabel)}</td>
+            <td class="py-2.5 px-4 text-xs text-slate-500">${escapeHtml(refAndNote)}</td>
+            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${t.status === "DELETED" || t.status === "REVERSED" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-700"}">${escapeHtml(t.status)}</span></td>
+            <td class="py-2.5 pl-4 text-right font-bold ${amtClass}">${signPrefix}${formatBDT(t.amount)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAdminDashboard() {
+      const nonArchived = state.accounts.filter((a) => a.status !== "ARCHIVED");
+      const activeOnly = state.accounts.filter((a) => a.status === "ACTIVE");
+
+      const bkashCount = nonArchived.filter((a) => a.provider === "bKash").length;
+      const nagadCount = nonArchived.filter((a) => a.provider === "Nagad").length;
+      const customerCount = nonArchived.filter((a) => a.provider === "Personal Customer").length;
+
+      const bkashBal = activeOnly.filter((a) => a.provider === "bKash").reduce((s, a) => s + Number(a.currentBalance || 0), 0);
+      const nagadBal = activeOnly.filter((a) => a.provider === "Nagad").reduce((s, a) => s + Number(a.currentBalance || 0), 0);
+      const customerTotals = computeAllCustomerTotals(activeOnly.filter((a) => a.provider === "Personal Customer"));
+
+      const combinedBal = bkashBal + nagadBal;
+      const compactTotalBal = combinedBal + customerTotals.totalReceivable - customerTotals.totalPayable;
+
+      document.getElementById("adminKpiTotalAccounts").textContent = String(nonArchived.length);
+      document.getElementById("adminKpiBkashCount").textContent = `${bkashCount} / ${MAX_BKASH_ACCOUNTS}`;
+      document.getElementById("adminKpiNagadCount").textContent = `${nagadCount} / ${MAX_NAGAD_ACCOUNTS}`;
+      document.getElementById("adminKpiCustomerCount").textContent = String(customerCount);
+      document.getElementById("adminKpiCombinedBalance").textContent = formatBDT(combinedBal);
+      document.getElementById("adminKpiCompactTotalBalance").textContent = formatBDT(compactTotalBal);
+
+      const showArchived = document.getElementById("showArchivedAccountsToggle")?.checked || false;
+      const visibleAccounts = state.accounts.filter((a) => (showArchived ? true : a.status !== "ARCHIVED"));
+      const accTbody = document.getElementById("adminAccountsTableBody");
+      if (accTbody) {
+        accTbody.innerHTML = visibleAccounts.map((acc) => `
+          <tr>
+            <td class="py-2.5 pr-3 font-semibold">${escapeHtml(acc.provider)}</td>
+            <td class="py-2.5 px-3 font-medium text-slate-900">
+              <button type="button" data-admin-detail="${acc.id}" class="underline hover:text-blue-700 cursor-pointer">${escapeHtml(acc.accountName)}</button>
+            </td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${escapeHtml(acc.status)}</span></td>
+            <td class="py-2.5 px-3 text-right">${formatBDT(acc.openingBalance)}</td>
+            <td class="py-2.5 px-3 text-right font-bold">${formatBDT(acc.currentBalance)}</td>
+            <td class="py-2.5 pl-3 text-right">
+              <button type="button" data-edit-acc="${acc.id}" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold hover:bg-slate-100 cursor-pointer">Edit</button>
+            </td>
+          </tr>
+        `).join("");
+
+        accTbody.querySelectorAll("[data-admin-detail]").forEach((btn) => {
+          btn.addEventListener("click", () => navigateTo("account-detail", { accountId: btn.getAttribute("data-admin-detail") }));
+        });
+        accTbody.querySelectorAll("[data-edit-acc]").forEach((btn) => {
+          btn.addEventListener("click", () => openEditAccountModal(btn.getAttribute("data-edit-acc")));
+        });
+      }
+
+      const txTbody = document.getElementById("adminTxTableBody");
+      if (txTbody) {
+        txTbody.innerHTML = state.transactions.map((t) => {
+          const isMutable = t.status !== "DELETED" && t.transactionType !== "REVERSAL";
+          const refAndNote = [t.referenceId, t.description].filter(Boolean).join(" • ") || "-";
+          return `
+            <tr>
+              <td class="py-2.5 pr-3 whitespace-nowrap text-xs text-slate-600">${formatDhakaDateTime(t.transactionDate)}</td>
+              <td class="py-2.5 px-3 text-xs font-medium">${escapeHtml(t.accountName || t.accountId)}</td>
+              <td class="py-2.5 px-3 text-xs">${escapeHtml(TX_META[t.transactionType]?.label || t.transactionType)}</td>
+              <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(refAndNote)}</td>
+              <td class="py-2.5 px-3 text-xs font-semibold">${escapeHtml(t.status)}</td>
+              <td class="py-2.5 px-3 text-right font-bold">${formatBDT(t.amount)}</td>
+              <td class="py-2.5 pl-3 text-right whitespace-nowrap space-x-1">
+                ${isMutable ? `<button type="button" data-edit-tx="${t.id}" class="rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 px-2.5 py-1 text-xs font-semibold cursor-pointer">Edit</button>` : ""}
+                ${isMutable ? `<button type="button" data-delete-tx="${t.id}" class="rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 px-2.5 py-1 text-xs font-semibold cursor-pointer">Delete</button>` : ""}
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        txTbody.querySelectorAll("[data-edit-tx]").forEach((btn) => {
+          btn.addEventListener("click", () => openEditTransactionModal(btn.getAttribute("data-edit-tx")));
+        });
+
+        txTbody.querySelectorAll("[data-delete-tx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const txObj = state.transactions.find((x) => x.id === btn.getAttribute("data-delete-tx"));
+            if (txObj && confirm("Delete this transaction and recalculate balances?")) {
+              deleteOrReverseTransaction(txObj);
+            }
+          });
+        });
+      }
+    }
+
+    function renderAuditLogs() {
+      const box = document.getElementById("auditLogsList");
+      if (!box) return;
+      if (!state.auditLogs.length) {
+        box.innerHTML = `<div class="text-slate-400">No audit logs recorded yet.</div>`;
+        return;
+      }
+      box.innerHTML = state.auditLogs.map((l) => `
+        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <div>
+            <span class="font-bold text-slate-800">${escapeHtml(l.actionType)}</span>
+            <span class="text-slate-600 ml-2">${escapeHtml(l.details)}</span>
+          </div>
+          <span class="text-[11px] text-slate-400 whitespace-nowrap">${formatDhakaDateTime(l.createdAt)}</span>
+        </div>
+      `).join("");
+    }
+
+    function openEditAccountModal(accId) {
+      const acc = state.accounts.find((a) => a.id === accId);
+      if (!acc) return;
+      document.getElementById("accountModalTitle").textContent = "Edit Wallet / Customer";
+      const subBtn = document.getElementById("accountSubmitBtn");
+      if (subBtn) {
+        subBtn.disabled = false;
+        subBtn.textContent = "Save Account";
+      }
+      document.getElementById("editAccountId").value = acc.id;
+      document.getElementById("accProvider").value = acc.provider;
+      syncAccountModalProviderUI(acc.provider);
+      document.getElementById("accStatus").value = acc.status || "ACTIVE";
+      document.getElementById("accName").value = acc.accountName || acc.phoneNumber || "";
+      document.getElementById("accOpeningBalance").value = Number(acc.openingBalance || 0);
+      document.getElementById("accDescription").value = acc.description || "";
+      document.getElementById("limitDailySend").value = Number(acc.dailySendLimit || 0);
+      document.getElementById("limitMonthlySend").value = Number(acc.monthlySendLimit || 0);
+      document.getElementById("limitDailyCashOut").value = Number(acc.dailyCashOutLimit || 0);
+      document.getElementById("limitMonthlyCashOut").value = Number(acc.monthlyCashOutLimit || 0);
+      document.getElementById("limitDailyCashIn").value = Number(acc.dailyCashInLimit || 0);
+      document.getElementById("limitMonthlyCashIn").value = Number(acc.monthlyCashInLimit || 0);
+      document.getElementById("limitDailyPayment").value = Number(acc.dailyPaymentLimit || 0);
+      document.getElementById("limitMonthlyPayment").value = Number(acc.monthlyPaymentLimit || 0);
+      openModal("accountModal");
+    }
+
+    function openEditTransactionModal(txId) {
+      const tx = state.transactions.find((t) => t.id === txId);
+      if (!tx) return;
+      populateAccountSelectors(tx.accountId);
+      const acc = state.accounts.find((a) => a.id === tx.accountId) || { provider: tx.provider };
+      syncTxTypeOptionsForAccount(acc, tx.transactionType);
+
+      document.getElementById("transactionModalTitle").textContent = "Edit Transaction";
+      document.getElementById("editTransactionId").value = tx.id;
+      document.getElementById("txAccountSelect").value = tx.accountId;
+      document.getElementById("txTypeSelect").value = tx.transactionType;
+      document.getElementById("txAmountInput").value = Number(tx.amount || 0);
+
+      const d = new Date(tx.transactionDate || Date.now());
+      const localIso = !isNaN(d.getTime())
+        ? new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+        : "";
+      document.getElementById("txDateInput").value = localIso;
+      document.getElementById("txRefInput").value = tx.referenceId || "";
+      document.getElementById("txDescInput").value = tx.description || "";
+      document.getElementById("txGuardWarningBox").classList.add("hidden");
+
+      const txBtn = document.getElementById("txSubmitBtn");
+      if (txBtn) {
+        txBtn.disabled = false;
+        txBtn.textContent = "Save Transaction";
+      }
+      openModal("transactionModal");
+    }
+
+    function populateAccountSelectors(includeAccountId = null) {
+      const sel = document.getElementById("txAccountSelect");
+      if (!sel) return;
+      const selectable = state.accounts.filter((a) => a.status === "ACTIVE" || a.id === includeAccountId);
+      sel.innerHTML = selectable.map((a) => `<option value="${a.id}">${escapeHtml(a.provider)} — ${escapeHtml(a.accountName)}</option>`).join("");
+    }
+
+    function openModal(id) {
+      document.getElementById(id)?.classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.add("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function exportTransactionsCsv() {
+      const headers = ["Transaction ID", "Date", "Account", "Provider", "Type", "Direction", "Amount", "Status", "Reference", "Note"];
+      const lines = [headers.join(",")];
+      for (const t of state.transactions) {
+        lines.push([
+          t.transactionId,
+          t.transactionDate,
+          `"${String(t.accountName || "").replace(/"/g, '""')}"`,
+          t.provider,
+          t.transactionType,
+          t.direction,
+          Number(t.amount || 0),
+          t.status,
+          `"${String(t.referenceId || "").replace(/"/g, '""')}"`,
+          `"${String(t.description || "").replace(/"/g, '""')}"`
+        ].join(","));
+      }
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `wallet_transactions_${getDhakaDateParts().dayKey}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function bindEvents() {
+      document.getElementById("brandHomeBtn")?.addEventListener("click", () => navigateTo("public-home"));
+      document.querySelector('[data-nav="public-home"]')?.addEventListener("click", () => navigateTo("public-home"));
+      document.getElementById("crumbProviderBtn")?.addEventListener("click", () => {
+        if (state.selectedProvider) navigateTo("provider-list", { provider: state.selectedProvider });
+      });
+
+      document.getElementById("publicBkashCard")?.addEventListener("click", () => navigateTo("provider-list", { provider: "bKash" }));
+      document.getElementById("viewAllBkashBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navigateTo("provider-list", { provider: "bKash" });
+      });
+
+      document.getElementById("publicNagadCard")?.addEventListener("click", () => navigateTo("provider-list", { provider: "Nagad" }));
+      document.getElementById("viewAllNagadBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navigateTo("provider-list", { provider: "Nagad" });
+      });
+
+      document.getElementById("publicCustomerCard")?.addEventListener("click", () => navigateTo("provider-list", { provider: "Personal Customer" }));
+      document.getElementById("viewAllCustomerBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navigateTo("provider-list", { provider: "Personal Customer" });
+      });
+
+      document.getElementById("accProvider")?.addEventListener("change", (e) => {
+        syncAccountModalProviderUI(e.target.value);
+      });
+
+      document.getElementById("txAccountSelect")?.addEventListener("change", (e) => {
+        const chosen = state.accounts.find((a) => a.id === e.target.value);
+        syncTxTypeOptionsForAccount(chosen);
+      });
+
+      document.getElementById("backToPublicHomeFromListBtn")?.addEventListener("click", () => navigateTo("public-home"));
+      document.getElementById("backFromAccountDetailBtn")?.addEventListener("click", () => navigateTo(state.previousViewBeforeDetail || "public-home"));
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+      });
+
+      document.getElementById("openAdminLoginBtn")?.addEventListener("click", () => {
+        if (!isFirebaseConfigured || !auth) {
+          showToast("Configure Firebase credentials first to sign in as Admin.", "warning");
+          return;
+        }
+        if (hasAdminAccess()) {
+          navigateTo("admin-dashboard");
+        } else {
+          openModal("adminLoginModal");
+        }
+      });
+
+      document.getElementById("adminLogoutBtn")?.addEventListener("click", async () => {
+        if (auth && state.user) await signOut(auth);
+        state.testAdminActive = false;
+        syncAdminHeaderUI();
+        unsubscribeAdminListeners();
+        navigateTo("public-home");
+      });
+
+      document.getElementById("adminLoginForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!auth) {
+          showToast("Configure Firebase credentials first.", "error");
+          return;
+        }
+        const email = document.getElementById("adminEmailInput").value.trim();
+        const pass = document.getElementById("adminPasswordInput").value;
+        const btn = document.getElementById("adminLoginSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
+        try {
+          await signInWithEmailAndPassword(auth, email, pass);
+          closeModal("adminLoginModal");
+          document.getElementById("adminLoginForm").reset();
+          showToast("Signed in successfully.", "success");
+        } catch (err) {
+          showToast(err.message || "Sign in failed.", "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Sign In";
+        }
+      });
+
+      document.getElementById("openNewAccountBtn")?.addEventListener("click", () => {
+        document.getElementById("accountModalTitle").textContent = "Add Wallet / Customer";
+        const subBtn = document.getElementById("accountSubmitBtn");
+        if (subBtn) {
+          subBtn.disabled = false;
+          subBtn.textContent = "Add Wallet";
+        }
+        document.getElementById("accountForm").reset();
+        document.getElementById("editAccountId").value = "";
+        syncAccountModalProviderUI("bKash");
+        openModal("accountModal");
+      });
+
+      document.getElementById("openNewTxBtn")?.addEventListener("click", () => {
+        const activeList = state.accounts.filter((a) => a.status === "ACTIVE");
+        if (activeList.length === 0) {
+          showToast("Create an ACTIVE wallet account or customer profile first.", "warning");
+          return;
+        }
+        state.isSubmittingTx = false;
+        state.currentTxIdempotencyKey = "idem_" + crypto.randomUUID();
+        document.getElementById("transactionModalTitle").textContent = "Record Transaction";
+        document.getElementById("editTransactionId").value = "";
+        const txBtn = document.getElementById("txSubmitBtn");
+        if (txBtn) {
+          txBtn.disabled = false;
+          txBtn.textContent = "Save Transaction";
+        }
+        document.getElementById("transactionForm").reset();
+        document.getElementById("txGuardWarningBox").classList.add("hidden");
+        const now = new Date();
+        const localIso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        document.getElementById("txDateInput").value = localIso;
+        populateAccountSelectors();
+        syncTxTypeOptionsForAccount(activeList[0]);
+        openModal("transactionModal");
+      });
+
+      document.getElementById("accountForm")?.addEventListener("submit", handleSaveAccount);
+      document.getElementById("transactionForm")?.addEventListener("submit", handleCreateOrEditTransaction);
+      document.getElementById("adjustmentForm")?.addEventListener("submit", handleManualAdjustment);
+
+      document.getElementById("openAdjustmentModalBtn")?.addEventListener("click", () => openModal("adjustmentModal"));
+      document.getElementById("editCurrentDetailAccountBtn")?.addEventListener("click", () => {
+        if (state.selectedDetailAccountId) openEditAccountModal(state.selectedDetailAccountId);
+      });
+
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-admin-tab");
+          document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+            b.className = "admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer";
+          });
+          btn.className = "admin-tab-btn rounded-xl bg-slate-900 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer";
+
+          document.getElementById("adminTabOverview")?.classList.toggle("hidden", tab !== "overview");
+          document.getElementById("adminTabTransactions")?.classList.toggle("hidden", tab !== "transactions");
+          document.getElementById("adminTabProviders")?.classList.toggle("hidden", tab !== "providers");
+          document.getElementById("adminTabAudit")?.classList.toggle("hidden", tab !== "audit");
+        });
+      });
+
+      document.getElementById("bkashLogoFileInput")?.addEventListener("change", (e) => {
+        handleLogoFileSelected("bKash", e.target.files?.[0] || null);
+      });
+      document.getElementById("nagadLogoFileInput")?.addEventListener("change", (e) => {
+        handleLogoFileSelected("Nagad", e.target.files?.[0] || null);
+      });
+      document.getElementById("customerLogoFileInput")?.addEventListener("change", (e) => {
+        handleLogoFileSelected("Personal Customer", e.target.files?.[0] || null);
+      });
+
+      document.getElementById("showArchivedAccountsToggle")?.addEventListener("change", renderAll);
+      document.getElementById("saveBkashProviderBtn")?.addEventListener("click", () => saveProviderSettings("bKash"));
+      document.getElementById("saveNagadProviderBtn")?.addEventListener("click", () => saveProviderSettings("Nagad"));
+      document.getElementById("saveCustomerProviderBtn")?.addEventListener("click", () => saveProviderSettings("Personal Customer"));
+      document.getElementById("removeBkashLogoBtn")?.addEventListener("click", () => removeProviderLogo("bKash"));
+      document.getElementById("removeNagadLogoBtn")?.addEventListener("click", () => removeProviderLogo("Nagad"));
+      document.getElementById("removeCustomerLogoBtn")?.addEventListener("click", () => removeProviderLogo("Personal Customer"));
+      document.getElementById("runMigrationBtn")?.addEventListener("click", runLocalStorageMigration);
+      document.getElementById("exportCsvBtn")?.addEventListener("click", exportTransactionsCsv);
+      document.getElementById("printLedgerBtn")?.addEventListener("click", () => window.print());
+
+      document.getElementById("detailTxSearch")?.addEventListener("input", renderAccountDetail);
+      document.getElementById("detailTxTypeFilter")?.addEventListener("change", renderAccountDetail);
+      document.getElementById("detailTxDateFilter")?.addEventListener("change", renderAccountDetail);
+    }
+
+    bindEvents();
+    initFirebase();
+  </script>
+</body>
+</html>
