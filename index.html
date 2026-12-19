@@ -11,11 +11,7 @@
   <style>
     :root {
       --bkash-primary: #e2136e;
-      --bkash-glow: rgba(226, 19, 110, 0.28);
       --nagad-primary: #f76b1c;
-      --nagad-glow: rgba(247, 107, 28, 0.28);
-      --emerald-glow: rgba(16, 185, 129, 0.22);
-      --indigo-glow: rgba(99, 102, 241, 0.22);
     }
 
     body {
@@ -32,110 +28,20 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Animated Ambient Background Orbs */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .ambient-orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(70px);
-      opacity: 0.45;
-      animation: orbFloat 14s ease-in-out infinite alternate;
-    }
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      background: rgba(236, 72, 153, 0.22);
-      top: -80px;
-      left: -60px;
-    }
-    .orb-2 {
-      width: 360px;
-      height: 360px;
-      background: rgba(249, 115, 22, 0.22);
-      top: 40px;
-      right: -80px;
-      animation-delay: -5s;
-    }
-    .orb-3 {
-      width: 320px;
-      height: 320px;
-      background: rgba(99, 102, 241, 0.18);
-      bottom: -80px;
-      left: 35%;
-      animation-delay: -9s;
-    }
+    .ambient-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .ambient-orb { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.45; animation: orbFloat 14s ease-in-out infinite alternate; }
+    .orb-1 { width: 340px; height: 340px; background: rgba(236, 72, 153, 0.22); top: -80px; left: -60px; }
+    .orb-2 { width: 360px; height: 360px; background: rgba(249, 115, 22, 0.22); top: 40px; right: -80px; animation-delay: -5s; }
+    .orb-3 { width: 320px; height: 320px; background: rgba(99, 102, 241, 0.18); bottom: -80px; left: 35%; animation-delay: -9s; }
 
-    @keyframes orbFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(24px, 18px) scale(1.06); }
-      100% { transform: translate(-18px, -14px) scale(0.96); }
-    }
+    @keyframes orbFloat { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(24px, 18px) scale(1.06); } 100% { transform: translate(-18px, -14px) scale(0.96); } }
+    @keyframes pageSlideUp { from { opacity: 0; transform: translateY(14px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cardStaggerIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmerSweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.7; } }
 
-    @keyframes pageSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    @keyframes cardStaggerIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes shimmerSweep {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(120%); }
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.7; }
-    }
-
-    @keyframes modalPop {
-      from {
-        opacity: 0;
-        transform: scale(0.92) translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    @keyframes toastIn {
-      from {
-        opacity: 0;
-        transform: translateX(30px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Header */
     .fintech-header {
       background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(16px);
@@ -146,550 +52,193 @@
     .fintech-brand-badge {
       background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #f97316 100%);
       box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.55);
-      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 250ms ease;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .group:hover .fintech-brand-badge {
-      transform: rotate(-4deg) scale(1.06);
-      box-shadow: 0 12px 24px -6px rgba(236, 72, 153, 0.55);
-    }
-    .fintech-admin-btn {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.45);
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
-    }
-    .fintech-admin-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.1);
-      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.55);
-    }
-    .fintech-admin-btn:active {
-      transform: scale(0.95);
-    }
+    .group:hover .fintech-brand-badge { transform: rotate(-4deg) scale(1.06); }
 
-    /* Section Transitions */
-    .home-view-enter,
-    .page-animate {
-      animation: pageSlideUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .home-view-enter, .page-animate { animation: pageSlideUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .home-summary-bar { animation: cardStaggerIn 380ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+    .summary-pill-combined { background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(248,250,252,0.92) 100%); border: 1px solid rgba(226,232,240,0.95); box-shadow: 0 8px 20px -10px rgba(15,23,42,0.12); }
+    .summary-pill-total { background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #4c1d95 100%); border: 1px solid rgba(167,139,250,0.35); box-shadow: 0 10px 25px -8px rgba(76,29,149,0.45); position: relative; overflow: hidden; }
+    .summary-pill-total::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); animation: shimmerSweep 4s ease-in-out infinite; pointer-events: none; }
 
-    /* Summary Pills */
-    .home-summary-bar {
-      animation: cardStaggerIn 380ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
-    }
-    .summary-pill-combined {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.12);
-      transition: transform 200ms ease, box-shadow 200ms ease;
-    }
-    .summary-pill-combined:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px -10px rgba(99, 102, 241, 0.22);
-    }
-    .summary-pill-total {
-      background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #4c1d95 100%);
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      box-shadow: 0 10px 25px -8px rgba(76, 29, 149, 0.45);
-      position: relative;
-      overflow: hidden;
-      transition: transform 200ms ease, box-shadow 200ms ease;
-    }
-    .summary-pill-total::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-      animation: shimmerSweep 4s ease-in-out infinite;
-      pointer-events: none;
-    }
-    .summary-pill-total:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px -8px rgba(76, 29, 149, 0.55);
-    }
+    .wallet-card-premium { position: relative; overflow: hidden; border-radius: 1.35rem; transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease; animation: cardStaggerIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .wallet-card-premium::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .wallet-card-premium:hover { transform: translateY(-5px) scale(1.01); }
+    .wallet-card-bkash { background: linear-gradient(135deg, #ffffff 0%, #fff1f7 48%, #fce7f3 100%); border: 1.5px solid #f9a8d4; box-shadow: 0 12px 30px -12px rgba(219, 39, 119, 0.28); }
+    .wallet-card-bkash::before { background: linear-gradient(90deg, #ec4899, #db2777, #f43f5e); }
+    .wallet-card-nagad { background: linear-gradient(135deg, #ffffff 0%, #fff7ed 48%, #ffedd5 100%); border: 1.5px solid #fdba74; box-shadow: 0 12px 30px -12px rgba(234, 88, 12, 0.28); }
+    .wallet-card-nagad::before { background: linear-gradient(90deg, #f97316, #ea580c, #ef4444); }
 
-    /* Premium Colorful Wallet Cards */
-    .wallet-card-premium {
-      position: relative;
-      overflow: hidden;
-      border-radius: 1.35rem;
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease;
-      will-change: transform;
-      animation: cardStaggerIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .wallet-card-premium::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      opacity: 0.95;
-    }
-    .wallet-card-premium:nth-child(1) { animation-delay: 80ms; }
-    .wallet-card-premium:nth-child(2) { animation-delay: 150ms; }
+    .home-stat-card { border-radius: 1.15rem; box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.16); transition: transform 240ms ease; animation: cardStaggerIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .home-stat-card:hover { transform: translateY(-4px); }
+    .stat-card-wallets { background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%); border: 1px solid #c7d2fe; }
+    .stat-card-in { background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%); border: 1px solid #a7f3d0; }
+    .stat-card-out { background: linear-gradient(145deg, #ffffff 0%, #fff1f2 100%); border: 1px solid #fecdd3; }
+    .stat-card-vol { background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%); border: 1px solid #ddd6fe; }
 
-    .wallet-card-premium:hover {
-      transform: translateY(-5px) scale(1.01);
-    }
-    .wallet-card-premium:active {
-      transform: scale(0.98);
-    }
-
-    .wallet-card-bkash {
-      background: linear-gradient(135deg, #ffffff 0%, #fff1f7 48%, #fce7f3 100%);
-      border: 1.5px solid #f9a8d4;
-      box-shadow: 0 12px 30px -12px rgba(219, 39, 119, 0.28), 0 4px 12px -4px rgba(236, 72, 153, 0.12);
-    }
-    .wallet-card-bkash::before {
-      background: linear-gradient(90deg, #ec4899, #db2777, #f43f5e);
-    }
-    .wallet-card-bkash:hover {
-      border-color: #ec4899;
-      box-shadow: 0 20px 38px -12px rgba(219, 39, 119, 0.38), 0 6px 14px -4px rgba(236, 72, 153, 0.2);
-    }
-
-    .wallet-card-nagad {
-      background: linear-gradient(135deg, #ffffff 0%, #fff7ed 48%, #ffedd5 100%);
-      border: 1.5px solid #fdba74;
-      box-shadow: 0 12px 30px -12px rgba(234, 88, 12, 0.28), 0 4px 12px -4px rgba(249, 115, 22, 0.12);
-    }
-    .wallet-card-nagad::before {
-      background: linear-gradient(90deg, #f97316, #ea580c, #ef4444);
-    }
-    .wallet-card-nagad:hover {
-      border-color: #f97316;
-      box-shadow: 0 20px 38px -12px rgba(234, 88, 12, 0.38), 0 6px 14px -4px rgba(249, 115, 22, 0.2);
-    }
-
-    .view-all-pill {
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
-    }
-    .view-all-pill:hover {
-      transform: translateX(2px);
-      filter: brightness(1.06);
-      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.32);
-    }
-    .view-all-pill:active {
-      transform: scale(0.94);
-    }
-
-    /* Colorful Statistics Cards */
-    .home-stat-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 1.15rem;
-      box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.16);
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
-      animation: cardStaggerIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .home-stat-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.22);
-    }
-    .stat-card-wallets {
-      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
-      border: 1px solid #c7d2fe;
-      animation-delay: 220ms;
-    }
-    .stat-card-in {
-      background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
-      border: 1px solid #a7f3d0;
-      animation-delay: 260ms;
-    }
-    .stat-card-out {
-      background: linear-gradient(145deg, #ffffff 0%, #fff1f2 100%);
-      border: 1px solid #fecdd3;
-      animation-delay: 300ms;
-    }
-    .stat-card-vol {
-      background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%);
-      border: 1px solid #ddd6fe;
-      animation-delay: 340ms;
-    }
-
-    /* Glass & Elevated Panels for Detail & Admin Pages */
-    .elevated-panel {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.14);
-      transition: box-shadow 220ms ease, border-color 220ms ease;
-    }
-    .elevated-panel:hover {
-      box-shadow: 0 14px 32px -14px rgba(15, 23, 42, 0.18);
-    }
-
-    /* Admin KPI Colorful Cards */
-    .admin-kpi-card {
-      border-radius: 1rem;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
-      animation: cardStaggerIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .admin-kpi-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 26px -12px rgba(15, 23, 42, 0.18);
-    }
-    .admin-kpi-card:nth-child(1) { animation-delay: 60ms; }
-    .admin-kpi-card:nth-child(2) { animation-delay: 100ms; }
-    .admin-kpi-card:nth-child(3) { animation-delay: 140ms; }
-    .admin-kpi-card:nth-child(4) { animation-delay: 180ms; }
-    .admin-kpi-card:nth-child(5) { animation-delay: 220ms; }
-
-    /* Table Row Micro-Interaction */
-    tbody tr {
-      transition: background-color 160ms ease;
-    }
-    tbody tr:hover {
-      background-color: rgba(241, 245, 249, 0.72);
-    }
-
-    /* Buttons */
-    button {
-      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-    }
-    button:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
-    /* Modal Backdrop & Dialog Animation */
-    .modal-backdrop {
-      background-color: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-    .modal-dialog-anim {
-      animation: modalPop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    /* Toast */
-    .toast-anim {
-      animation: toastIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    /* Status Dot Pulse */
-    .status-pulse {
-      animation: pulseDot 2s ease-in-out infinite;
-    }
-
-    .balance-value-smooth {
-      transition: opacity 220ms ease, transform 220ms ease;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .ambient-orb,
-      .home-view-enter,
-      .page-animate,
-      .home-summary-bar,
-      .wallet-card-premium,
-      .home-stat-card,
-      .admin-kpi-card,
-      .modal-dialog-anim,
-      .toast-anim,
-      .status-pulse,
-      .summary-pill-total::after {
-        animation: none !important;
-      }
-      .wallet-card-premium:hover,
-      .home-stat-card:hover,
-      .admin-kpi-card:hover,
-      .view-all-pill:hover,
-      .fintech-admin-btn:hover,
-      button:active {
-        transform: none !important;
-      }
-    }
-
-    @media print {
-      .no-print, .ambient-bg { display: none !important; }
-      body { background: #ffffff !important; background-image: none !important; }
-    }
+    .elevated-panel { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border: 1px solid rgba(226, 232, 240, 0.95); box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.14); }
+    .admin-kpi-card { border-radius: 1rem; transition: transform 220ms ease; animation: cardStaggerIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .admin-kpi-card:hover { transform: translateY(-3px); }
+    .status-pulse { animation: pulseDot 2s ease-in-out infinite; }
+    tbody tr:hover { background-color: rgba(241, 245, 249, 0.72); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-900">
 
-  <!-- Ambient Animated Background -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
     <div class="ambient-orb orb-3"></div>
   </div>
 
-  <!-- Top Navigation Header -->
-  <header class="no-print fintech-header sticky top-0 z-30">
+  <!-- Public Header (NO ADMIN BUTTON OR CODE) -->
+  <header class="fintech-header sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer">
-          <div class="fintech-brand-badge w-10 h-10 rounded-xl text-white flex items-center justify-center font-extrabold text-sm tracking-tight">
-            MW
-          </div>
+          <div class="fintech-brand-badge w-10 h-10 rounded-xl text-white flex items-center justify-center font-extrabold text-sm tracking-tight">MW</div>
           <div class="truncate">
-            <span class="font-extrabold text-sm sm:text-base bg-gradient-to-r from-slate-900 via-indigo-900 to-slate-800 bg-clip-text text-transparent block leading-tight tracking-tight truncate">Multi Wallet Manager</span>
+            <span class="font-extrabold text-sm sm:text-base bg-gradient-to-r from-slate-900 via-indigo-900 to-slate-800 bg-clip-text text-transparent block leading-tight truncate">Multi Wallet Manager</span>
             <span class="text-[11px] font-medium text-slate-500 hidden sm:block">bKash &amp; Nagad</span>
           </div>
         </button>
 
-        <nav id="publicBreadcrumbNav" class="hidden md:flex items-center gap-1.5 ml-4 text-xs font-medium text-slate-500">
-          <button type="button" data-nav="public-home" class="hover:text-indigo-700 cursor-pointer transition">Overview</button>
+        <nav class="hidden md:flex items-center gap-1.5 ml-4 text-xs font-medium text-slate-500">
+          <button type="button" data-nav="public-home" class="hover:text-indigo-700 cursor-pointer">Overview</button>
           <span id="crumbSep1" class="hidden text-slate-300">/</span>
-          <button type="button" id="crumbProviderBtn" class="hidden hover:text-indigo-700 cursor-pointer transition"></button>
+          <button type="button" id="crumbProviderBtn" class="hidden hover:text-indigo-700 cursor-pointer"></button>
           <span id="crumbSep2" class="hidden text-slate-300">/</span>
           <span id="crumbAccountName" class="hidden text-slate-900 font-semibold"></span>
         </nav>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <span id="dbStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 shadow-xs">
-          <span class="w-2 h-2 rounded-full bg-amber-500 status-pulse"></span>
-          Configure Firebase
-        </span>
-
-        <div id="adminHeaderControls" class="hidden items-center gap-2">
-          <button id="openNewTxBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-md shadow-emerald-600/20 cursor-pointer">
-            + Transaction
-          </button>
-          <button id="openNewAccountBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-3 py-1.5 text-xs sm:text-sm font-semibold shadow-md shadow-indigo-900/20 cursor-pointer">
-            + Add Wallet
-          </button>
-          <button id="adminLogoutBtn" type="button" class="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
-            Sign Out
-          </button>
-        </div>
-
-        <button id="openAdminLoginBtn" type="button" title="Admin Sign In" class="fintech-admin-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
-          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-          <span>Admin</span>
-        </button>
-      </div>
+      <span id="dbStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+        <span class="w-2 h-2 rounded-full bg-amber-500 status-pulse"></span>
+        Connecting...
+      </span>
     </div>
   </header>
 
-  <!-- Toast Notification Container -->
-  <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
 
-    <!-- VIEW 1: PUBLIC LANDING DASHBOARD (VIEW ONLY) -->
+    <!-- VIEW 1: PUBLIC HOME DASHBOARD -->
     <section id="publicDashboardView" class="home-view-enter space-y-4 sm:space-y-5">
       <div class="home-summary-bar flex flex-wrap items-center justify-between gap-2.5">
         <div class="summary-pill-combined inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 min-w-0">
           <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-pink-500 to-orange-500"></span>
           <span class="text-xs font-semibold text-slate-600 whitespace-nowrap">bKash + Nagad Combined:</span>
-          <span id="publicCombinedBalance" class="balance-value-smooth tabular-nums text-sm sm:text-base font-extrabold bg-gradient-to-r from-slate-900 to-indigo-900 bg-clip-text text-transparent">৳0.00</span>
+          <span id="publicCombinedBalance" class="tabular-nums text-sm sm:text-base font-extrabold text-slate-900">৳0.00</span>
         </div>
         <div class="summary-pill-total inline-flex items-center gap-2 text-white rounded-2xl px-4 py-2.5 min-w-0">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 status-pulse"></span>
           <span class="text-xs font-medium text-indigo-100 whitespace-nowrap">Total Balance:</span>
-          <span id="publicCompactTotalBalance" class="balance-value-smooth tabular-nums text-sm sm:text-base font-extrabold text-white">৳0.00</span>
+          <span id="publicCompactTotalBalance" class="tabular-nums text-sm sm:text-base font-extrabold text-white">৳0.00</span>
         </div>
       </div>
 
-      <!-- Provider Sections: bKash & Nagad -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- bKash Compact Card -->
-        <div id="publicBkashCard" class="wallet-card-premium wallet-card-bkash px-5 py-4 flex items-center justify-between gap-3 cursor-pointer min-w-0">
+        <div id="publicBkashCard" class="wallet-card-premium wallet-card-bkash px-5 py-4 flex items-center justify-between gap-3 cursor-pointer">
           <div class="flex items-center gap-3.5 min-w-0">
-            <div id="bkashLogoContainer" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-100 border border-pink-300/80 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-              <span class="text-pink-600 font-extrabold text-base">bK</span>
-            </div>
+            <div id="bkashLogoContainer" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-100 border border-pink-300/80 flex items-center justify-center overflow-hidden shrink-0"><span class="text-pink-600 font-extrabold text-base">bK</span></div>
             <div class="min-w-0">
-              <h2 id="bkashDisplayName" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">bKash</h2>
+              <h2 id="bkashDisplayName" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">bKash</h2>
               <p class="text-xs font-medium text-pink-700/80 truncate">Mobile Financial Wallet</p>
             </div>
           </div>
-
           <div class="flex flex-col items-end shrink-0 text-right">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700 border border-pink-300/80">
-              Active: <span id="publicBkashActiveCount" class="tabular-nums">0</span>
-            </span>
-            <div id="publicBkashTotalBalance" class="balance-value-smooth tabular-nums text-lg sm:text-2xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
-            <button id="viewAllBkashBtn" type="button" class="view-all-pill mt-2 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white px-3.5 py-1.5 text-xs font-bold shadow-md shadow-pink-600/25 cursor-pointer">
-              <span>View All</span>
-              <span>&rarr;</span>
-            </button>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700 border border-pink-300/80">Active: <span id="publicBkashActiveCount" class="tabular-nums">0</span></span>
+            <div id="publicBkashTotalBalance" class="tabular-nums text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">৳0.00</div>
+            <button id="viewAllBkashBtn" type="button" class="mt-2 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 text-white px-3.5 py-1.5 text-xs font-bold shadow-md cursor-pointer">View All &rarr;</button>
           </div>
         </div>
 
-        <!-- Nagad Compact Card -->
-        <div id="publicNagadCard" class="wallet-card-premium wallet-card-nagad px-5 py-4 flex items-center justify-between gap-3 cursor-pointer min-w-0">
+        <div id="publicNagadCard" class="wallet-card-premium wallet-card-nagad px-5 py-4 flex items-center justify-between gap-3 cursor-pointer">
           <div class="flex items-center gap-3.5 min-w-0">
-            <div id="nagadLogoContainer" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-100 to-amber-100 border border-orange-300/80 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-              <span class="text-orange-600 font-extrabold text-base">Ng</span>
-            </div>
+            <div id="nagadLogoContainer" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-100 to-amber-100 border border-orange-300/80 flex items-center justify-center overflow-hidden shrink-0"><span class="text-orange-600 font-extrabold text-base">Ng</span></div>
             <div class="min-w-0">
-              <h2 id="nagadDisplayName" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">Nagad</h2>
+              <h2 id="nagadDisplayName" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">Nagad</h2>
               <p class="text-xs font-medium text-orange-700/80 truncate">Digital Financial Wallet</p>
             </div>
           </div>
-
           <div class="flex flex-col items-end shrink-0 text-right">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-700 border border-orange-300/80">
-              Active: <span id="publicNagadActiveCount" class="tabular-nums">0</span>
-            </span>
-            <div id="publicNagadTotalBalance" class="balance-value-smooth tabular-nums text-lg sm:text-2xl font-extrabold text-slate-900 mt-1 leading-tight">৳0.00</div>
-            <button id="viewAllNagadBtn" type="button" class="view-all-pill mt-2 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white px-3.5 py-1.5 text-xs font-bold shadow-md shadow-orange-600/25 cursor-pointer">
-              <span>View All</span>
-              <span>&rarr;</span>
-            </button>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-700 border border-orange-300/80">Active: <span id="publicNagadActiveCount" class="tabular-nums">0</span></span>
+            <div id="publicNagadTotalBalance" class="tabular-nums text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">৳0.00</div>
+            <button id="viewAllNagadBtn" type="button" class="mt-2 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 text-white px-3.5 py-1.5 text-xs font-bold shadow-md cursor-pointer">View All &rarr;</button>
           </div>
         </div>
       </div>
 
-      <!-- Public Summary Strip (bKash & Nagad Only) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <div class="home-stat-card stat-card-wallets p-4 flex flex-col justify-between min-w-0">
-          <div class="text-xs text-indigo-700 font-bold">Total Active Wallets</div>
-          <div id="publicTotalActiveWallets" class="balance-value-smooth tabular-nums text-2xl font-extrabold text-indigo-950 mt-1.5">0</div>
-        </div>
-        <div class="home-stat-card stat-card-in p-4 flex flex-col justify-between min-w-0">
-          <div class="text-xs text-emerald-700 font-bold">Today's Money In (BDT)</div>
-          <div id="publicTodayMoneyIn" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-extrabold text-emerald-700 mt-1.5">৳0.00</div>
-        </div>
-        <div class="home-stat-card stat-card-out p-4 flex flex-col justify-between min-w-0">
-          <div class="text-xs text-rose-700 font-bold">Today's Money Out (BDT)</div>
-          <div id="publicTodayMoneyOut" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-extrabold text-rose-700 mt-1.5">৳0.00</div>
-        </div>
-        <div class="home-stat-card stat-card-vol p-4 flex flex-col justify-between min-w-0">
-          <div class="text-xs text-violet-700 font-bold">Monthly Volume (BDT)</div>
-          <div id="publicMonthlyVolume" class="balance-value-smooth tabular-nums text-lg sm:text-xl font-extrabold text-violet-950 mt-1.5">৳0.00</div>
-        </div>
+        <div class="home-stat-card stat-card-wallets p-4"><div class="text-xs text-indigo-700 font-bold">Total Active Wallets</div><div id="publicTotalActiveWallets" class="tabular-nums text-2xl font-extrabold text-indigo-950 mt-1.5">0</div></div>
+        <div class="home-stat-card stat-card-in p-4"><div class="text-xs text-emerald-700 font-bold">Today's Money In (BDT)</div><div id="publicTodayMoneyIn" class="tabular-nums text-lg sm:text-xl font-extrabold text-emerald-700 mt-1.5">৳0.00</div></div>
+        <div class="home-stat-card stat-card-out p-4"><div class="text-xs text-rose-700 font-bold">Today's Money Out (BDT)</div><div id="publicTodayMoneyOut" class="tabular-nums text-lg sm:text-xl font-extrabold text-rose-700 mt-1.5">৳0.00</div></div>
+        <div class="home-stat-card stat-card-vol p-4"><div class="text-xs text-violet-700 font-bold">Monthly Volume (BDT)</div><div id="publicMonthlyVolume" class="tabular-nums text-lg sm:text-xl font-extrabold text-violet-950 mt-1.5">৳0.00</div></div>
       </div>
     </section>
 
-    <!-- VIEW 2: PROVIDER ACCOUNT LIST (bKash or Nagad) -->
+    <!-- VIEW 2: PROVIDER ACCOUNT LIST -->
     <section id="providerAccountsView" class="hidden page-animate space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <button id="backToPublicHomeFromListBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white/90 hover:bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
-            &larr; Back to Overview
-          </button>
+          <button id="backToPublicHomeFromListBtn" type="button" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">&larr; Back</button>
           <div>
             <h1 id="providerListTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Accounts</h1>
             <p id="providerListSubtitle" class="text-xs sm:text-sm text-slate-500">Active wallet accounts</p>
           </div>
         </div>
-        <div id="providerListSummaryBox" class="flex flex-wrap items-center gap-2">
-          <div class="elevated-panel rounded-xl px-4 py-2">
-            <span class="text-xs text-slate-500 mr-2">Provider Balance:</span>
-            <span id="providerListTotalBalance" class="text-sm sm:text-base font-extrabold text-slate-900">৳0.00</span>
-          </div>
+        <div id="providerListSummaryBox" class="elevated-panel rounded-xl px-4 py-2">
+          <span class="text-xs text-slate-500 mr-2">Provider Balance:</span>
+          <span id="providerListTotalBalance" class="tabular-nums text-sm sm:text-base font-extrabold text-slate-900">৳0.00</span>
         </div>
       </div>
-
       <div id="providerAccountsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
-    <!-- VIEW 3: INDIVIDUAL ACCOUNT DETAILS DASHBOARD -->
+    <!-- VIEW 3: ACCOUNT DETAILS -->
     <section id="accountDetailView" class="hidden page-animate space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <button id="backFromAccountDetailBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white/90 hover:bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
-          &larr; Back
-        </button>
-        <div id="detailAdminActions" class="hidden flex items-center gap-2">
-          <button id="openAdjustmentModalBtn" type="button" class="rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
-            Manual Balance Adjustment
-          </button>
-          <button id="editCurrentDetailAccountBtn" type="button" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-md cursor-pointer">
-            Edit Account
-          </button>
-        </div>
-      </div>
+      <button id="backFromAccountDetailBtn" type="button" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">&larr; Back</button>
 
-      <!-- Top Account Card -->
       <div class="elevated-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div id="detailProviderLogo" class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center font-extrabold text-lg overflow-hidden shrink-0 shadow-sm"></div>
+          <div id="detailProviderLogo" class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center font-extrabold text-lg overflow-hidden shrink-0"></div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 id="detailAccountName" class="text-xl sm:text-2xl font-extrabold text-slate-900">Account Name</h1>
+              <h1 id="detailAccountName" class="text-xl sm:text-2xl font-extrabold text-slate-900">Account</h1>
               <span id="detailAccountStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">ACTIVE</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              <span id="detailProviderName">Provider</span> &bull; Account ID: <span id="detailAccountId" class="font-mono text-xs text-slate-400"></span>
-            </p>
+            <p class="text-xs sm:text-sm text-slate-500"><span id="detailProviderName">Provider</span> &bull; ID: <span id="detailAccountId" class="font-mono text-xs"></span></p>
             <p id="detailDescription" class="text-xs text-slate-500 mt-1"></p>
           </div>
         </div>
         <div class="sm:text-right bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-4 rounded-2xl shadow-lg">
-          <div id="detailBalanceLabel" class="text-xs font-medium text-indigo-200">Current Balance</div>
+          <div class="text-xs text-indigo-200">Current Balance</div>
           <div id="detailCurrentBalance" class="tabular-nums text-2xl sm:text-3xl font-extrabold text-white">৳0.00</div>
           <div class="text-xs text-indigo-200/90 mt-0.5">Opening: <span id="detailOpeningBalance" class="font-semibold text-white">৳0.00</span></div>
         </div>
       </div>
 
-      <!-- Wallet Limits Section -->
-      <div id="detailLimitsSection" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="elevated-panel rounded-2xl p-5 space-y-4">
-          <h3 class="text-base font-extrabold text-slate-900">Daily Limits (Asia/Dhaka)</h3>
-          <div id="detailDailyLimitsContainer" class="space-y-4"></div>
-        </div>
-        <div class="elevated-panel rounded-2xl p-5 space-y-4">
-          <h3 class="text-base font-extrabold text-slate-900">Monthly Limits (Asia/Dhaka)</h3>
-          <div id="detailMonthlyLimitsContainer" class="space-y-4"></div>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="elevated-panel rounded-2xl p-5 space-y-4"><h3 class="text-base font-extrabold text-slate-900">Daily Limits (Asia/Dhaka)</h3><div id="detailDailyLimitsContainer" class="space-y-4"></div></div>
+        <div class="elevated-panel rounded-2xl p-5 space-y-4"><h3 class="text-base font-extrabold text-slate-900">Monthly Limits (Asia/Dhaka)</h3><div id="detailMonthlyLimitsContainer" class="space-y-4"></div></div>
       </div>
 
-      <!-- Today's Summary Cards -->
-      <div>
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-3">Today's Summary (Asia/Dhaka)</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          <div class="admin-kpi-card bg-gradient-to-br from-white to-emerald-50 rounded-xl border border-emerald-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-bold text-emerald-700">Cash In</div>
-            <div id="detailTodayCashIn" class="tabular-nums text-base font-extrabold text-emerald-800 mt-1">৳0.00</div>
-          </div>
-          <div class="admin-kpi-card bg-gradient-to-br from-white to-teal-50 rounded-xl border border-teal-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-bold text-teal-700">Receive Money</div>
-            <div id="detailTodayReceive" class="tabular-nums text-base font-extrabold text-teal-800 mt-1">৳0.00</div>
-          </div>
-          <div class="admin-kpi-card bg-gradient-to-br from-white to-rose-50 rounded-xl border border-rose-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-bold text-rose-700">Send Money</div>
-            <div id="detailTodaySend" class="tabular-nums text-base font-extrabold text-rose-800 mt-1">৳0.00</div>
-          </div>
-          <div class="admin-kpi-card bg-gradient-to-br from-white to-orange-50 rounded-xl border border-orange-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-bold text-orange-700">Cash Out</div>
-            <div id="detailTodayCashOut" class="tabular-nums text-base font-extrabold text-orange-800 mt-1">৳0.00</div>
-          </div>
-          <div class="admin-kpi-card bg-gradient-to-br from-white to-pink-50 rounded-xl border border-pink-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-bold text-pink-700">Payments</div>
-            <div id="detailTodayPayment" class="tabular-nums text-base font-extrabold text-pink-800 mt-1">৳0.00</div>
-          </div>
-          <div class="admin-kpi-card bg-gradient-to-br from-white to-indigo-50 rounded-xl border border-indigo-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-bold text-indigo-700">Total Money In</div>
-            <div id="detailTodayMoneyIn" class="tabular-nums text-base font-extrabold text-indigo-950 mt-1">৳0.00</div>
-          </div>
-          <div class="admin-kpi-card bg-gradient-to-br from-white to-violet-50 rounded-xl border border-violet-200 p-3.5 shadow-sm">
-            <div class="text-[11px] font-bold text-violet-700">Total Money Out</div>
-            <div id="detailTodayMoneyOut" class="tabular-nums text-base font-extrabold text-violet-950 mt-1">৳0.00</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Account Transaction History -->
       <div class="elevated-panel rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <h3 class="text-base font-extrabold text-slate-900">Account Transaction History</h3>
+          <h3 class="text-base font-extrabold text-slate-900">Transaction History</h3>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="detailTxSearch" type="text" placeholder="Search ref or note..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600" />
+            <input id="detailTxSearch" type="text" placeholder="Search ref or note..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm" />
             <select id="detailTxTypeFilter" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white">
               <option value="ALL">All Types</option>
-              <option value="CASH_IN">Cash In (Credit)</option>
-              <option value="RECEIVE_MONEY">Receive Money (Credit)</option>
-              <option value="OTHER_MONEY_IN">Other Money In (Credit)</option>
-              <option value="SEND_MONEY">Send Money (Debit)</option>
-              <option value="CASH_OUT">Cash Out (Debit)</option>
-              <option value="PAYMENT">Payment (Debit)</option>
-              <option value="OTHER_MONEY_OUT">Other Money Out (Debit)</option>
-              <option value="REVERSAL">Reversal</option>
+              <option value="CASH_IN">Cash In</option>
+              <option value="RECEIVE_MONEY">Receive Money</option>
+              <option value="SEND_MONEY">Send Money</option>
+              <option value="CASH_OUT">Cash Out</option>
+              <option value="PAYMENT">Payment</option>
             </select>
             <input id="detailTxDateFilter" type="date" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white" />
           </div>
         </div>
-
         <div class="overflow-x-auto">
           <table class="min-w-full text-left text-xs sm:text-sm">
             <thead>
@@ -706,2388 +255,235 @@
         </div>
       </div>
     </section>
-
-    <!-- VIEW 4: ADMIN PANEL (PASSWORD AUTHENTICATION MODE) -->
-    <section id="adminDashboardView" class="hidden page-animate space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-slate-900 via-indigo-900 to-purple-900 bg-clip-text text-transparent">Admin Control Panel</h1>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">AUTHENTICATED</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600">Signed in as: <span id="adminUserEmailLabel" class="font-bold text-indigo-800"></span></p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button data-admin-tab="overview" type="button" class="admin-tab-btn rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">Dashboard &amp; Accounts</button>
-          <button data-admin-tab="transactions" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Transactions &amp; Reports</button>
-          <button data-admin-tab="providers" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Wallet Provider Settings</button>
-          <button data-admin-tab="audit" type="button" class="admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer">Audit &amp; Migration</button>
-        </div>
-      </div>
-
-      <!-- Admin KPI Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        <div class="admin-kpi-card bg-gradient-to-br from-white to-slate-100 border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-bold text-slate-500">Total Accounts</div>
-          <div id="adminKpiTotalAccounts" class="tabular-nums text-2xl font-extrabold text-slate-900 mt-1">0</div>
-        </div>
-        <div class="admin-kpi-card bg-gradient-to-br from-white to-pink-50 border border-pink-200 p-4 shadow-sm">
-          <div class="text-xs font-bold text-pink-600">bKash (Max 10)</div>
-          <div id="adminKpiBkashCount" class="tabular-nums text-2xl font-extrabold text-pink-700 mt-1">0 / 10</div>
-        </div>
-        <div class="admin-kpi-card bg-gradient-to-br from-white to-orange-50 border border-orange-200 p-4 shadow-sm">
-          <div class="text-xs font-bold text-orange-600">Nagad (Max 5)</div>
-          <div id="adminKpiNagadCount" class="tabular-nums text-2xl font-extrabold text-orange-700 mt-1">0 / 5</div>
-        </div>
-        <div class="admin-kpi-card bg-gradient-to-br from-white to-indigo-50 border border-indigo-200 p-4 shadow-sm">
-          <div class="text-xs font-bold text-indigo-600">Combined (bK+Ng)</div>
-          <div id="adminKpiCombinedBalance" class="tabular-nums text-xl font-extrabold text-indigo-950 mt-1">৳0.00</div>
-        </div>
-        <div class="admin-kpi-card bg-gradient-to-br from-emerald-600 to-teal-700 border border-emerald-500 p-4 shadow-md text-white">
-          <div class="text-xs font-semibold text-emerald-100">Total Balance</div>
-          <div id="adminKpiCompactTotalBalance" class="tabular-nums text-xl font-extrabold text-white mt-1">৳0.00</div>
-        </div>
-      </div>
-
-      <!-- Admin Tab 1: Accounts Table -->
-      <div id="adminTabOverview" class="elevated-panel rounded-2xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-extrabold text-slate-900">All Wallet Accounts</h2>
-          <div class="flex items-center gap-2">
-            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer">
-              <input id="showArchivedAccountsToggle" type="checkbox" class="rounded border-slate-300" />
-              Show Archived
-            </label>
-          </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="min-w-full text-left text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500">
-                <th class="py-2.5 pr-3 font-semibold">Provider</th>
-                <th class="py-2.5 px-3 font-semibold">Account Name</th>
-                <th class="py-2.5 px-3 font-semibold">Status</th>
-                <th class="py-2.5 px-3 font-semibold text-right">Opening</th>
-                <th class="py-2.5 px-3 font-semibold text-right">Current Balance</th>
-                <th class="py-2.5 pl-3 font-semibold text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="adminAccountsTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Admin Tab 2: All Transactions & Export -->
-      <div id="adminTabTransactions" class="hidden elevated-panel rounded-2xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-base font-extrabold text-slate-900">Master Transaction Ledger</h2>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="exportCsvBtn" type="button" class="rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-3 py-1.5 text-xs font-bold cursor-pointer">Export CSV</button>
-            <button id="printLedgerBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 text-xs font-bold cursor-pointer">Print</button>
-          </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="min-w-full text-left text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500">
-                <th class="py-2.5 pr-3 font-semibold">Date</th>
-                <th class="py-2.5 px-3 font-semibold">Account</th>
-                <th class="py-2.5 px-3 font-semibold">Type</th>
-                <th class="py-2.5 px-3 font-semibold">Ref / Note</th>
-                <th class="py-2.5 px-3 font-semibold">Status</th>
-                <th class="py-2.5 px-3 font-semibold text-right">Amount</th>
-                <th class="py-2.5 pl-3 font-semibold text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody id="adminTxTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Admin Tab 3: Wallet Provider Settings -->
-      <div id="adminTabProviders" class="hidden elevated-panel rounded-2xl p-5 sm:p-6 space-y-6">
-        <div>
-          <h2 class="text-base font-extrabold text-slate-900">Wallet Provider Settings</h2>
-          <p class="text-xs text-slate-500">Select an image for instant preview and save to update provider display names and logos.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- bKash Settings -->
-          <div class="border border-pink-200 bg-gradient-to-br from-white to-pink-50/70 rounded-2xl p-4 space-y-3 shadow-sm">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-pink-700">bKash Provider</h3>
-              <span id="bkashUploadStatus" class="text-[11px] font-semibold text-pink-500">Ready</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <div id="adminBkashLogoPreview" class="w-14 h-14 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-center overflow-hidden font-bold text-pink-700 shrink-0">bK</div>
-              <div class="flex-1 space-y-2 min-w-0">
-                <input id="bkashDisplayNameInput" type="text" placeholder="Display Name (e.g. bKash)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-white" />
-                <input id="bkashLogoFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-500 cursor-pointer" />
-              </div>
-            </div>
-            <div class="flex items-center gap-2 pt-1">
-              <button id="saveBkashProviderBtn" type="button" class="rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-bold shadow-sm cursor-pointer">Save bKash</button>
-              <button id="removeBkashLogoBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
-            </div>
-          </div>
-
-          <!-- Nagad Settings -->
-          <div class="border border-orange-200 bg-gradient-to-br from-white to-orange-50/70 rounded-2xl p-4 space-y-3 shadow-sm">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-orange-700">Nagad Provider</h3>
-              <span id="nagadUploadStatus" class="text-[11px] font-semibold text-orange-500">Ready</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <div id="adminNagadLogoPreview" class="w-14 h-14 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center overflow-hidden font-bold text-orange-700 shrink-0">Ng</div>
-              <div class="flex-1 space-y-2 min-w-0">
-                <input id="nagadDisplayNameInput" type="text" placeholder="Display Name (e.g. Nagad)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm bg-white" />
-                <input id="nagadLogoFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-500 cursor-pointer" />
-              </div>
-            </div>
-            <div class="flex items-center gap-2 pt-1">
-              <button id="saveNagadProviderBtn" type="button" class="rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-bold shadow-sm cursor-pointer">Save Nagad</button>
-              <button id="removeNagadLogoBtn" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-3.5 py-1.5 text-xs font-semibold cursor-pointer">Remove Logo</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Admin Tab 4: Audit Logs & localStorage Migration -->
-      <div id="adminTabAudit" class="hidden elevated-panel rounded-2xl p-5 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-extrabold text-slate-900">localStorage Migration &amp; Audit Logs</h2>
-            <p class="text-xs text-slate-500">Safely migrate legacy local browser records to Firestore without overwriting existing data.</p>
-          </div>
-          <button id="runMigrationBtn" type="button" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-3.5 py-2 text-xs font-bold shadow-sm cursor-pointer">
-            Migrate localStorage to Firestore
-          </button>
-        </div>
-        <div id="auditLogsList" class="space-y-2 max-h-80 overflow-y-auto text-xs"></div>
-      </div>
-    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="no-print bg-white/80 backdrop-blur border-t border-slate-200/80 py-4 px-4 text-center text-xs text-slate-500">
+  <footer class="bg-white/80 backdrop-blur border-t border-slate-200/80 py-4 px-4 text-center text-xs text-slate-500">
     Private Multi-Wallet Record System &bull; Not affiliated with bKash Limited or Nagad.
   </footer>
 
-  <!-- MODAL 1: ADD / EDIT ACCOUNT -->
-  <div id="accountModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
-    <div class="modal-dialog-anim bg-white rounded-2xl border border-slate-200 max-w-xl w-full p-6 shadow-2xl my-8">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="accountModalTitle" class="text-lg font-extrabold text-slate-900">Add Wallet</h3>
-        <button type="button" data-close-modal="accountModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
-      </div>
-
-      <form id="accountForm" class="space-y-4">
-        <input type="hidden" id="editAccountId" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Provider</label>
-            <select id="accProvider" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-              <option value="bKash">bKash</option>
-              <option value="Nagad">Nagad</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
-            <select id="accStatus" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-              <option value="ACTIVE">ACTIVE</option>
-              <option value="INACTIVE">INACTIVE</option>
-              <option value="ARCHIVED">ARCHIVED</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label id="accNameLabel" class="block text-xs font-semibold text-slate-700 mb-1">Account Name / Number *</label>
-            <input id="accName" type="text" required placeholder="e.g. 017XXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Balance (BDT)</label>
-            <input id="accOpeningBalance" type="number" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Description / Note (Optional)</label>
-          <input id="accDescription" type="text" placeholder="Short note" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-
-        <div id="accountLimitsSection" class="border-t border-slate-100 pt-3">
-          <div class="text-xs font-bold text-slate-700 mb-2">Transaction Limits (BDT)</div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-            <div>
-              <label class="block text-slate-500 mb-1">Daily Send</label>
-              <input id="limitDailySend" type="number" step="1" value="25000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
-            </div>
-            <div>
-              <label class="block text-slate-500 mb-1">Monthly Send</label>
-              <input id="limitMonthlySend" type="number" step="1" value="200000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
-            </div>
-            <div>
-              <label class="block text-slate-500 mb-1">Daily Cash Out</label>
-              <input id="limitDailyCashOut" type="number" step="1" value="25000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
-            </div>
-            <div>
-              <label class="block text-slate-500 mb-1">Monthly Cash Out</label>
-              <input id="limitMonthlyCashOut" type="number" step="1" value="150000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
-            </div>
-            <div>
-              <label class="block text-slate-500 mb-1">Daily Cash In</label>
-              <input id="limitDailyCashIn" type="number" step="1" value="50000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
-            </div>
-            <div>
-              <label class="block text-slate-500 mb-1">Monthly Cash In</label>
-              <input id="limitMonthlyCashIn" type="number" step="1" value="300000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
-            </div>
-            <div>
-              <label class="block text-slate-500 mb-1">Daily Payment</label>
-              <input id="limitDailyPayment" type="number" step="1" value="50000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
-            </div>
-            <div>
-              <label class="block text-slate-500 mb-1">Monthly Payment</label>
-              <input id="limitMonthlyPayment" type="number" step="1" value="300000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
-            </div>
-          </div>
-        </div>
-
-        <div class="flex justify-end gap-2 pt-3">
-          <button type="button" data-close-modal="accountModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
-            Cancel
-          </button>
-          <button id="accountSubmitBtn" type="submit" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
-            Add Wallet
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 2: NEW / EDIT TRANSACTION -->
-  <div id="transactionModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
-    <div class="modal-dialog-anim bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-2xl my-8">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="transactionModalTitle" class="text-lg font-extrabold text-slate-900">Record Transaction</h3>
-        <button type="button" data-close-modal="transactionModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
-      </div>
-
-      <form id="transactionForm" class="space-y-4">
-        <input type="hidden" id="editTransactionId" />
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Wallet Account</label>
-          <select id="txAccountSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"></select>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Transaction Type</label>
-            <select id="txTypeSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-              <option value="CASH_IN">Cash In (Credit)</option>
-              <option value="RECEIVE_MONEY">Receive Money (Credit)</option>
-              <option value="OTHER_MONEY_IN">Other Money In (Credit)</option>
-              <option value="SEND_MONEY">Send Money (Debit)</option>
-              <option value="CASH_OUT">Cash Out (Debit)</option>
-              <option value="PAYMENT">Payment (Debit)</option>
-              <option value="OTHER_MONEY_OUT">Other Money Out (Debit)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (BDT) *</label>
-            <input id="txAmountInput" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Date &amp; Time</label>
-            <input id="txDateInput" type="datetime-local" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Transaction Reference</label>
-            <input id="txRefInput" type="text" placeholder="Optional TrxID / Ref" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Notes</label>
-          <input id="txDescInput" type="text" placeholder="Optional note" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-
-        <div id="txGuardWarningBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
-          <p id="txGuardWarningText" class="text-xs font-medium text-amber-800"></p>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold text-amber-900 cursor-pointer">
-            <input id="txOverrideCheckbox" type="checkbox" class="rounded border-amber-400" />
-            Override balance/limit warning and record in audit log
-          </label>
-        </div>
-
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="transactionModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
-            Cancel
-          </button>
-          <button id="txSubmitBtn" type="submit" class="rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">
-            Save Transaction
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 3: MANUAL BALANCE ADJUSTMENT -->
-  <div id="adjustmentModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="modal-dialog-anim bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-extrabold text-slate-900">Manual Balance Adjustment</h3>
-        <button type="button" data-close-modal="adjustmentModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
-      </div>
-      <form id="adjustmentForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Adjustment Direction</label>
-          <select id="adjDirection" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-            <option value="INCREASE">Increase Balance (+)</option>
-            <option value="DECREASE">Decrease Balance (-)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (BDT) *</label>
-          <input id="adjAmount" type="number" step="0.01" min="0.01" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Reason for Adjustment *</label>
-          <input id="adjReason" type="text" required placeholder="Audit correction reason" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="adjustmentModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
-          <button id="adjSubmitBtn" type="submit" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">Save Adjustment</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 4: ADMIN SIGN IN (GMAIL / EMAIL & PASSWORD) -->
-  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="modal-dialog-anim bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-extrabold text-slate-900">Admin Sign In</h3>
-        <button type="button" data-close-modal="adminLoginModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
-      </div>
-      <form id="adminLoginForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Gmail / Email</label>
-          <input id="adminEmailInput" type="email" required placeholder="your-admin@gmail.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-          <input id="adminPasswordInput" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="adminLoginModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer">Cancel</button>
-          <button id="adminLoginSubmitBtn" type="submit" class="rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">Sign In</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      signOut,
-      setPersistence,
-      browserLocalPersistence
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      onSnapshot,
-      query,
-      orderBy,
-      runTransaction,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import {
-      getStorage,
-      ref as storageRef,
-      uploadBytes,
-      getDownloadURL,
-      deleteObject
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+    import { getFirestore, collection, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-   // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDuE1hFAr8KQz4eddAkQy9_gOKRLKwjKrE",
-  authDomain: "cal-90987.firebaseapp.com",
-  projectId: "cal-90987",
-  storageBucket: "cal-90987.firebasestorage.app",
-  messagingSenderId: "357900545738",
-  appId: "1:357900545738:web:0137e11f06f343baf24e33",
-  measurementId: "G-MDJ7WXLM0E"
-};
-    const ADMIN_TEST_MODE = false;
-
-    const MAX_BKASH_ACCOUNTS = 10;
-    const MAX_NAGAD_ACCOUNTS = 5;
-    const TIMEZONE = "Asia/Dhaka";
-
-    const TX_META = {
-      CASH_IN: { label: "Cash In", direction: "CREDIT", sign: 1 },
-      RECEIVE_MONEY: { label: "Receive Money", direction: "CREDIT", sign: 1 },
-      OTHER_MONEY_IN: { label: "Other Money In", direction: "CREDIT", sign: 1 },
-      SEND_MONEY: { label: "Send Money", direction: "DEBIT", sign: -1 },
-      CASH_OUT: { label: "Cash Out", direction: "DEBIT", sign: -1 },
-      PAYMENT: { label: "Payment", direction: "DEBIT", sign: -1 },
-      OTHER_MONEY_OUT: { label: "Other Money Out", direction: "DEBIT", sign: -1 },
-      REVERSAL: { label: "Reversal", direction: "ADJUSTMENT", sign: 0 }
+    // ⚠️ MUST MATCH THE SAME FIREBASE_CONFIG IN admin.html
+    const FIREBASE_CONFIG_PLACEHOLDER = {
+      apiKey: "AIzaSyDuE1hFAr8KQz4eddAkQy9_gOKRLKwjKrE",
+      authDomain: "cal-90987.firebaseapp.com",
+      projectId: "cal-90987",
+      storageBucket: "cal-90987.firebasestorage.app",
+      messagingSenderId: "357900545738",
+      appId: "1:357900545738:web:0137e11f06f343baf24e33",
+      measurementId: "G-MDJ7WXLM0E"
     };
 
-    let app = null;
-    let auth = null;
-    let db = null;
-    let storage = null;
-    let isFirebaseConfigured = false;
+    const TIMEZONE = "Asia/Dhaka";
+    const TX_META = {
+      CASH_IN: "Cash In",
+      RECEIVE_MONEY: "Receive Money",
+      OTHER_MONEY_IN: "Other Money In",
+      SEND_MONEY: "Send Money",
+      CASH_OUT: "Cash Out",
+      PAYMENT: "Payment",
+      OTHER_MONEY_OUT: "Other Money Out",
+      REVERSAL: "Reversal"
+    };
 
+    let db = null;
     const state = {
-      user: null,
-      testAdminActive: false,
       currentView: "public-home",
       selectedProvider: null,
       selectedDetailAccountId: null,
       previousViewBeforeDetail: "public-home",
-      accounts: [],
       publicAccounts: [],
-      transactions: [],
       publicTransactions: [],
-      auditLogs: [],
       providerSettings: {
-        bKash: { displayName: "bKash", logoUrl: "", storagePath: "" },
-        Nagad: { displayName: "Nagad", logoUrl: "", storagePath: "" }
-      },
-      pendingLogoDrafts: {
-        bKash: null,
-        Nagad: null
-      },
-      isSubmittingAccount: false,
-      isSubmittingTx: false,
-      isSavingProvider: {
-        bKash: false,
-        Nagad: false
-      },
-      currentTxIdempotencyKey: null,
-      unsubscribers: [],
-      publicUnsubscribers: []
+        bKash: { displayName: "bKash", logoUrl: "" },
+        Nagad: { displayName: "Nagad", logoUrl: "" }
+      }
     };
 
-    function hasAdminAccess() {
-      return Boolean(state.user);
-    }
-
-    function getActiveActor() {
-      return state.user || null;
-    }
-
-    function syncAdminHeaderUI() {
-      const hasAccess = hasAdminAccess();
-      const actor = getActiveActor();
-      const adminControls = document.getElementById("adminHeaderControls");
-      const loginBtn = document.getElementById("openAdminLoginBtn");
-      const emailLabel = document.getElementById("adminUserEmailLabel");
-
-      if (hasAccess) {
-        adminControls?.classList.remove("hidden");
-        adminControls?.classList.add("flex");
-        loginBtn?.classList.add("hidden");
-        if (emailLabel) emailLabel.textContent = actor?.email || actor?.uid || "Admin";
-      } else {
-        adminControls?.classList.add("hidden");
-        adminControls?.classList.remove("flex");
-        loginBtn?.classList.remove("hidden");
-      }
-    }
-
-    function formatBDT(num) {
-      const n = Number(num || 0);
-      return "৳" + n.toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function showToast(message, type = "info") {
-      const container = document.getElementById("toastContainer");
-      if (!container) return;
-      const styles = {
-        success: "bg-gradient-to-r from-emerald-700 to-teal-700 text-white border-emerald-500",
-        error: "bg-gradient-to-r from-rose-700 to-red-700 text-white border-rose-500",
-        warning: "bg-gradient-to-r from-amber-600 to-orange-600 text-white border-amber-400",
-        info: "bg-gradient-to-r from-slate-900 to-indigo-900 text-white border-indigo-700"
-      };
-      const el = document.createElement("div");
-      el.className = `toast-anim pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl ${styles[type] || styles.info}`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = "0";
-        el.style.transform = "translateX(20px)";
-        el.style.transition = "opacity 250ms ease, transform 250ms ease";
-        setTimeout(() => el.remove(), 260);
-      }, 3600);
-    }
-
+    function formatBDT(num) { return "৳" + Number(num || 0).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function getDhakaDateParts(dateInput = new Date()) {
       const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
-      const formatter = new Intl.DateTimeFormat("en-CA", {
-        timeZone: TIMEZONE,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      });
-      const [year, month, day] = formatter.format(d).split("-");
-      return { year, month, day, dayKey: `${year}-${month}-${day}`, monthKey: `${year}-${month}` };
+      const [year, month, day] = new Intl.DateTimeFormat("en-CA", { timeZone: TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(d).split("-");
+      return { dayKey: `${year}-${month}-${day}`, monthKey: `${year}-${month}` };
     }
-
-    function formatDhakaDateTime(isoOrTs) {
-      if (!isoOrTs) return "-";
-      const d = typeof isoOrTs?.toDate === "function" ? isoOrTs.toDate() : new Date(isoOrTs);
-      if (isNaN(d.getTime())) return "-";
-      return d.toLocaleString("en-GB", {
-        timeZone: TIMEZONE,
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-    }
-
-    function normalizePhoneNumber(rawPhone) {
-      const digitsOnly = String(rawPhone || "").replace(/[^0-9]/g, "");
-      if (digitsOnly.startsWith("8801") && digitsOnly.length === 13) {
-        return digitsOnly.slice(2);
-      }
-      if (digitsOnly.startsWith("01") && digitsOnly.length === 11) {
-        return digitsOnly;
-      }
-      if (digitsOnly.startsWith("1") && digitsOnly.length === 10) {
-        return "0" + digitsOnly;
-      }
-      return digitsOnly;
-    }
-
-    function buildProviderPhoneLockId(provider, normalizedPhone) {
-      const safeProvider = provider === "Nagad" ? "Nagad" : "bKash";
-      return `${safeProvider}_${normalizedPhone}`;
-    }
-
-    function isVersionConflictError(err) {
-      const code = String(err?.code || "").toLowerCase();
-      const msg = String(err?.message || "").toLowerCase();
-      return (
-        code.includes("failed-precondition") ||
-        code.includes("aborted") ||
-        msg.includes("stored version does not match") ||
-        msg.includes("required base version") ||
-        msg.includes("version") ||
-        msg.includes("concurrent")
-      );
-    }
-
-    async function runFirestoreTransactionWithRetry(operationFn, maxRetries = 4) {
-      let attempt = 0;
-      while (true) {
-        try {
-          return await runTransaction(db, operationFn);
-        } catch (err) {
-          attempt += 1;
-          if (!isVersionConflictError(err) || attempt > maxRetries) {
-            throw err;
-          }
-          const backoffMs = Math.min(800, 120 * Math.pow(2, attempt - 1)) + Math.floor(Math.random() * 60);
-          await new Promise((resolve) => setTimeout(resolve, backoffMs));
-        }
-      }
-    }
-
-    function docRef(colName, id) {
-      return doc(db, colName, id);
+    function formatDhakaDateTime(iso) {
+      if (!iso) return "-";
+      const d = typeof iso?.toDate === "function" ? iso.toDate() : new Date(iso);
+      return isNaN(d.getTime()) ? "-" : d.toLocaleString("en-GB", { timeZone: TIMEZONE, day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
     }
 
     function initFirebase() {
-      isFirebaseConfigured =
-        Boolean(FIREBASE_CONFIG_PLACEHOLDER.apiKey) &&
-        !FIREBASE_CONFIG_PLACEHOLDER.apiKey.startsWith("YOUR_");
-
       const badge = document.getElementById("dbStatusBadge");
-      if (!isFirebaseConfigured) {
-        if (badge) {
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 status-pulse"></span> Configure Firebase`;
-        }
-        syncAdminHeaderUI();
-        renderAll();
-        return;
+      if (!FIREBASE_CONFIG_PLACEHOLDER.apiKey || FIREBASE_CONFIG_PLACEHOLDER.apiKey.startsWith("YOUR_")) {
+        if (badge) badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 status-pulse"></span> Configure Firebase`;
+        return renderAll();
       }
-
-      app = initializeApp(FIREBASE_CONFIG_PLACEHOLDER);
-      auth = getAuth(app);
+      const app = initializeApp(FIREBASE_CONFIG_PLACEHOLDER);
       db = getFirestore(app);
-      storage = getStorage(app);
-
       if (badge) {
-        badge.className = "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-xs";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 status-pulse"></span> Firebase Connected`;
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 status-pulse"></span> Live`;
       }
 
-      setPersistence(auth, browserLocalPersistence).catch(() => {});
-      subscribePublicListeners();
-
-      onAuthStateChanged(auth, (user) => {
-        state.user = user || null;
-        syncAdminHeaderUI();
-        if (hasAdminAccess()) {
-          subscribeAdminListeners();
-          navigateTo("admin-dashboard");
-        } else {
-          unsubscribeAdminListeners();
-          if (state.currentView === "admin-dashboard") {
-            navigateTo("public-home");
-          }
-        }
-        renderAll();
-      });
-    }
-
-    function subscribePublicListeners() {
-      state.publicUnsubscribers.forEach((fn) => fn());
-      state.publicUnsubscribers = [];
-      if (!db) return;
-
-      const unsubSettings = onSnapshot(doc(db, "settings", "providers"), (snap) => {
+      onSnapshot(doc(db, "settings", "providers"), (snap) => {
         if (snap.exists()) {
           const data = snap.data();
           if (data.bKash) state.providerSettings.bKash = { ...state.providerSettings.bKash, ...data.bKash };
           if (data.Nagad) state.providerSettings.Nagad = { ...state.providerSettings.Nagad, ...data.Nagad };
           renderAll();
         }
-      }, () => {});
-
-      const unsubPubAcc = onSnapshot(collection(db, "public_accounts"), (snap) => {
-        state.publicAccounts = snap.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .filter((a) => a.provider === "bKash" || a.provider === "Nagad");
+      });
+      onSnapshot(collection(db, "public_accounts"), (snap) => {
+        state.publicAccounts = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((a) => a.provider === "bKash" || a.provider === "Nagad");
         renderAll();
-      }, () => {});
-
-      const unsubPubTx = onSnapshot(collection(db, "public_transactions"), (snap) => {
-        state.publicTransactions = snap.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .filter((t) => t.provider === "bKash" || t.provider === "Nagad");
+      });
+      onSnapshot(collection(db, "public_transactions"), (snap) => {
+        state.publicTransactions = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((t) => t.provider === "bKash" || t.provider === "Nagad");
         renderAll();
-      }, () => {});
-
-      state.publicUnsubscribers.push(unsubSettings, unsubPubAcc, unsubPubTx);
-    }
-
-    function subscribeAdminListeners() {
-      unsubscribeAdminListeners();
-      if (!db || !hasAdminAccess()) return;
-
-      const unsubAcc = onSnapshot(collection(db, "accounts"), (snap) => {
-        state.accounts = snap.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .filter((a) => a.provider === "bKash" || a.provider === "Nagad");
-        renderAll();
-      }, (err) => console.error(err));
-
-      const unsubTx = onSnapshot(query(collection(db, "transactions"), orderBy("transactionDate", "desc")), (snap) => {
-        state.transactions = snap.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .filter((t) => t.provider === "bKash" || t.provider === "Nagad");
-        renderAll();
-      }, (err) => console.error(err));
-
-      const unsubAudit = onSnapshot(query(collection(db, "audit_logs"), orderBy("createdAt", "desc")), (snap) => {
-        state.auditLogs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderAuditLogs();
-      }, () => {});
-
-      state.unsubscribers.push(unsubAcc, unsubTx, unsubAudit);
-    }
-
-    function unsubscribeAdminListeners() {
-      state.unsubscribers.forEach((fn) => fn());
-      state.unsubscribers = [];
-    }
-
-    async function syncPublicAccountProjection(accountId, accData) {
-      if (!db || !accountId || !accData) return;
-      try {
-        await setDoc(doc(db, "public_accounts", accountId), {
-          accountId,
-          provider: accData.provider,
-          accountName: accData.accountName,
-          phoneNumber: accData.phoneNumber || accData.accountName,
-          normalizedPhone: accData.normalizedPhone || normalizePhoneNumber(accData.phoneNumber || accData.accountName),
-          description: accData.description || "",
-          openingBalance: Number(accData.openingBalance || 0),
-          currentBalance: Number(accData.currentBalance || 0),
-          dailySendLimit: Number(accData.dailySendLimit || 0),
-          monthlySendLimit: Number(accData.monthlySendLimit || 0),
-          dailyCashOutLimit: Number(accData.dailyCashOutLimit || 0),
-          monthlyCashOutLimit: Number(accData.monthlyCashOutLimit || 0),
-          dailyCashInLimit: Number(accData.dailyCashInLimit || 0),
-          monthlyCashInLimit: Number(accData.monthlyCashInLimit || 0),
-          dailyPaymentLimit: Number(accData.dailyPaymentLimit || 0),
-          monthlyPaymentLimit: Number(accData.monthlyPaymentLimit || 0),
-          status: accData.status || "ACTIVE",
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-      } catch (err) {
-        console.warn("Public account projection sync skipped:", err.message);
-      }
-    }
-
-    async function syncPublicTransactionProjection(txId, txData) {
-      if (!db || !txId || !txData) return;
-      try {
-        await setDoc(doc(db, "public_transactions", txId), {
-          transactionId: txData.transactionId || txId,
-          accountId: txData.accountId,
-          provider: txData.provider,
-          transactionType: txData.transactionType,
-          direction: txData.direction,
-          amount: Number(txData.amount || 0),
-          referenceId: txData.referenceId || "",
-          description: txData.description || "",
-          transactionDate: txData.transactionDate,
-          status: txData.status || "COMPLETED"
-        }, { merge: true });
-      } catch (err) {
-        console.warn("Public tx projection sync skipped:", err.message);
-      }
-    }
-
-    async function writeAuditLog(actionType, details) {
-      const actor = getActiveActor();
-      if (!actor || !db) return;
-      const logEntry = {
-        logId: "log_" + crypto.randomUUID(),
-        actionType,
-        details,
-        actorUid: actor.uid,
-        actorEmail: actor.email || "admin",
-        createdAt: serverTimestamp()
-      };
-      try {
-        await setDoc(doc(db, "audit_logs", logEntry.logId), logEntry);
-      } catch (err) {
-        console.warn("Audit log write failed:", err.message);
-      }
-    }
-
-    function getActiveAccountsSource() {
-      if (hasAdminAccess() && state.accounts.length > 0) {
-        return state.accounts;
-      }
-      return state.publicAccounts;
-    }
-
-    function getTransactionsSource() {
-      if (hasAdminAccess() && state.transactions.length > 0) {
-        return state.transactions;
-      }
-      return state.publicTransactions;
-    }
-
-    function countProviderAccounts(provider, excludeId = null) {
-      return state.accounts.filter(
-        (a) => a.provider === provider && a.status !== "ARCHIVED" && a.id !== excludeId
-      ).length;
-    }
-
-    function computeAccountStats(accountId, referenceDate = new Date()) {
-      const todayParts = getDhakaDateParts(referenceDate);
-      const txs = getTransactionsSource().filter(
-        (t) => t.accountId === accountId && t.status === "COMPLETED"
-      );
-
-      const stats = {
-        todayCashIn: 0,
-        todayReceive: 0,
-        todayOtherIn: 0,
-        todaySend: 0,
-        todayCashOut: 0,
-        todayPayment: 0,
-        todayOtherOut: 0,
-        todayMoneyIn: 0,
-        todayMoneyOut: 0,
-        monthlySend: 0,
-        monthlyCashOut: 0,
-        monthlyCashIn: 0,
-        monthlyPayment: 0
-      };
-
-      for (const tx of txs) {
-        const amt = Number(tx.amount || 0);
-        const txParts = getDhakaDateParts(tx.transactionDate);
-        const isToday = txParts.dayKey === todayParts.dayKey;
-        const isMonth = txParts.monthKey === todayParts.monthKey;
-
-        if (isToday) {
-          if (tx.transactionType === "CASH_IN") stats.todayCashIn += amt;
-          if (tx.transactionType === "RECEIVE_MONEY") stats.todayReceive += amt;
-          if (tx.transactionType === "OTHER_MONEY_IN") stats.todayOtherIn += amt;
-          if (tx.transactionType === "SEND_MONEY") stats.todaySend += amt;
-          if (tx.transactionType === "CASH_OUT") stats.todayCashOut += amt;
-          if (tx.transactionType === "PAYMENT") stats.todayPayment += amt;
-          if (tx.transactionType === "OTHER_MONEY_OUT") stats.todayOtherOut += amt;
-        }
-
-        if (isMonth) {
-          if (tx.transactionType === "SEND_MONEY") stats.monthlySend += amt;
-          if (tx.transactionType === "CASH_OUT") stats.monthlyCashOut += amt;
-          if (tx.transactionType === "CASH_IN") stats.monthlyCashIn += amt;
-          if (tx.transactionType === "PAYMENT") stats.monthlyPayment += amt;
-        }
-      }
-
-      stats.todayMoneyIn = stats.todayCashIn + stats.todayReceive + stats.todayOtherIn;
-      stats.todayMoneyOut = stats.todaySend + stats.todayCashOut + stats.todayPayment + stats.todayOtherOut;
-      return stats;
-    }
-
-    function evaluateTransactionGuards(account, transactionType, amount, txDateObj, excludeTxId = null) {
-      const warnings = [];
-      const meta = TX_META[transactionType];
-      if (!meta) return warnings;
-
-      const currentBal = Number(account.currentBalance || 0);
-      const excludedTx = excludeTxId ? state.transactions.find((t) => t.id === excludeTxId) : null;
-      const excludedDelta = excludedTx && excludedTx.status === "COMPLETED" && TX_META[excludedTx.transactionType]
-        ? TX_META[excludedTx.transactionType].sign * Number(excludedTx.amount || 0)
-        : 0;
-
-      const baseBal = currentBal - excludedDelta;
-      const nextBal = baseBal + meta.sign * amount;
-
-      if (nextBal < 0) {
-        warnings.push(`Insufficient balance: resulting balance would be ${formatBDT(nextBal)}.`);
-      }
-
-      const stats = computeAccountStats(account.id, txDateObj);
-      const checks = [
-        { match: transactionType === "SEND_MONEY", label: "Daily Send Money limit", limit: Number(account.dailySendLimit || 0), used: stats.todaySend },
-        { match: transactionType === "SEND_MONEY", label: "Monthly Send Money limit", limit: Number(account.monthlySendLimit || 0), used: stats.monthlySend },
-        { match: transactionType === "CASH_OUT", label: "Daily Cash Out limit", limit: Number(account.dailyCashOutLimit || 0), used: stats.todayCashOut },
-        { match: transactionType === "CASH_OUT", label: "Monthly Cash Out limit", limit: Number(account.monthlyCashOutLimit || 0), used: stats.monthlyCashOut },
-        { match: transactionType === "CASH_IN", label: "Daily Cash In limit", limit: Number(account.dailyCashInLimit || 0), used: stats.todayCashIn },
-        { match: transactionType === "CASH_IN", label: "Monthly Cash In limit", limit: Number(account.monthlyCashInLimit || 0), used: stats.monthlyCashIn },
-        { match: transactionType === "PAYMENT", label: "Daily Payment limit", limit: Number(account.dailyPaymentLimit || 0), used: stats.todayPayment },
-        { match: transactionType === "PAYMENT", label: "Monthly Payment limit", limit: Number(account.monthlyPaymentLimit || 0), used: stats.monthlyPayment }
-      ];
-
-      for (const c of checks) {
-        if (c.match && c.limit > 0 && c.used + amount > c.limit) {
-          warnings.push(`${c.label} exceeded (${formatBDT(c.used + amount)} / ${formatBDT(c.limit)}).`);
-        }
-      }
-
-      return warnings;
-    }
-
-    async function handleSaveAccount(e) {
-      e.preventDefault();
-      const actor = getActiveActor();
-      if (!actor || !db) {
-        showToast("Please sign in as Admin first.", "error");
-        return;
-      }
-      if (state.isSubmittingAccount) return;
-
-      const submitBtn = document.getElementById("accountSubmitBtn");
-      const editId = document.getElementById("editAccountId").value.trim();
-      const isEditing = Boolean(editId);
-      const originalBtnLabel = isEditing ? "Save Account" : "Add Wallet";
-
-      const provider = document.getElementById("accProvider").value;
-      const status = document.getElementById("accStatus").value;
-      const accountName = document.getElementById("accName").value.trim();
-      const phoneNumber = accountName;
-      const normalizedPhone = normalizePhoneNumber(phoneNumber);
-      const description = document.getElementById("accDescription").value.trim();
-      const openingBalance = Number(document.getElementById("accOpeningBalance").value || 0);
-
-      const limitsPayload = {
-        dailySendLimit: Number(document.getElementById("limitDailySend").value || 0),
-        monthlySendLimit: Number(document.getElementById("limitMonthlySend").value || 0),
-        dailyCashOutLimit: Number(document.getElementById("limitDailyCashOut").value || 0),
-        monthlyCashOutLimit: Number(document.getElementById("limitMonthlyCashOut").value || 0),
-        dailyCashInLimit: Number(document.getElementById("limitDailyCashIn").value || 0),
-        monthlyCashInLimit: Number(document.getElementById("limitMonthlyCashIn").value || 0),
-        dailyPaymentLimit: Number(document.getElementById("limitDailyPayment").value || 0),
-        monthlyPaymentLimit: Number(document.getElementById("limitMonthlyPayment").value || 0)
-      };
-
-      if (!accountName) {
-        showToast("Account name or number is required.", "error");
-        return;
-      }
-
-      const maxForProvider = provider === "bKash" ? MAX_BKASH_ACCOUNTS : MAX_NAGAD_ACCOUNTS;
-      const activeProviderCount = countProviderAccounts(provider, editId || null);
-      if (status !== "ARCHIVED" && activeProviderCount >= maxForProvider) {
-        showToast(`Maximum ${maxForProvider} ${provider} accounts allowed.`, "error");
-        return;
-      }
-
-      const duplicateMsg = provider === "Nagad"
-        ? "This Nagad number already exists."
-        : "This bKash number already exists.";
-
-      const uniqueKey = normalizedPhone || accountName.toLowerCase();
-
-      state.isSubmittingAccount = true;
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = isEditing ? "Saving..." : "Adding...";
-      }
-
-      try {
-        if (!editId) {
-          const newId = "acc_" + crypto.randomUUID();
-          const lockId = buildProviderPhoneLockId(provider, uniqueKey);
-          const payload = {
-            id: newId,
-            accountId: newId,
-            provider,
-            accountName,
-            phoneNumber,
-            normalizedPhone: uniqueKey,
-            description,
-            openingBalance,
-            currentBalance: openingBalance,
-            ...limitsPayload,
-            status,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-            createdBy: actor.uid
-          };
-
-          await runFirestoreTransactionWithRetry(async (transaction) => {
-            const lockRef = docRef("provider_phone_locks", lockId);
-            const lockSnap = await transaction.get(lockRef);
-
-            if (lockSnap.exists()) {
-              const lockedAccountId = lockSnap.data()?.accountId;
-              if (lockedAccountId) {
-                const lockedAccSnap = await transaction.get(docRef("accounts", lockedAccountId));
-                if (lockedAccSnap.exists() && lockedAccSnap.data()?.status !== "ARCHIVED") {
-                  throw new Error(duplicateMsg);
-                }
-              } else {
-                throw new Error(duplicateMsg);
-              }
-            }
-
-            transaction.set(lockRef, {
-              lockId,
-              provider,
-              normalizedPhone: uniqueKey,
-              accountId: newId,
-              createdBy: actor.uid,
-              updatedAt: serverTimestamp()
-            });
-
-            transaction.set(docRef("accounts", newId), payload);
-            transaction.set(docRef("limit_settings", newId), {
-              accountId: newId,
-              ...limitsPayload,
-              updatedAt: serverTimestamp()
-            });
-          });
-
-          await syncPublicAccountProjection(newId, payload);
-          await writeAuditLog("ACCOUNT_CREATED", `Created ${provider} entry "${accountName}" (${newId}).`);
-          showToast(`${provider} account added.`, "success");
-        } else {
-          const existing = state.accounts.find((a) => a.id === editId);
-          if (!existing) throw new Error("Account not found");
-
-          const oldProvider = existing.provider;
-          const oldKey = normalizePhoneNumber(existing.phoneNumber || existing.accountName) || String(existing.accountName || "").trim().toLowerCase();
-          const oldLockId = buildProviderPhoneLockId(oldProvider, oldKey);
-          const newLockId = buildProviderPhoneLockId(provider, uniqueKey);
-
-          let nextBalance = Number(existing.currentBalance || 0);
-          const updatedFields = {
-            provider,
-            accountName,
-            phoneNumber,
-            normalizedPhone: uniqueKey,
-            description,
-            openingBalance,
-            ...limitsPayload,
-            status
-          };
-
-          await runFirestoreTransactionWithRetry(async (transaction) => {
-            const accRef = docRef("accounts", editId);
-            const accSnap = await transaction.get(accRef);
-            if (!accSnap.exists()) throw new Error("Account not found");
-            const latestAcc = accSnap.data();
-
-            if (oldLockId !== newLockId) {
-              const newLockRef = docRef("provider_phone_locks", newLockId);
-              const newLockSnap = await transaction.get(newLockRef);
-              if (newLockSnap.exists() && newLockSnap.data()?.accountId !== editId) {
-                const lockedId = newLockSnap.data()?.accountId;
-                if (lockedId) {
-                  const otherSnap = await transaction.get(docRef("accounts", lockedId));
-                  if (otherSnap.exists() && otherSnap.data()?.status !== "ARCHIVED") {
-                    throw new Error(duplicateMsg);
-                  }
-                } else {
-                  throw new Error(duplicateMsg);
-                }
-              }
-              transaction.set(newLockRef, {
-                lockId: newLockId,
-                provider,
-                normalizedPhone: uniqueKey,
-                accountId: editId,
-                updatedBy: actor.uid,
-                updatedAt: serverTimestamp()
-              });
-            }
-
-            const delta = openingBalance - Number(latestAcc.openingBalance || 0);
-            nextBalance = Number(latestAcc.currentBalance || 0) + delta;
-
-            transaction.update(accRef, {
-              ...updatedFields,
-              currentBalance: nextBalance,
-              updatedAt: serverTimestamp()
-            });
-            transaction.set(docRef("limit_settings", editId), {
-              accountId: editId,
-              ...limitsPayload,
-              updatedAt: serverTimestamp()
-            });
-          });
-
-          await syncPublicAccountProjection(editId, { ...existing, ...updatedFields, currentBalance: nextBalance });
-          await writeAuditLog("ACCOUNT_UPDATED", `Updated "${accountName}" (${editId}).`);
-          showToast("Account updated.", "success");
-        }
-
-        document.getElementById("accountForm").reset();
-        document.getElementById("editAccountId").value = "";
-        closeModal("accountModal");
-      } catch (err) {
-        console.error(err);
-        showToast(err.message || "Failed to save account.", "error");
-      } finally {
-        state.isSubmittingAccount = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnLabel;
-        }
-      }
-    }
-
-    async function handleCreateOrEditTransaction(e) {
-      e.preventDefault();
-      const actor = getActiveActor();
-      if (!actor || !db) return;
-      if (state.isSubmittingTx) return;
-
-      const submitBtn = document.getElementById("txSubmitBtn");
-      const editTxId = document.getElementById("editTransactionId").value.trim();
-      const isEditingTx = Boolean(editTxId);
-      const originalBtnText = "Save Transaction";
-
-      const accountId = document.getElementById("txAccountSelect").value;
-      const transactionType = document.getElementById("txTypeSelect").value;
-      const amount = Number(document.getElementById("txAmountInput").value || 0);
-      const txDateRaw = document.getElementById("txDateInput").value;
-      const referenceId = document.getElementById("txRefInput").value.trim();
-      const description = document.getElementById("txDescInput").value.trim();
-      const overrideChecked = document.getElementById("txOverrideCheckbox").checked;
-
-      const account = state.accounts.find((a) => a.id === accountId);
-      const meta = TX_META[transactionType];
-      if (!account || !meta || amount <= 0) {
-        showToast("Select an active account and a positive amount.", "error");
-        return;
-      }
-      if (account.status !== "ACTIVE" && !isEditingTx) {
-        showToast("Transactions can only be recorded on ACTIVE accounts.", "error");
-        return;
-      }
-
-      const txDateObj = txDateRaw ? new Date(txDateRaw) : new Date();
-      const warnings = evaluateTransactionGuards(account, transactionType, amount, txDateObj, isEditingTx ? editTxId : null);
-
-      if (warnings.length > 0 && !overrideChecked) {
-        const box = document.getElementById("txGuardWarningBox");
-        const txt = document.getElementById("txGuardWarningText");
-        txt.textContent = warnings.join(" ");
-        box.classList.remove("hidden");
-        showToast("Warning triggered: check override box to continue.", "warning");
-        return;
-      }
-
-      state.isSubmittingTx = true;
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Saving...";
-      }
-
-      try {
-        if (isEditingTx) {
-          const existingTx = state.transactions.find((t) => t.id === editTxId);
-          if (!existingTx) throw new Error("Transaction not found.");
-
-          const oldAccountId = existingTx.accountId;
-          const oldAccount = state.accounts.find((a) => a.id === oldAccountId);
-          const newSignedAmount = meta.sign * amount;
-
-          let oldAccNextBal = Number(oldAccount?.currentBalance || 0);
-          let newAccNextBal = Number(account.currentBalance || 0);
-
-          const updatedTxPayload = {
-            accountId,
-            provider: account.provider,
-            accountName: account.accountName,
-            phoneNumber: account.phoneNumber || account.accountName,
-            transactionType,
-            direction: meta.direction,
-            amount,
-            referenceId,
-            description,
-            transactionDate: txDateObj.toISOString(),
-            status: "COMPLETED",
-            editedAt: serverTimestamp(),
-            editedBy: actor.uid
-          };
-
-          await runFirestoreTransactionWithRetry(async (transaction) => {
-            const txRefDoc = docRef("transactions", editTxId);
-            const txSnap = await transaction.get(txRefDoc);
-            if (!txSnap.exists()) throw new Error("Transaction not found.");
-            const latestTx = txSnap.data();
-
-            const latestOldMeta = TX_META[latestTx.transactionType];
-            const latestOldSigned = latestTx.status === "COMPLETED" && latestOldMeta
-              ? latestOldMeta.sign * Number(latestTx.amount || 0)
-              : 0;
-
-            if (latestTx.accountId === accountId) {
-              const accRef = docRef("accounts", accountId);
-              const accSnap = await transaction.get(accRef);
-              if (!accSnap.exists()) throw new Error("Account not found.");
-              const curBal = Number(accSnap.data().currentBalance || 0);
-              newAccNextBal = curBal - latestOldSigned + newSignedAmount;
-              oldAccNextBal = newAccNextBal;
-              transaction.update(accRef, { currentBalance: newAccNextBal, updatedAt: serverTimestamp() });
-            } else {
-              const prevAccRef = docRef("accounts", latestTx.accountId);
-              const nextAccRef = docRef("accounts", accountId);
-              const prevAccSnap = await transaction.get(prevAccRef);
-              const nextAccSnap = await transaction.get(nextAccRef);
-              if (!prevAccSnap.exists() || !nextAccSnap.exists()) throw new Error("Account not found.");
-              oldAccNextBal = Number(prevAccSnap.data().currentBalance || 0) - latestOldSigned;
-              newAccNextBal = Number(nextAccSnap.data().currentBalance || 0) + newSignedAmount;
-              transaction.update(prevAccRef, { currentBalance: oldAccNextBal, updatedAt: serverTimestamp() });
-              transaction.update(nextAccRef, { currentBalance: newAccNextBal, updatedAt: serverTimestamp() });
-            }
-
-            transaction.update(txRefDoc, updatedTxPayload);
-          });
-
-          await syncPublicTransactionProjection(editTxId, { ...existingTx, ...updatedTxPayload });
-          if (oldAccountId === accountId) {
-            await syncPublicAccountProjection(accountId, { ...account, currentBalance: newAccNextBal });
-          } else {
-            if (oldAccount) await syncPublicAccountProjection(oldAccountId, { ...oldAccount, currentBalance: oldAccNextBal });
-            await syncPublicAccountProjection(accountId, { ...account, currentBalance: newAccNextBal });
-          }
-
-          await writeAuditLog("TRANSACTION_EDITED", `Edited ${editTxId} (${meta.label} ${formatBDT(amount)}) on ${account.accountName}.`);
-          showToast("Transaction updated and balances recalculated.", "success");
-        } else {
-          if (!state.currentTxIdempotencyKey) {
-            state.currentTxIdempotencyKey = "idem_" + crypto.randomUUID();
-          }
-          const idempotencyKey = state.currentTxIdempotencyKey;
-          const txId = "tx_" + idempotencyKey.replace(/[^a-zA-Z0-9_-]/g, "_");
-
-          let nextBal = Number(account.currentBalance || 0) + meta.sign * amount;
-          let accDataSnapshot = account;
-          let alreadyCompleted = false;
-
-          const txRecord = {
-            transactionId: txId,
-            idempotencyKey,
-            accountId,
-            provider: account.provider,
-            accountName: account.accountName,
-            phoneNumber: account.phoneNumber || account.accountName,
-            transactionType,
-            direction: meta.direction,
-            amount,
-            description,
-            referenceId,
-            transactionDate: txDateObj.toISOString(),
-            createdAt: serverTimestamp(),
-            createdBy: actor.uid,
-            status: "COMPLETED",
-            overrideUsed: warnings.length > 0 && overrideChecked
-          };
-
-          await runFirestoreTransactionWithRetry(async (transaction) => {
-            const idempotencyRef = docRef("idempotency_keys", idempotencyKey);
-            const idempSnap = await transaction.get(idempotencyRef);
-
-            if (idempSnap.exists() && idempSnap.data()?.status === "COMPLETED") {
-              alreadyCompleted = true;
-              return;
-            }
-
-            const accRef = docRef("accounts", accountId);
-            const accSnap = await transaction.get(accRef);
-            if (!accSnap.exists()) throw new Error("Target account not found.");
-            accDataSnapshot = accSnap.data();
-
-            const currentBal = Number(accDataSnapshot.currentBalance || 0);
-            nextBal = currentBal + meta.sign * amount;
-
-            transaction.set(docRef("transactions", txId), txRecord);
-            transaction.update(accRef, {
-              currentBalance: nextBal,
-              updatedAt: serverTimestamp()
-            });
-            transaction.set(idempotencyRef, {
-              idempotencyKey,
-              transactionId: txId,
-              accountId,
-              status: "COMPLETED",
-              createdBy: actor.uid,
-              completedAt: serverTimestamp()
-            });
-          });
-
-          if (!alreadyCompleted) {
-            await syncPublicTransactionProjection(txId, txRecord);
-            if (accDataSnapshot) {
-              await syncPublicAccountProjection(accountId, { ...accDataSnapshot, currentBalance: nextBal });
-            }
-            if (warnings.length > 0 && overrideChecked) {
-              await writeAuditLog("LIMIT_OR_BALANCE_OVERRIDE", `Overrode [${warnings.join(" | ")}] for ${meta.label} ${formatBDT(amount)} on ${account.accountName}.`);
-            }
-          }
-
-          state.currentTxIdempotencyKey = null;
-          showToast("Transaction Saved Successfully.", "success");
-        }
-
-        document.getElementById("transactionForm").reset();
-        document.getElementById("editTransactionId").value = "";
-        document.getElementById("txGuardWarningBox").classList.add("hidden");
-        closeModal("transactionModal");
-      } catch (err) {
-        console.error(err);
-        showToast(err.message || "Transaction failed.", "error");
-      } finally {
-        state.isSubmittingTx = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        }
-      }
-    }
-
-    async function deleteOrReverseTransaction(tx) {
-      const actor = getActiveActor();
-      if (!actor || !db) return;
-
-      const acc = state.accounts.find((a) => a.id === tx.accountId);
-      let nextBal = Number(acc?.currentBalance || 0);
-      let accSnapshot = acc;
-
-      try {
-        await runFirestoreTransactionWithRetry(async (transaction) => {
-          const txRefDoc = docRef("transactions", tx.id);
-          const txSnap = await transaction.get(txRefDoc);
-          if (!txSnap.exists()) throw new Error("Transaction not found.");
-          const latestTx = txSnap.data();
-
-          const latestMeta = TX_META[latestTx.transactionType];
-          const latestRevert = latestTx.status === "COMPLETED" && latestMeta
-            ? -(latestMeta.sign * Number(latestTx.amount || 0))
-            : 0;
-
-          const accRef = docRef("accounts", latestTx.accountId);
-          const accSnap = await transaction.get(accRef);
-          if (!accSnap.exists()) throw new Error("Account not found.");
-          accSnapshot = accSnap.data();
-
-          nextBal = Number(accSnapshot.currentBalance || 0) + latestRevert;
-
-          transaction.update(txRefDoc, {
-            status: "DELETED",
-            deletedAt: serverTimestamp(),
-            deletedBy: actor.uid
-          });
-          transaction.update(accRef, {
-            currentBalance: nextBal,
-            updatedAt: serverTimestamp()
-          });
-        });
-
-        await syncPublicTransactionProjection(tx.id, { ...tx, status: "DELETED" });
-        if (accSnapshot) {
-          await syncPublicAccountProjection(tx.accountId, { ...accSnapshot, currentBalance: nextBal });
-        }
-
-        await writeAuditLog("TRANSACTION_DELETED", `Deleted transaction ${tx.transactionId} (${formatBDT(tx.amount)}) on ${tx.accountName || tx.accountId}.`);
-        showToast("Transaction deleted and balances recalculated.", "success");
-      } catch (err) {
-        console.error(err);
-        showToast(err.message || "Failed to delete transaction.", "error");
-      }
-    }
-
-    async function handleManualAdjustment(e) {
-      e.preventDefault();
-      const actor = getActiveActor();
-      if (!actor || !db) return;
-      const account = state.accounts.find((a) => a.id === state.selectedDetailAccountId);
-      if (!account) return;
-
-      const direction = document.getElementById("adjDirection").value;
-      const amount = Number(document.getElementById("adjAmount").value || 0);
-      const reason = document.getElementById("adjReason").value.trim();
-      if (amount <= 0 || !reason) {
-        showToast("Enter a positive amount and reason.", "error");
-        return;
-      }
-
-      const adjId = "adj_" + crypto.randomUUID();
-      const delta = direction === "INCREASE" ? amount : -amount;
-      let nextBal = Number(account.currentBalance || 0) + delta;
-      let accSnapshot = account;
-
-      try {
-        await runFirestoreTransactionWithRetry(async (transaction) => {
-          const accRef = docRef("accounts", account.id);
-          const adjRef = docRef("adjustments", adjId);
-          const accSnap = await transaction.get(accRef);
-          if (!accSnap.exists()) throw new Error("Account not found");
-          accSnapshot = accSnap.data();
-
-          nextBal = Number(accSnapshot.currentBalance || 0) + delta;
-
-          transaction.set(adjRef, {
-            adjustmentId: adjId,
-            accountId: account.id,
-            provider: account.provider,
-            accountName: account.accountName,
-            direction,
-            amount,
-            reason,
-            adjustedBy: actor.uid,
-            adjustedByEmail: actor.email || "admin",
-            createdAt: serverTimestamp()
-          });
-          transaction.update(accRef, {
-            currentBalance: nextBal,
-            updatedAt: serverTimestamp()
-          });
-        });
-
-        if (accSnapshot) {
-          await syncPublicAccountProjection(account.id, { ...accSnapshot, currentBalance: nextBal });
-        }
-
-        await writeAuditLog("MANUAL_BALANCE_ADJUSTMENT", `${direction} ${formatBDT(amount)} on ${account.accountName}: ${reason}`);
-        showToast("Manual adjustment saved.", "success");
-        closeModal("adjustmentModal");
-        document.getElementById("adjustmentForm").reset();
-      } catch (err) {
-        console.error(err);
-        showToast(err.message || "Adjustment failed.", "error");
-      }
-    }
-
-    function readFileAsFastDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        if (typeof FileReader !== "undefined") {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || ""));
-          reader.onerror = () => reject(new Error("Could not read selected image."));
-          reader.readAsDataURL(file);
-        } else {
-          resolve(URL.createObjectURL(file));
-        }
       });
     }
 
-    function optimizeLogoDataUrl(dataUrl, maxDim = 256) {
-      return new Promise((resolve) => {
-        if (!dataUrl || !dataUrl.startsWith("data:image/")) {
-          resolve(dataUrl);
-          return;
-        }
-        const img = new Image();
-        img.onload = () => {
-          const w = img.naturalWidth || img.width || 128;
-          const h = img.naturalHeight || img.height || 128;
-          const scale = Math.min(1, maxDim / Math.max(w, h));
-          const targetW = Math.max(1, Math.round(w * scale));
-          const targetH = Math.max(1, Math.round(h * scale));
-          const canvas = document.createElement("canvas");
-          canvas.width = targetW;
-          canvas.height = targetH;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) {
-            resolve(dataUrl);
-            return;
-          }
-          ctx.drawImage(img, 0, 0, targetW, targetH);
-          const mime = dataUrl.includes("image/jpeg") || dataUrl.includes("image/jpg") ? "image/jpeg" : "image/png";
-          try {
-            resolve(canvas.toDataURL(mime, 0.85));
-          } catch {
-            resolve(dataUrl);
-          }
-        };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
-      });
+    function renderLogo(provider, size = "w-11 h-11") {
+      const url = state.providerSettings[provider]?.logoUrl;
+      if (url) return `<img src="${url}" alt="${provider}" class="${size} object-contain rounded-xl" />`;
+      return `<span class="${provider === "Nagad" ? "text-orange-600" : "text-pink-600"} font-extrabold text-base">${provider === "Nagad" ? "Ng" : "bK"}</span>`;
     }
 
-    async function handleLogoFileSelected(providerKey, file) {
-      const statusId = providerKey === "bKash" ? "bkashUploadStatus" : "nagadUploadStatus";
-      const statusEl = document.getElementById(statusId);
-      if (!file) {
-        state.pendingLogoDrafts[providerKey] = null;
-        if (statusEl) statusEl.textContent = "Ready";
-        renderProviderPreviews();
-        return;
-      }
-
-      if (file.type && !file.type.startsWith("image/")) {
-        showToast("Please select a valid image file.", "error");
-        return;
-      }
-      if (file.size > 3 * 1024 * 1024) {
-        showToast("Image size must be under 3MB.", "error");
-        return;
-      }
-
-      if (statusEl) statusEl.textContent = "Previewing...";
-      try {
-        const rawDataUrl = await readFileAsFastDataUrl(file);
-        const compactDataUrl = await optimizeLogoDataUrl(rawDataUrl, 256);
-        state.pendingLogoDrafts[providerKey] = { file, previewUrl: compactDataUrl };
-        if (statusEl) statusEl.textContent = "Preview ready";
-        renderProviderPreviews();
-      } catch (err) {
-        console.error(err);
-        if (statusEl) statusEl.textContent = "Preview error";
-        showToast(err.message || "Failed to preview image.", "error");
-      }
-    }
-
-    function renderProviderPreviews() {
-      const bkashCfg = state.providerSettings.bKash || {};
-      const nagadCfg = state.providerSettings.Nagad || {};
-
-      const bkashPreviewUrl = state.pendingLogoDrafts.bKash?.previewUrl || bkashCfg.logoUrl || "";
-      const nagadPreviewUrl = state.pendingLogoDrafts.Nagad?.previewUrl || nagadCfg.logoUrl || "";
-
-      const bkashBox = document.getElementById("adminBkashLogoPreview");
-      const nagadBox = document.getElementById("adminNagadLogoPreview");
-
-      if (bkashBox) {
-        bkashBox.innerHTML = bkashPreviewUrl
-          ? `<img src="${bkashPreviewUrl}" alt="bKash preview" class="w-full h-full object-contain" />`
-          : `<span class="text-pink-700 font-extrabold text-base">bK</span>`;
-      }
-      if (nagadBox) {
-        nagadBox.innerHTML = nagadPreviewUrl
-          ? `<img src="${nagadPreviewUrl}" alt="Nagad preview" class="w-full h-full object-contain" />`
-          : `<span class="text-orange-700 font-extrabold text-base">Ng</span>`;
-      }
-    }
-
-    async function saveProviderSettings(providerKey) {
-      const actor = getActiveActor();
-      if (!actor || !db) return;
-      if (state.isSavingProvider[providerKey]) return;
-
-      const nameInputId = providerKey === "bKash" ? "bkashDisplayNameInput" : "nagadDisplayNameInput";
-      const fileInputId = providerKey === "bKash" ? "bkashLogoFileInput" : "nagadLogoFileInput";
-      const saveBtnId = providerKey === "bKash" ? "saveBkashProviderBtn" : "saveNagadProviderBtn";
-      const statusId = providerKey === "bKash" ? "bkashUploadStatus" : "nagadUploadStatus";
-
-      const saveBtn = document.getElementById(saveBtnId);
-      const statusEl = document.getElementById(statusId);
-      const displayName = document.getElementById(nameInputId).value.trim() || providerKey;
-      const draft = state.pendingLogoDrafts[providerKey];
-
-      let logoUrl = state.providerSettings[providerKey]?.logoUrl || "";
-      let storagePath = state.providerSettings[providerKey]?.storagePath || "";
-
-      state.isSavingProvider[providerKey] = true;
-      if (saveBtn) {
-        saveBtn.disabled = true;
-        saveBtn.textContent = "Saving...";
-      }
-      if (statusEl) statusEl.textContent = "Saving...";
-
-      try {
-        if (draft) {
-          logoUrl = draft.previewUrl;
-          if (storage && draft.file) {
-            try {
-              const safeKey = providerKey.replace(/\s+/g, "_");
-              const path = `provider_logos/${safeKey}_${Date.now()}_${draft.file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-              const sRef = storageRef(storage, path);
-              await uploadBytes(sRef, draft.file);
-              logoUrl = await getDownloadURL(sRef);
-              storagePath = path;
-            } catch (storageErr) {
-              console.warn("Storage upload fallback to preview data URL:", storageErr);
-            }
-          }
-        }
-
-        const nextConfig = { displayName, logoUrl, storagePath };
-        state.providerSettings[providerKey] = nextConfig;
-        state.pendingLogoDrafts[providerKey] = null;
-
-        const fileEl = document.getElementById(fileInputId);
-        if (fileEl) fileEl.value = "";
-
-        await setDoc(doc(db, "settings", "providers"), {
-          [providerKey]: nextConfig,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-
-        if (statusEl) statusEl.textContent = "Saved";
-        await writeAuditLog("PROVIDER_SETTINGS_UPDATED", `Updated ${providerKey} settings.`);
-        showToast(`${providerKey} logo & settings saved.`, "success");
-        renderAll();
-      } catch (err) {
-        console.error(err);
-        if (statusEl) statusEl.textContent = "Save failed";
-        showToast(err.message || "Failed to save provider settings.", "error");
-      } finally {
-        state.isSavingProvider[providerKey] = false;
-        if (saveBtn) {
-          saveBtn.disabled = false;
-          saveBtn.textContent = providerKey === "bKash" ? "Save bKash" : "Save Nagad";
-        }
-      }
-    }
-
-    async function removeProviderLogo(providerKey) {
-      const actor = getActiveActor();
-      if (!actor || !db) return;
-      const current = state.providerSettings[providerKey] || {};
-      const fileInputId = providerKey === "bKash" ? "bkashLogoFileInput" : "nagadLogoFileInput";
-      const statusId = providerKey === "bKash" ? "bkashUploadStatus" : "nagadUploadStatus";
-
-      try {
-        if (current.storagePath && storage) {
-          await deleteObject(storageRef(storage, current.storagePath)).catch(() => {});
-        }
-        state.pendingLogoDrafts[providerKey] = null;
-        const fileEl = document.getElementById(fileInputId);
-        if (fileEl) fileEl.value = "";
-
-        const nextConfig = { displayName: current.displayName || providerKey, logoUrl: "", storagePath: "" };
-        state.providerSettings[providerKey] = nextConfig;
-
-        await setDoc(doc(db, "settings", "providers"), {
-          [providerKey]: nextConfig,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-
-        const statusEl = document.getElementById(statusId);
-        if (statusEl) statusEl.textContent = "Logo removed";
-        showToast(`${providerKey} logo removed.`, "success");
-        renderAll();
-      } catch (err) {
-        showToast(err.message || "Failed to remove logo.", "error");
-      }
-    }
-
-    async function runLocalStorageMigration() {
-      const actor = getActiveActor();
-      if (!actor || !db) return;
-      try {
-        const rawAccounts = localStorage.getItem("mwm_accounts");
-        if (!rawAccounts) {
-          showToast("No legacy localStorage account records found.", "info");
-          return;
-        }
-        const parsed = JSON.parse(rawAccounts);
-        if (!Array.isArray(parsed) || parsed.length === 0) {
-          showToast("No legacy accounts to migrate.", "info");
-          return;
-        }
-
-        const walletItems = parsed.filter((item) => item.provider !== "Personal Customer");
-        for (const item of walletItems) {
-          const accId = item.accountId || item.id || ("acc_mig_" + crypto.randomUUID());
-          const accName = item.accountName || item.name || item.phoneNumber || item.phone || "Migrated Account";
-          const provider = item.provider === "Nagad" ? "Nagad" : "bKash";
-          const normPhone = normalizePhoneNumber(item.phoneNumber || item.phone || accName);
-          const payload = {
-            id: accId,
-            accountId: accId,
-            provider,
-            accountName: accName,
-            phoneNumber: item.phoneNumber || item.phone || accName,
-            normalizedPhone: normPhone,
-            description: item.description || "Migrated from localStorage",
-            openingBalance: Number(item.openingBalance || 0),
-            currentBalance: Number(item.currentBalance ?? item.openingBalance ?? 0),
-            dailySendLimit: Number(item.dailySendLimit || 25000),
-            monthlySendLimit: Number(item.monthlySendLimit || 200000),
-            dailyCashOutLimit: Number(item.dailyCashOutLimit || 25000),
-            monthlyCashOutLimit: Number(item.monthlyCashOutLimit || 150000),
-            dailyCashInLimit: Number(item.dailyCashInLimit || 50000),
-            monthlyCashInLimit: Number(item.monthlyCashInLimit || 300000),
-            dailyPaymentLimit: Number(item.dailyPaymentLimit || 50000),
-            monthlyPaymentLimit: Number(item.monthlyPaymentLimit || 300000),
-            status: item.status || "ACTIVE",
-            migratedAt: serverTimestamp(),
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          };
-          await setDoc(doc(db, "accounts", accId), payload, { merge: true });
-          await syncPublicAccountProjection(accId, payload);
-        }
-
-        localStorage.setItem("mwm_migrated_v1", "true");
-        await writeAuditLog("LOCALSTORAGE_MIGRATED", `Migrated ${walletItems.length} accounts from localStorage.`);
-        showToast(`Migrated ${walletItems.length} accounts cleanly.`, "success");
-      } catch (err) {
-        console.error(err);
-        showToast("Migration failed: " + (err.message || "Unknown error"), "error");
-      }
-    }
-
-    function navigateTo(viewName, options = {}) {
-      if (viewName === "admin-dashboard" && !hasAdminAccess()) {
-        openModal("adminLoginModal");
-        return;
-      }
-
-      if (viewName === "account-detail" && options.accountId) {
+    function navigateTo(view, opts = {}) {
+      if (view === "account-detail" && opts.accountId) {
         state.previousViewBeforeDetail = state.currentView === "account-detail" ? state.previousViewBeforeDetail : state.currentView;
-        state.selectedDetailAccountId = options.accountId;
+        state.selectedDetailAccountId = opts.accountId;
       }
-
-      if (viewName === "provider-list" && options.provider) {
-        state.selectedProvider = options.provider;
-      }
-
-      state.currentView = viewName;
-
-      document.getElementById("publicDashboardView")?.classList.toggle("hidden", viewName !== "public-home");
-      document.getElementById("providerAccountsView")?.classList.toggle("hidden", viewName !== "provider-list");
-      document.getElementById("accountDetailView")?.classList.toggle("hidden", viewName !== "account-detail");
-      document.getElementById("adminDashboardView")?.classList.toggle("hidden", viewName !== "admin-dashboard");
-
-      updateBreadcrumb();
+      if (view === "provider-list" && opts.provider) state.selectedProvider = opts.provider;
+      state.currentView = view;
+      document.getElementById("publicDashboardView").classList.toggle("hidden", view !== "public-home");
+      document.getElementById("providerAccountsView").classList.toggle("hidden", view !== "provider-list");
+      document.getElementById("accountDetailView").classList.toggle("hidden", view !== "account-detail");
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function updateBreadcrumb() {
-      const sep1 = document.getElementById("crumbSep1");
-      const provBtn = document.getElementById("crumbProviderBtn");
-      const sep2 = document.getElementById("crumbSep2");
-      const accSpan = document.getElementById("crumbAccountName");
-
-      sep1?.classList.add("hidden");
-      provBtn?.classList.add("hidden");
-      sep2?.classList.add("hidden");
-      accSpan?.classList.add("hidden");
-
-      if (state.currentView === "provider-list" && state.selectedProvider) {
-        sep1?.classList.remove("hidden");
-        provBtn?.classList.remove("hidden");
-        if (provBtn) provBtn.textContent = state.selectedProvider;
-      } else if (state.currentView === "account-detail") {
-        const acc = getActiveAccountsSource().find((a) => a.id === state.selectedDetailAccountId);
-        const prov = acc?.provider || state.selectedProvider;
-        if (prov) {
-          sep1?.classList.remove("hidden");
-          provBtn?.classList.remove("hidden");
-          if (provBtn) provBtn.textContent = prov;
+    function computeStats(accId) {
+      const today = getDhakaDateParts();
+      const s = { todaySend: 0, todayCashOut: 0, monthlySend: 0, monthlyCashOut: 0 };
+      for (const tx of state.publicTransactions) {
+        if (tx.accountId !== accId || tx.status !== "COMPLETED") continue;
+        const p = getDhakaDateParts(tx.transactionDate);
+        const amt = Number(tx.amount || 0);
+        if (p.dayKey === today.dayKey) {
+          if (tx.transactionType === "SEND_MONEY") s.todaySend += amt;
+          if (tx.transactionType === "CASH_OUT") s.todayCashOut += amt;
         }
-        if (acc) {
-          sep2?.classList.remove("hidden");
-          accSpan?.classList.remove("hidden");
-          if (accSpan) accSpan.textContent = acc.accountName;
+        if (p.monthKey === today.monthKey) {
+          if (tx.transactionType === "SEND_MONEY") s.monthlySend += amt;
+          if (tx.transactionType === "CASH_OUT") s.monthlyCashOut += amt;
         }
       }
+      return s;
     }
 
-    function renderProviderLogoHtml(provider, sizeClass = "w-12 h-12") {
-      const cfg = state.providerSettings[provider] || {};
-      if (cfg.logoUrl) {
-        return `<img src="${cfg.logoUrl}" alt="${provider} logo" class="${sizeClass} object-contain rounded-xl" />`;
-      }
-      if (provider === "Nagad") {
-        return `<span class="text-orange-600 font-extrabold text-base">Ng</span>`;
-      }
-      return `<span class="text-pink-600 font-extrabold text-base">bK</span>`;
+    function limitBar(label, used, limit) {
+      const lim = Number(limit || 0), u = Number(used || 0);
+      const pct = lim > 0 ? Math.min(100, Math.round((u / lim) * 100)) : 0;
+      const color = pct >= 90 ? "bg-rose-500" : pct >= 70 ? "bg-amber-500" : "bg-emerald-500";
+      return `<div class="space-y-1"><div class="flex justify-between text-xs font-bold"><span>${label}</span><span>${formatBDT(lim)} (${pct}%)</span></div><div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden"><div class="h-full ${color}" style="width:${pct}%"></div></div><div class="flex justify-between text-[11px] text-slate-500"><span>Used: ${formatBDT(u)}</span><span>Rem: ${formatBDT(Math.max(0, lim - u))}</span></div></div>`;
     }
 
     function renderAll() {
-      const accounts = getActiveAccountsSource();
-      const activeAccounts = accounts.filter((a) => a.status === "ACTIVE");
+      const active = state.publicAccounts.filter((a) => a.status === "ACTIVE");
+      const bkash = active.filter((a) => a.provider === "bKash");
+      const nagad = active.filter((a) => a.provider === "Nagad");
+      const bBal = bkash.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
+      const nBal = nagad.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
 
-      const bkashActive = activeAccounts
-        .filter((a) => a.provider === "bKash")
-        .sort((a, b) => (a.accountName || "").localeCompare(b.accountName || ""));
-      const nagadActive = activeAccounts
-        .filter((a) => a.provider === "Nagad")
-        .sort((a, b) => (a.accountName || "").localeCompare(b.accountName || ""));
+      document.getElementById("publicCombinedBalance").textContent = formatBDT(bBal + nBal);
+      document.getElementById("publicCompactTotalBalance").textContent = formatBDT(bBal + nBal);
+      document.getElementById("publicBkashActiveCount").textContent = String(bkash.length);
+      document.getElementById("publicNagadActiveCount").textContent = String(nagad.length);
+      document.getElementById("publicBkashTotalBalance").textContent = formatBDT(bBal);
+      document.getElementById("publicNagadTotalBalance").textContent = formatBDT(nBal);
+      document.getElementById("publicTotalActiveWallets").textContent = String(active.length);
+      document.getElementById("bkashDisplayName").textContent = state.providerSettings.bKash?.displayName || "bKash";
+      document.getElementById("nagadDisplayName").textContent = state.providerSettings.Nagad?.displayName || "Nagad";
+      document.getElementById("bkashLogoContainer").innerHTML = renderLogo("bKash");
+      document.getElementById("nagadLogoContainer").innerHTML = renderLogo("Nagad");
 
-      const walletActiveAccounts = [...bkashActive, ...nagadActive];
-      const walletAccountIds = new Set(walletActiveAccounts.map((a) => a.id));
-
-      const bkashBalance = bkashActive.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
-      const nagadBalance = nagadActive.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
-      const combinedBalance = bkashBalance + nagadBalance;
-
-      document.getElementById("publicCombinedBalance").textContent = formatBDT(combinedBalance);
-      document.getElementById("publicCompactTotalBalance").textContent = formatBDT(combinedBalance);
-
-      document.getElementById("publicBkashActiveCount").textContent = String(bkashActive.length);
-      document.getElementById("publicNagadActiveCount").textContent = String(nagadActive.length);
-
-      document.getElementById("publicBkashTotalBalance").textContent = formatBDT(bkashBalance);
-      document.getElementById("publicNagadTotalBalance").textContent = formatBDT(nagadBalance);
-
-      document.getElementById("publicTotalActiveWallets").textContent = String(walletActiveAccounts.length);
-
-      const bkashCfg = state.providerSettings.bKash || {};
-      const nagadCfg = state.providerSettings.Nagad || {};
-
-      document.getElementById("bkashDisplayName").textContent = bkashCfg.displayName || "bKash";
-      document.getElementById("nagadDisplayName").textContent = nagadCfg.displayName || "Nagad";
-
-      document.getElementById("bkashLogoContainer").innerHTML = renderProviderLogoHtml("bKash", "w-11 h-11");
-      document.getElementById("nagadLogoContainer").innerHTML = renderProviderLogoHtml("Nagad", "w-11 h-11");
-
-      const bkashNameInput = document.getElementById("bkashDisplayNameInput");
-      const nagadNameInput = document.getElementById("nagadDisplayNameInput");
-      if (bkashNameInput && document.activeElement !== bkashNameInput) {
-        bkashNameInput.value = bkashCfg.displayName || "bKash";
-      }
-      if (nagadNameInput && document.activeElement !== nagadNameInput) {
-        nagadNameInput.value = nagadCfg.displayName || "Nagad";
-      }
-      renderProviderPreviews();
-
-      const todayParts = getDhakaDateParts(new Date());
-      let todayIn = 0;
-      let todayOut = 0;
-      let monthlyVol = 0;
-      for (const tx of getTransactionsSource()) {
+      const today = getDhakaDateParts();
+      let tIn = 0, tOut = 0, mVol = 0;
+      for (const tx of state.publicTransactions) {
         if (tx.status !== "COMPLETED") continue;
-        const isWalletTx =
-          tx.provider === "bKash" ||
-          tx.provider === "Nagad" ||
-          (walletAccountIds.size > 0 && walletAccountIds.has(tx.accountId));
-        if (!isWalletTx) continue;
-
-        const amt = Number(tx.amount || 0);
         const p = getDhakaDateParts(tx.transactionDate);
-        if (p.dayKey === todayParts.dayKey) {
-          if (tx.direction === "CREDIT") todayIn += amt;
-          if (tx.direction === "DEBIT") todayOut += amt;
-        }
-        if (p.monthKey === todayParts.monthKey) {
-          monthlyVol += amt;
-        }
+        const amt = Number(tx.amount || 0);
+        if (p.dayKey === today.dayKey) { if (tx.direction === "CREDIT") tIn += amt; if (tx.direction === "DEBIT") tOut += amt; }
+        if (p.monthKey === today.monthKey) mVol += amt;
       }
-      document.getElementById("publicTodayMoneyIn").textContent = formatBDT(todayIn);
-      document.getElementById("publicTodayMoneyOut").textContent = formatBDT(todayOut);
-      document.getElementById("publicMonthlyVolume").textContent = formatBDT(monthlyVol);
+      document.getElementById("publicTodayMoneyIn").textContent = formatBDT(tIn);
+      document.getElementById("publicTodayMoneyOut").textContent = formatBDT(tOut);
+      document.getElementById("publicMonthlyVolume").textContent = formatBDT(mVol);
 
       if (state.currentView === "provider-list" && state.selectedProvider) {
-        const listForProv = state.selectedProvider === "bKash" ? bkashActive : nagadActive;
-        renderProviderAccountList(state.selectedProvider, listForProv);
+        const list = state.selectedProvider === "bKash" ? bkash : nagad;
+        document.getElementById("providerListTitle").textContent = `${state.providerSettings[state.selectedProvider]?.displayName || state.selectedProvider} Active Accounts`;
+        document.getElementById("providerListSubtitle").textContent = `${list.length} active account(s)`;
+        document.getElementById("providerListTotalBalance").textContent = formatBDT(list.reduce((s, a) => s + Number(a.currentBalance || 0), 0));
+        const grid = document.getElementById("providerAccountsGrid");
+        grid.innerHTML = list.length ? list.map((acc) => `
+          <div class="admin-kpi-card bg-white rounded-2xl border ${state.selectedProvider === "bKash" ? "border-pink-200" : "border-orange-200"} p-4 shadow-sm flex items-center justify-between gap-2">
+            <div class="min-w-0"><h3 class="font-bold text-slate-900 truncate">${escapeHtml(acc.accountName)}</h3><div class="tabular-nums text-lg font-extrabold ${state.selectedProvider === "bKash" ? "text-pink-700" : "text-orange-700"}">${formatBDT(acc.currentBalance)}</div></div>
+            <button type="button" data-open-detail="${acc.id}" class="rounded-xl ${state.selectedProvider === "bKash" ? "bg-pink-600" : "bg-orange-600"} text-white px-3 py-1.5 text-xs font-bold cursor-pointer">Details</button>
+          </div>
+        `).join("") : `<div class="col-span-full elevated-panel rounded-2xl p-8 text-center text-sm text-slate-500">No active accounts found.</div>`;
+        grid.querySelectorAll("[data-open-detail]").forEach((btn) => btn.addEventListener("click", () => navigateTo("account-detail", { accountId: btn.getAttribute("data-open-detail") })));
       }
 
       if (state.currentView === "account-detail" && state.selectedDetailAccountId) {
-        renderAccountDetail();
-      }
+        const acc = state.publicAccounts.find((a) => a.id === state.selectedDetailAccountId);
+        if (!acc) return;
+        document.getElementById("detailProviderLogo").innerHTML = renderLogo(acc.provider, "w-12 h-12");
+        document.getElementById("detailAccountName").textContent = acc.accountName;
+        document.getElementById("detailProviderName").textContent = acc.provider;
+        document.getElementById("detailAccountId").textContent = acc.accountId || acc.id;
+        document.getElementById("detailDescription").textContent = acc.description || "";
+        document.getElementById("detailCurrentBalance").textContent = formatBDT(acc.currentBalance);
+        document.getElementById("detailOpeningBalance").textContent = formatBDT(acc.openingBalance);
+        const st = computeStats(acc.id);
+        document.getElementById("detailDailyLimitsContainer").innerHTML = limitBar("Daily Send", st.todaySend, acc.dailySendLimit) + limitBar("Daily Cash Out", st.todayCashOut, acc.dailyCashOutLimit);
+        document.getElementById("detailMonthlyLimitsContainer").innerHTML = limitBar("Monthly Send", st.monthlySend, acc.monthlySendLimit) + limitBar("Monthly Cash Out", st.monthlyCashOut, acc.monthlyCashOutLimit);
 
-      if (hasAdminAccess()) {
-        renderAdminDashboard();
-      }
-    }
-
-    function renderProviderAccountList(provider, list) {
-      const titleEl = document.getElementById("providerListTitle");
-      const subEl = document.getElementById("providerListSubtitle");
-      const summaryBox = document.getElementById("providerListSummaryBox");
-      const gridEl = document.getElementById("providerAccountsGrid");
-
-      const displayName = state.providerSettings[provider]?.displayName || provider;
-
-      if (titleEl) titleEl.textContent = `${displayName} Active Accounts`;
-      if (subEl) subEl.textContent = `${list.length} active ${displayName} account(s)`;
-      const total = list.reduce((s, a) => s + Number(a.currentBalance || 0), 0);
-
-      if (summaryBox) {
-        summaryBox.innerHTML = `
-          <div class="elevated-panel rounded-xl px-4 py-2">
-            <span class="text-xs text-slate-500 mr-2">Provider Balance:</span>
-            <span id="providerListTotalBalance" class="tabular-nums text-sm sm:text-base font-extrabold text-slate-900">${formatBDT(total)}</span>
-          </div>
-        `;
-      }
-
-      if (!gridEl) return;
-      if (list.length === 0) {
-        gridEl.innerHTML = `<div class="col-span-full elevated-panel rounded-2xl p-8 text-center text-sm text-slate-500">No active ${displayName} records found.</div>`;
-        return;
-      }
-
-      if (provider === "bKash") {
-        gridEl.innerHTML = list.map((acc) => `
-          <div class="admin-kpi-card bg-gradient-to-br from-white to-pink-50 rounded-xl border border-pink-200 hover:border-pink-400 px-4 py-3 shadow-sm flex items-center justify-between gap-2.5">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(acc.accountName)}</h3>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">${escapeHtml(acc.status)}</span>
-              </div>
-              <div class="flex items-center gap-2 mt-0.5">
-                <span class="text-[10px] font-mono text-slate-400 truncate">ID: ${escapeHtml(acc.accountId || acc.id)}</span>
-              </div>
-              <div class="flex items-baseline justify-between gap-2 mt-1">
-                <span class="tabular-nums text-base font-extrabold text-pink-700">${formatBDT(acc.currentBalance)}</span>
-                ${acc.description ? `<span class="text-[11px] text-slate-500 truncate">${escapeHtml(acc.description)}</span>` : ""}
-              </div>
-            </div>
-            <button type="button" data-open-detail="${acc.id}" class="shrink-0 rounded-lg bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white px-3 py-1.5 text-xs font-bold shadow-sm cursor-pointer">
-              View Details
-            </button>
-          </div>
-        `).join("");
-      } else {
-        gridEl.innerHTML = list.map((acc) => `
-          <div class="admin-kpi-card bg-gradient-to-br from-white to-orange-50 rounded-2xl border border-orange-200 hover:border-orange-400 p-5 shadow-sm flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="font-extrabold text-slate-900 text-base">${escapeHtml(acc.accountName)}</h3>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(acc.status)}</span>
-              </div>
-              <div class="mt-4">
-                <div class="text-xs font-semibold text-orange-700/80">Current Balance</div>
-                <div class="tabular-nums text-2xl font-extrabold text-slate-900">${formatBDT(acc.currentBalance)}</div>
-              </div>
-              ${acc.description ? `<p class="text-xs text-slate-500 mt-2">${escapeHtml(acc.description)}</p>` : ""}
-              <p class="text-[11px] font-mono text-slate-400 mt-2 truncate">ID: ${escapeHtml(acc.accountId || acc.id)}</p>
-            </div>
-            <button type="button" data-open-detail="${acc.id}" class="w-full rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white py-2 text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
-              View Details
-            </button>
-          </div>
-        `).join("");
-      }
-
-      gridEl.querySelectorAll("[data-open-detail]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          navigateTo("account-detail", { accountId: btn.getAttribute("data-open-detail") });
-        });
-      });
-    }
-
-    function renderLimitBar(label, used, limit) {
-      const lim = Number(limit || 0);
-      const u = Number(used || 0);
-      const rem = Math.max(0, lim - u);
-      const pct = lim > 0 ? Math.min(100, Math.round((u / lim) * 100)) : 0;
-      const barColor = pct >= 90
-        ? "bg-gradient-to-r from-rose-600 to-red-500"
-        : pct >= 70
-          ? "bg-gradient-to-r from-amber-500 to-orange-500"
-          : "bg-gradient-to-r from-emerald-500 to-teal-500";
-
-      return `
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-700">
-            <span>${label}</span>
-            <span>Limit: ${formatBDT(lim)} (${pct}%)</span>
-          </div>
-          <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden shadow-inner">
-            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-          </div>
-          <div class="flex items-center justify-between text-[11px] text-slate-500">
-            <span>Used: <strong class="text-slate-700">${formatBDT(u)}</strong></span>
-            <span>Remaining: <strong class="text-slate-900">${formatBDT(rem)}</strong></span>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderAccountDetail() {
-      const acc = getActiveAccountsSource().find((a) => a.id === state.selectedDetailAccountId);
-      if (!acc) return;
-
-      document.getElementById("detailProviderLogo").innerHTML = renderProviderLogoHtml(acc.provider, "w-12 h-12");
-      document.getElementById("detailAccountName").textContent = acc.accountName;
-      document.getElementById("detailProviderName").textContent = state.providerSettings[acc.provider]?.displayName || acc.provider;
-      document.getElementById("detailAccountId").textContent = acc.accountId || acc.id;
-      document.getElementById("detailDescription").textContent = acc.description || "";
-      document.getElementById("detailCurrentBalance").textContent = formatBDT(acc.currentBalance);
-      document.getElementById("detailOpeningBalance").textContent = formatBDT(acc.openingBalance);
-
-      const badge = document.getElementById("detailAccountStatusBadge");
-      if (badge) {
-        badge.textContent = acc.status || "ACTIVE";
-        badge.className = acc.status === "ACTIVE"
-          ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"
-          : "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200";
-      }
-
-      document.getElementById("detailAdminActions")?.classList.toggle("hidden", !hasAdminAccess());
-
-      const stats = computeAccountStats(acc.id, new Date());
-      document.getElementById("detailTodayCashIn").textContent = formatBDT(stats.todayCashIn);
-      document.getElementById("detailTodayReceive").textContent = formatBDT(stats.todayReceive);
-      document.getElementById("detailTodaySend").textContent = formatBDT(stats.todaySend);
-      document.getElementById("detailTodayCashOut").textContent = formatBDT(stats.todayCashOut);
-      document.getElementById("detailTodayPayment").textContent = formatBDT(stats.todayPayment);
-      document.getElementById("detailTodayMoneyIn").textContent = formatBDT(stats.todayMoneyIn);
-      document.getElementById("detailTodayMoneyOut").textContent = formatBDT(stats.todayMoneyOut);
-
-      document.getElementById("detailDailyLimitsContainer").innerHTML =
-        renderLimitBar("Daily Send Money", stats.todaySend, acc.dailySendLimit) +
-        renderLimitBar("Daily Cash Out", stats.todayCashOut, acc.dailyCashOutLimit);
-
-      document.getElementById("detailMonthlyLimitsContainer").innerHTML =
-        renderLimitBar("Monthly Send Money", stats.monthlySend, acc.monthlySendLimit) +
-        renderLimitBar("Monthly Cash Out", stats.monthlyCashOut, acc.monthlyCashOutLimit);
-
-      const searchTerm = (document.getElementById("detailTxSearch")?.value || "").trim().toLowerCase();
-      const typeFilter = document.getElementById("detailTxTypeFilter")?.value || "ALL";
-      const dateFilter = document.getElementById("detailTxDateFilter")?.value || "";
-
-      const rows = getTransactionsSource()
-        .filter((t) => t.accountId === acc.id)
-        .filter((t) => (typeFilter === "ALL" ? true : t.transactionType === typeFilter))
-        .filter((t) => {
-          if (!dateFilter) return true;
-          return getDhakaDateParts(t.transactionDate).dayKey === dateFilter;
-        })
-        .filter((t) => {
-          if (!searchTerm) return true;
-          return (
-            String(t.referenceId || "").toLowerCase().includes(searchTerm) ||
-            String(t.description || "").toLowerCase().includes(searchTerm) ||
-            String(t.transactionId || "").toLowerCase().includes(searchTerm)
-          );
-        });
-
-      const tbody = document.getElementById("detailTxTableBody");
-      if (!tbody) return;
-      if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No matching transactions for this account.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rows.map((t) => {
-        const isCredit = t.direction === "CREDIT";
-        const amtClass = isCredit ? "text-emerald-700" : "text-rose-700";
-        const signPrefix = isCredit ? "+" : "-";
-        const metaLabel = TX_META[t.transactionType]?.label || t.transactionType;
-        const refAndNote = [t.referenceId, t.description].filter(Boolean).join(" • ") || "-";
-        return `
+        const q = (document.getElementById("detailTxSearch")?.value || "").toLowerCase();
+        const tf = document.getElementById("detailTxTypeFilter")?.value || "ALL";
+        const df = document.getElementById("detailTxDateFilter")?.value || "";
+        const rows = state.publicTransactions.filter((t) => t.accountId === acc.id)
+          .filter((t) => tf === "ALL" || t.transactionType === tf)
+          .filter((t) => !df || getDhakaDateParts(t.transactionDate).dayKey === df)
+          .filter((t) => !q || String(t.referenceId || "").toLowerCase().includes(q) || String(t.description || "").toLowerCase().includes(q));
+        document.getElementById("detailTxTableBody").innerHTML = rows.length ? rows.map((t) => `
           <tr>
             <td class="py-2.5 pr-4 whitespace-nowrap text-slate-600">${formatDhakaDateTime(t.transactionDate)}</td>
-            <td class="py-2.5 px-4 font-semibold text-slate-800">${escapeHtml(metaLabel)}</td>
-            <td class="py-2.5 px-4 text-xs text-slate-500">${escapeHtml(refAndNote)}</td>
-            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${t.status === "DELETED" || t.status === "REVERSED" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-700"}">${escapeHtml(t.status)}</span></td>
-            <td class="py-2.5 pl-4 text-right font-extrabold tabular-nums ${amtClass}">${signPrefix}${formatBDT(t.amount)}</td>
+            <td class="py-2.5 px-4 font-semibold">${escapeHtml(TX_META[t.transactionType] || t.transactionType)}</td>
+            <td class="py-2.5 px-4 text-xs text-slate-500">${escapeHtml([t.referenceId, t.description].filter(Boolean).join(" • ") || "-")}</td>
+            <td class="py-2.5 px-4 text-xs font-bold">${escapeHtml(t.status)}</td>
+            <td class="py-2.5 pl-4 text-right font-extrabold tabular-nums ${t.direction === "CREDIT" ? "text-emerald-700" : "text-rose-700"}">${t.direction === "CREDIT" ? "+" : "-"}${formatBDT(t.amount)}</td>
           </tr>
-        `;
-      }).join("");
-    }
-
-    function renderAdminDashboard() {
-      const nonArchived = state.accounts.filter((a) => a.status !== "ARCHIVED");
-      const activeOnly = state.accounts.filter((a) => a.status === "ACTIVE");
-
-      const bkashCount = nonArchived.filter((a) => a.provider === "bKash").length;
-      const nagadCount = nonArchived.filter((a) => a.provider === "Nagad").length;
-
-      const bkashBal = activeOnly.filter((a) => a.provider === "bKash").reduce((s, a) => s + Number(a.currentBalance || 0), 0);
-      const nagadBal = activeOnly.filter((a) => a.provider === "Nagad").reduce((s, a) => s + Number(a.currentBalance || 0), 0);
-
-      const combinedBal = bkashBal + nagadBal;
-
-      document.getElementById("adminKpiTotalAccounts").textContent = String(nonArchived.length);
-      document.getElementById("adminKpiBkashCount").textContent = `${bkashCount} / ${MAX_BKASH_ACCOUNTS}`;
-      document.getElementById("adminKpiNagadCount").textContent = `${nagadCount} / ${MAX_NAGAD_ACCOUNTS}`;
-      document.getElementById("adminKpiCombinedBalance").textContent = formatBDT(combinedBal);
-      document.getElementById("adminKpiCompactTotalBalance").textContent = formatBDT(combinedBal);
-
-      const showArchived = document.getElementById("showArchivedAccountsToggle")?.checked || false;
-      const visibleAccounts = state.accounts.filter((a) => (showArchived ? true : a.status !== "ARCHIVED"));
-      const accTbody = document.getElementById("adminAccountsTableBody");
-      if (accTbody) {
-        accTbody.innerHTML = visibleAccounts.map((acc) => `
-          <tr>
-            <td class="py-2.5 pr-3 font-bold ${acc.provider === "bKash" ? "text-pink-700" : "text-orange-700"}">${escapeHtml(acc.provider)}</td>
-            <td class="py-2.5 px-3 font-semibold text-slate-900">
-              <button type="button" data-admin-detail="${acc.id}" class="underline hover:text-indigo-700 cursor-pointer">${escapeHtml(acc.accountName)}</button>
-            </td>
-            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">${escapeHtml(acc.status)}</span></td>
-            <td class="py-2.5 px-3 text-right tabular-nums">${formatBDT(acc.openingBalance)}</td>
-            <td class="py-2.5 px-3 text-right font-extrabold tabular-nums">${formatBDT(acc.currentBalance)}</td>
-            <td class="py-2.5 pl-3 text-right">
-              <button type="button" data-edit-acc="${acc.id}" class="rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-800 px-2.5 py-1 text-xs font-bold hover:bg-indigo-100 cursor-pointer">Edit</button>
-            </td>
-          </tr>
-        `).join("");
-
-        accTbody.querySelectorAll("[data-admin-detail]").forEach((btn) => {
-          btn.addEventListener("click", () => navigateTo("account-detail", { accountId: btn.getAttribute("data-admin-detail") }));
-        });
-        accTbody.querySelectorAll("[data-edit-acc]").forEach((btn) => {
-          btn.addEventListener("click", () => openEditAccountModal(btn.getAttribute("data-edit-acc")));
-        });
-      }
-
-      const txTbody = document.getElementById("adminTxTableBody");
-      if (txTbody) {
-        txTbody.innerHTML = state.transactions.map((t) => {
-          const isMutable = t.status !== "DELETED" && t.transactionType !== "REVERSAL";
-          const refAndNote = [t.referenceId, t.description].filter(Boolean).join(" • ") || "-";
-          return `
-            <tr>
-              <td class="py-2.5 pr-3 whitespace-nowrap text-xs text-slate-600">${formatDhakaDateTime(t.transactionDate)}</td>
-              <td class="py-2.5 px-3 text-xs font-semibold">${escapeHtml(t.accountName || t.accountId)}</td>
-              <td class="py-2.5 px-3 text-xs">${escapeHtml(TX_META[t.transactionType]?.label || t.transactionType)}</td>
-              <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(refAndNote)}</td>
-              <td class="py-2.5 px-3 text-xs font-bold">${escapeHtml(t.status)}</td>
-              <td class="py-2.5 px-3 text-right font-extrabold tabular-nums">${formatBDT(t.amount)}</td>
-              <td class="py-2.5 pl-3 text-right whitespace-nowrap space-x-1">
-                ${isMutable ? `<button type="button" data-edit-tx="${t.id}" class="rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 px-2.5 py-1 text-xs font-semibold cursor-pointer">Edit</button>` : ""}
-                ${isMutable ? `<button type="button" data-delete-tx="${t.id}" class="rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 px-2.5 py-1 text-xs font-semibold cursor-pointer">Delete</button>` : ""}
-              </td>
-            </tr>
-          `;
-        }).join("");
-
-        txTbody.querySelectorAll("[data-edit-tx]").forEach((btn) => {
-          btn.addEventListener("click", () => openEditTransactionModal(btn.getAttribute("data-edit-tx")));
-        });
-
-        txTbody.querySelectorAll("[data-delete-tx]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const txObj = state.transactions.find((x) => x.id === btn.getAttribute("data-delete-tx"));
-            if (txObj && confirm("Delete this transaction and recalculate balances?")) {
-              deleteOrReverseTransaction(txObj);
-            }
-          });
-        });
+        `).join("") : `<tr><td colspan="5" class="py-6 text-center text-slate-400">No matching transactions.</td></tr>`;
       }
     }
 
-    function renderAuditLogs() {
-      const box = document.getElementById("auditLogsList");
-      if (!box) return;
-      if (!state.auditLogs.length) {
-        box.innerHTML = `<div class="text-slate-400">No audit logs recorded yet.</div>`;
-        return;
-      }
-      box.innerHTML = state.auditLogs.map((l) => `
-        <div class="rounded-xl border border-slate-200/80 bg-gradient-to-r from-slate-50 to-indigo-50/40 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-          <div>
-            <span class="font-extrabold text-indigo-900">${escapeHtml(l.actionType)}</span>
-            <span class="text-slate-600 ml-2">${escapeHtml(l.details)}</span>
-          </div>
-          <span class="text-[11px] text-slate-400 whitespace-nowrap">${formatDhakaDateTime(l.createdAt)}</span>
-        </div>
-      `).join("");
-    }
+    document.getElementById("brandHomeBtn")?.addEventListener("click", () => navigateTo("public-home"));
+    document.querySelector('[data-nav="public-home"]')?.addEventListener("click", () => navigateTo("public-home"));
+    document.getElementById("publicBkashCard")?.addEventListener("click", () => navigateTo("provider-list", { provider: "bKash" }));
+    document.getElementById("viewAllBkashBtn")?.addEventListener("click", (e) => { e.stopPropagation(); navigateTo("provider-list", { provider: "bKash" }); });
+    document.getElementById("publicNagadCard")?.addEventListener("click", () => navigateTo("provider-list", { provider: "Nagad" }));
+    document.getElementById("viewAllNagadBtn")?.addEventListener("click", (e) => { e.stopPropagation(); navigateTo("provider-list", { provider: "Nagad" }); });
+    document.getElementById("backToPublicHomeFromListBtn")?.addEventListener("click", () => navigateTo("public-home"));
+    document.getElementById("backFromAccountDetailBtn")?.addEventListener("click", () => navigateTo(state.previousViewBeforeDetail || "public-home"));
+    document.getElementById("detailTxSearch")?.addEventListener("input", renderAll);
+    document.getElementById("detailTxTypeFilter")?.addEventListener("change", renderAll);
+    document.getElementById("detailTxDateFilter")?.addEventListener("change", renderAll);
 
-    function openEditAccountModal(accId) {
-      const acc = state.accounts.find((a) => a.id === accId);
-      if (!acc) return;
-      document.getElementById("accountModalTitle").textContent = "Edit Wallet";
-      const subBtn = document.getElementById("accountSubmitBtn");
-      if (subBtn) {
-        subBtn.disabled = false;
-        subBtn.textContent = "Save Account";
-      }
-      document.getElementById("editAccountId").value = acc.id;
-      document.getElementById("accProvider").value = acc.provider;
-      document.getElementById("accStatus").value = acc.status || "ACTIVE";
-      document.getElementById("accName").value = acc.accountName || acc.phoneNumber || "";
-      document.getElementById("accOpeningBalance").value = Number(acc.openingBalance || 0);
-      document.getElementById("accDescription").value = acc.description || "";
-      document.getElementById("limitDailySend").value = Number(acc.dailySendLimit || 0);
-      document.getElementById("limitMonthlySend").value = Number(acc.monthlySendLimit || 0);
-      document.getElementById("limitDailyCashOut").value = Number(acc.dailyCashOutLimit || 0);
-      document.getElementById("limitMonthlyCashOut").value = Number(acc.monthlyCashOutLimit || 0);
-      document.getElementById("limitDailyCashIn").value = Number(acc.dailyCashInLimit || 0);
-      document.getElementById("limitMonthlyCashIn").value = Number(acc.monthlyCashInLimit || 0);
-      document.getElementById("limitDailyPayment").value = Number(acc.dailyPaymentLimit || 0);
-      document.getElementById("limitMonthlyPayment").value = Number(acc.monthlyPaymentLimit || 0);
-      openModal("accountModal");
-    }
-
-    function openEditTransactionModal(txId) {
-      const tx = state.transactions.find((t) => t.id === txId);
-      if (!tx) return;
-      populateAccountSelectors(tx.accountId);
-
-      document.getElementById("transactionModalTitle").textContent = "Edit Transaction";
-      document.getElementById("editTransactionId").value = tx.id;
-      document.getElementById("txAccountSelect").value = tx.accountId;
-      document.getElementById("txTypeSelect").value = tx.transactionType;
-      document.getElementById("txAmountInput").value = Number(tx.amount || 0);
-
-      const d = new Date(tx.transactionDate || Date.now());
-      const localIso = !isNaN(d.getTime())
-        ? new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
-        : "";
-      document.getElementById("txDateInput").value = localIso;
-      document.getElementById("txRefInput").value = tx.referenceId || "";
-      document.getElementById("txDescInput").value = tx.description || "";
-      document.getElementById("txGuardWarningBox").classList.add("hidden");
-
-      const txBtn = document.getElementById("txSubmitBtn");
-      if (txBtn) {
-        txBtn.disabled = false;
-        txBtn.textContent = "Save Transaction";
-      }
-      openModal("transactionModal");
-    }
-
-    function populateAccountSelectors(includeAccountId = null) {
-      const sel = document.getElementById("txAccountSelect");
-      if (!sel) return;
-      const selectable = state.accounts.filter((a) => a.status === "ACTIVE" || a.id === includeAccountId);
-      sel.innerHTML = selectable.map((a) => `<option value="${a.id}">${escapeHtml(a.provider)} — ${escapeHtml(a.accountName)}</option>`).join("");
-    }
-
-    function openModal(id) {
-      document.getElementById(id)?.classList.remove("hidden");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id)?.classList.add("hidden");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function exportTransactionsCsv() {
-      const headers = ["Transaction ID", "Date", "Account", "Provider", "Type", "Direction", "Amount", "Status", "Reference", "Note"];
-      const lines = [headers.join(",")];
-      for (const t of state.transactions) {
-        lines.push([
-          t.transactionId,
-          t.transactionDate,
-          `"${String(t.accountName || "").replace(/"/g, '""')}"`,
-          t.provider,
-          t.transactionType,
-          t.direction,
-          Number(t.amount || 0),
-          t.status,
-          `"${String(t.referenceId || "").replace(/"/g, '""')}"`,
-          `"${String(t.description || "").replace(/"/g, '""')}"`
-        ].join(","));
-      }
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `wallet_transactions_${getDhakaDateParts().dayKey}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function bindEvents() {
-      document.getElementById("brandHomeBtn")?.addEventListener("click", () => navigateTo("public-home"));
-      document.querySelector('[data-nav="public-home"]')?.addEventListener("click", () => navigateTo("public-home"));
-      document.getElementById("crumbProviderBtn")?.addEventListener("click", () => {
-        if (state.selectedProvider) navigateTo("provider-list", { provider: state.selectedProvider });
-      });
-
-      document.getElementById("publicBkashCard")?.addEventListener("click", () => navigateTo("provider-list", { provider: "bKash" }));
-      document.getElementById("viewAllBkashBtn")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        navigateTo("provider-list", { provider: "bKash" });
-      });
-
-      document.getElementById("publicNagadCard")?.addEventListener("click", () => navigateTo("provider-list", { provider: "Nagad" }));
-      document.getElementById("viewAllNagadBtn")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        navigateTo("provider-list", { provider: "Nagad" });
-      });
-
-      document.getElementById("backToPublicHomeFromListBtn")?.addEventListener("click", () => navigateTo("public-home"));
-      document.getElementById("backFromAccountDetailBtn")?.addEventListener("click", () => navigateTo(state.previousViewBeforeDetail || "public-home"));
-
-      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
-      });
-
-      document.getElementById("openAdminLoginBtn")?.addEventListener("click", () => {
-        if (!isFirebaseConfigured || !auth) {
-          showToast("Configure Firebase credentials first to sign in as Admin.", "warning");
-          return;
-        }
-        if (hasAdminAccess()) {
-          navigateTo("admin-dashboard");
-        } else {
-          openModal("adminLoginModal");
-        }
-      });
-
-      document.getElementById("adminLogoutBtn")?.addEventListener("click", async () => {
-        if (auth && state.user) await signOut(auth);
-        state.testAdminActive = false;
-        syncAdminHeaderUI();
-        unsubscribeAdminListeners();
-        navigateTo("public-home");
-      });
-
-      document.getElementById("adminLoginForm")?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!auth) {
-          showToast("Configure Firebase credentials first.", "error");
-          return;
-        }
-        const email = document.getElementById("adminEmailInput").value.trim();
-        const pass = document.getElementById("adminPasswordInput").value;
-        const btn = document.getElementById("adminLoginSubmitBtn");
-        btn.disabled = true;
-        btn.textContent = "Signing in...";
-        try {
-          await signInWithEmailAndPassword(auth, email, pass);
-          closeModal("adminLoginModal");
-          document.getElementById("adminLoginForm").reset();
-          showToast("Signed in successfully.", "success");
-        } catch (err) {
-          showToast(err.message || "Sign in failed.", "error");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Sign In";
-        }
-      });
-
-      document.getElementById("openNewAccountBtn")?.addEventListener("click", () => {
-        document.getElementById("accountModalTitle").textContent = "Add Wallet";
-        const subBtn = document.getElementById("accountSubmitBtn");
-        if (subBtn) {
-          subBtn.disabled = false;
-          subBtn.textContent = "Add Wallet";
-        }
-        document.getElementById("accountForm").reset();
-        document.getElementById("editAccountId").value = "";
-        openModal("accountModal");
-      });
-
-      document.getElementById("openNewTxBtn")?.addEventListener("click", () => {
-        const activeList = state.accounts.filter((a) => a.status === "ACTIVE");
-        if (activeList.length === 0) {
-          showToast("Create an ACTIVE wallet account first.", "warning");
-          return;
-        }
-        state.isSubmittingTx = false;
-        state.currentTxIdempotencyKey = "idem_" + crypto.randomUUID();
-        document.getElementById("transactionModalTitle").textContent = "Record Transaction";
-        document.getElementById("editTransactionId").value = "";
-        const txBtn = document.getElementById("txSubmitBtn");
-        if (txBtn) {
-          txBtn.disabled = false;
-          txBtn.textContent = "Save Transaction";
-        }
-        document.getElementById("transactionForm").reset();
-        document.getElementById("txGuardWarningBox").classList.add("hidden");
-        const now = new Date();
-        const localIso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-        document.getElementById("txDateInput").value = localIso;
-        populateAccountSelectors();
-        openModal("transactionModal");
-      });
-
-      document.getElementById("accountForm")?.addEventListener("submit", handleSaveAccount);
-      document.getElementById("transactionForm")?.addEventListener("submit", handleCreateOrEditTransaction);
-      document.getElementById("adjustmentForm")?.addEventListener("submit", handleManualAdjustment);
-
-      document.getElementById("openAdjustmentModalBtn")?.addEventListener("click", () => openModal("adjustmentModal"));
-      document.getElementById("editCurrentDetailAccountBtn")?.addEventListener("click", () => {
-        if (state.selectedDetailAccountId) openEditAccountModal(state.selectedDetailAccountId);
-      });
-
-      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const tab = btn.getAttribute("data-admin-tab");
-          document.querySelectorAll(".admin-tab-btn").forEach((b) => {
-            b.className = "admin-tab-btn rounded-xl border border-slate-300 bg-white text-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer";
-          });
-          btn.className = "admin-tab-btn rounded-xl bg-gradient-to-r from-slate-900 to-indigo-900 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm cursor-pointer";
-
-          document.getElementById("adminTabOverview")?.classList.toggle("hidden", tab !== "overview");
-          document.getElementById("adminTabTransactions")?.classList.toggle("hidden", tab !== "transactions");
-          document.getElementById("adminTabProviders")?.classList.toggle("hidden", tab !== "providers");
-          document.getElementById("adminTabAudit")?.classList.toggle("hidden", tab !== "audit");
-        });
-      });
-
-      document.getElementById("bkashLogoFileInput")?.addEventListener("change", (e) => {
-        handleLogoFileSelected("bKash", e.target.files?.[0] || null);
-      });
-      document.getElementById("nagadLogoFileInput")?.addEventListener("change", (e) => {
-        handleLogoFileSelected("Nagad", e.target.files?.[0] || null);
-      });
-
-      document.getElementById("showArchivedAccountsToggle")?.addEventListener("change", renderAll);
-      document.getElementById("saveBkashProviderBtn")?.addEventListener("click", () => saveProviderSettings("bKash"));
-      document.getElementById("saveNagadProviderBtn")?.addEventListener("click", () => saveProviderSettings("Nagad"));
-      document.getElementById("removeBkashLogoBtn")?.addEventListener("click", () => removeProviderLogo("bKash"));
-      document.getElementById("removeNagadLogoBtn")?.addEventListener("click", () => removeProviderLogo("Nagad"));
-      document.getElementById("runMigrationBtn")?.addEventListener("click", runLocalStorageMigration);
-      document.getElementById("exportCsvBtn")?.addEventListener("click", exportTransactionsCsv);
-      document.getElementById("printLedgerBtn")?.addEventListener("click", () => window.print());
-
-      document.getElementById("detailTxSearch")?.addEventListener("input", renderAccountDetail);
-      document.getElementById("detailTxTypeFilter")?.addEventListener("change", renderAccountDetail);
-      document.getElementById("detailTxDateFilter")?.addEventListener("change", renderAccountDetail);
-    }
-
-    bindEvents();
     initFirebase();
   </script>
 </body>
